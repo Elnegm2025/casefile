@@ -51,6 +51,13 @@ describe("context and evidence generation", () => {
     expect(await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, [])).toBeUndefined();
   });
 
+  it.each(["This is not 3D printing.", "We didn't use 3D printing."])("rejects explicit denial in full speech: %s", async (text) => {
+    const sources = makeSources();
+    sources[0].media[0].transcriptChunks![0].text = text;
+    const { search } = fakeSearch(sources);
+    expect(await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, [])).toBeUndefined();
+  });
+
   it("selects Time Warp only from distinguishable windows and seals the exact timestamps", async () => {
     const { search } = fakeSearch();
     const entry = await generateCase({ search }, { interests: ["technology"], difficulty: "detective" }, []);
@@ -81,6 +88,8 @@ describe("context and evidence generation", () => {
     expect(() => validateProposal({ ...proposal, annotations: [{ ...first, role: "incidental" }, ...other] }, rows)).toThrow("Incidental");
     expect(() => validateProposal({ ...proposal, annotations: [{ ...first, excerpt: { ...first.excerpt, timestampSeconds: 4 } }, ...other] }, rows)).toThrow("timestamped");
     expect(() => validateProposal({ ...proposal, annotations: [{ ...first, previewAt: 3.2 }, ...other] }, rows)).toThrow("spoiler-bearing");
+    rows[0].title = "This is not actually 3D printing.";
+    expect(() => validateProposal(proposal, rows)).toThrow("negates the shared subject");
   });
 });
 

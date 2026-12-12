@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { CaseV2, Difficulty, Interest } from "../contracts/index";
 import type { Oriane, SearchBody } from "../oriane/client";
-import { caseFingerprint, contains, terms, usable, validateProposal, videoOf, type Annotation, type Proposal, type Source } from "./evidence";
+import { caseFingerprint, contains, contextText, denies, terms, usable, validateProposal, videoOf, type Annotation, type Proposal, type Source } from "./evidence";
 import { topics, type Topic } from "./topics";
 
 export type GenerationInput = { interests: readonly Interest[]; difficulty: Difficulty };
@@ -13,8 +13,8 @@ export const dailyCreditQuota = 1_000;
 
 function mention(row: Source, topic: Topic) {
   const aliases = [topic.answer, ...topic.aliases];
-  const headline = row.title ?? row.caption?.split("\n")[0] ?? "";
-  const introduction = (row.caption ?? videoOf(row)?.caption ?? "").split(/\n\s*\n/)[0].slice(0, 350);
+  const [headline, introduction] = contextText(row);
+  if (denies(headline, aliases) || denies(introduction, aliases)) return 0;
   return contains(headline, aliases) ? 2 : contains(introduction, aliases) ? 1 : 0;
 }
 
@@ -24,12 +24,15 @@ function inspect(row: Source, topic: Topic): Annotation | undefined {
   const aliases = [topic.answer, ...topic.aliases];
   const ambiguous = (text: string) => contains(text, topic.distractors);
   if (ambiguous(row.title ?? "")) return;
+  if ([video.transcript ?? "", ...video.transcriptChunks?.map(({ text }) => text) ?? []]
+    .some((text) => denies(text, aliases))) return;
   const validTime = (seconds: number) => Number.isFinite(seconds) && seconds >= 0 && seconds < video.duration!;
+  const supports = (text: string) => contains(text, aliases) && !ambiguous(text) && !denies(text, aliases);
   const spokenText = video.transcriptChunks?.find(({ text, startSeconds }) =>
-    validTime(startSeconds) && contains(text, aliases) && !ambiguous(text));
+    validTime(startSeconds) && supports(text));
   const ocrFrame = video.frames?.find((frame) => validTime(frame.timestampSeconds) &&
-    frame.onScreenTextRegions?.some(({ text }) => contains(text, aliases) && !ambiguous(text)));
-  const ocrText = ocrFrame?.onScreenTextRegions?.find(({ text }) => contains(text, aliases) && !ambiguous(text));
+    frame.onScreenTextRegions?.some(({ text }) => supports(text)));
+  const ocrText = ocrFrame?.onScreenTextRegions?.find(({ text }) => supports(text));
   const transcriptAlias = video.transcript && !ambiguous(video.transcript) && aliases.find((alias) => contains(video.transcript!, [alias]));
   const excerpt: Annotation["excerpt"] | undefined = spokenText ?
     { kind: "spoken", excerpt: spokenText.text.trim(), timestampSeconds: spokenText.startSeconds } :
@@ -78,7 +81,7 @@ function propose(rows: readonly Source[], annotations: readonly Annotation[], to
     const order = [...rows].sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt));
     const answer = order.map((row) => `0${rows.indexOf(row) + 1}`).join(" → ");
     return {
-      ...common, mechanic: "time-warp", title: "The Upload Trail",
+      ...common, mechanic: "time-warp", title: "The Upload Trail", subject: topic.answer, aliases: topic.aliases,
       briefing: "These three uploads cover the same subject. Piece together the file dates.",
       question: "In what order were these clips uploaded, from oldest to newest?",
       answer, answerOrder: order.map(({ id }) => id),

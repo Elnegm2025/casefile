@@ -17,6 +17,7 @@ export type Annotation = {
 
 export type Proposal = Omit<CaseV2, "evidence" | "explanations" | "verificationUrl"> & {
   answerOrder?: readonly string[];
+  subject?: string;
   aliases?: readonly string[];
   notes: string;
   annotations: readonly Annotation[];
@@ -28,6 +29,24 @@ export const terms = (value: string) => value.normalize("NFKD").replace(/\p{M}/g
 export function contains(value: string, needles: readonly string[]) {
   const padded = ` ${terms(value)} `;
   return needles.some((needle) => terms(needle) && padded.includes(` ${terms(needle)} `));
+}
+
+export function denies(value: string, needles: readonly string[]) {
+  const phrases = needles.map(terms).filter(Boolean);
+  return value.split(/[.!?;:\n]/).some((sentence) => {
+    const words = terms(sentence).split(" ");
+    return words.some((_, i) => {
+      const prior = words.slice(Math.max(0, i - 4), i).join(" ");
+      if (!/(?:^| )(?:not(?! only\b)|never|no|without|\p{L}+n t)(?: \p{L}+){0,2}$/u.test(prior)) return false;
+      const rest = words.slice(i).join(" ");
+      return phrases.some((phrase) => rest === phrase || rest.startsWith(phrase + " "));
+    });
+  });
+}
+
+export function contextText(row: Source) {
+  return [row.title ?? row.caption?.split("\n")[0] ?? "",
+    (row.caption ?? videoOf(row)?.caption ?? "").split(/\n\s*\n/)[0].slice(0, 350)];
 }
 
 export function videoOf(row: Source) {
@@ -99,7 +118,7 @@ function evidenceFor(row: Source, annotation: Annotation, spoilers: readonly str
 }
 
 export function validateProposal(proposal: Proposal, sources: readonly Source[]): CaseV2 {
-  const { annotations, aliases = [], notes, answerOrder, ...fields } = proposal;
+  const { annotations, aliases = [], notes, answerOrder, subject, ...fields } = proposal;
   const { title, question, briefing, distractors, answer, hints, mechanic } = fields;
   const choices = [answer, ...distractors].map(terms);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fields.id) || !fields.interests.length ||
@@ -120,9 +139,13 @@ export function validateProposal(proposal: Proposal, sources: readonly Source[])
   }
 
   const index = new Map(sources.map((row) => [row.id, row]));
+  const subjectTerms = subject ? [subject, ...aliases] : mechanic === "connect-the-dots" ? spoilers : [];
   const evidence = annotations.map((annotation) => {
     const row = index.get(annotation.orianeId);
     if (!row) throw new Error(`Missing Oriane source: ${annotation.orianeId}`);
+    if ([...contextText(row), annotation.excerpt.excerpt].some((text) => denies(text, subjectTerms))) {
+      throw new Error(`Evidence explicitly negates the shared subject: ${row.id}`);
+    }
     return evidenceFor(row, annotation, spoilers);
   });
   if (new Set(evidence.map(({ url }) => url)).size !== 3 || new Set(evidence.map(({ orianeId }) => orianeId)).size !== 3) {
