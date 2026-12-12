@@ -134,6 +134,16 @@ describe("context and evidence generation", () => {
     expect(await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, [])).toBeUndefined();
   });
 
+  it.each(["No special tools — 3D printing a chess set", "No tools for 3D printing a chess set"])(
+    "does not mistake negation of tools for negation of the subject: %s", async (title) => {
+      const sources = makeSources();
+      sources[0].title = title;
+      const { search } = fakeSearch(sources, sources);
+      const result = await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, []);
+      expect(result?.answer).toBe("3D printing");
+    },
+  );
+
   it("selects Time Warp only from distinguishable windows and seals the exact timestamps", async () => {
     const { search } = fakeSearch();
     const entry = await generateCase({ search }, { interests: ["technology"], difficulty: "detective" }, []);
