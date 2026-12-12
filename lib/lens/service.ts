@@ -1,0 +1,77 @@
+import { randomUUID } from "node:crypto";
+import type { LensError, LensEvidenceCard, LensSearchResponse } from "../contracts/lens";
+import { OrianeTimeoutError } from "../oriane/client";
+import { cacheKey, type LensQuery } from "./query";
+import type { CachedSearch, LensStore } from "./store";
+
+export class LensFailure extends Error {
+  constructor(readonly kind: LensError["kind"], message: string) { super(message); }
+}
+
+type Dependencies = {
+  store: LensStore;
+  warm: (input: LensQuery) => CachedSearch | undefined;
+  upstream: (input: LensQuery) => Promise<{ results: readonly LensEvidenceCard[]; creditsCharged: number }>;
+  reservation: number;
+  liveEnabled: boolean;
+  now?: () => Date;
+};
+type Visitor = Parameters<LensStore["remaining"]>[1];
+
+export function createLensService({ store, warm, upstream, reservation, liveEnabled, now = () => new Date() }: Dependencies) {
+  const inFlight = new Map<string, Promise<CachedSearch>>();
+  async function cached(entry: CachedSearch, visitor: Visitor): Promise<LensSearchResponse> {
+    const remainingQuota = liveEnabled ? await store.remaining(now(), visitor).catch(() => 0) : 0;
+    return { ...entry, source: "cache", creditsCharged: 0, remainingQuota };
+  }
+
+  return async function search(input: LensQuery, visitor: Visitor): Promise<LensSearchResponse> {
+    const key = cacheKey(input);
+    const seed = warm(input);
+    if (seed) return cached(seed, visitor);
+    let owner: string | undefined;
+    try {
+      const prior = await store.cache(key, now());
+      if (prior) return cached(prior, visitor);
+      if (!liveEnabled) throw new LensFailure("upstream", "Live Lens search is unavailable. Try a curated action.");
+
+      const pending = inFlight.get(key);
+      if (pending) return cached(await pending, visitor);
+      let complete!: (entry: CachedSearch) => void;
+      let fail!: (error: unknown) => void;
+      const settled = new Promise<CachedSearch>((resolve, reject) => { complete = resolve; fail = reject; });
+      void settled.catch(() => undefined);
+      inFlight.set(key, settled);
+      try {
+        const lease = randomUUID();
+        if (!await store.acquire(key, lease, now())) {
+          const finished = await store.cache(key, now());
+          if (finished) { complete(finished); return cached(finished, visitor); }
+          throw new LensFailure("upstream", "This query is already running. Try again in a moment.");
+        }
+        owner = lease;
+        const finished = await store.cache(key, now());
+        if (finished) { complete(finished); return cached(finished, visitor); }
+        const remainingQuota = await store.reserve(now(), visitor, reservation);
+        if (remainingQuota === undefined) throw new LensFailure("quota", "The daily Lens credit limit has been reached.");
+        const { results, creditsCharged } = await upstream(input);
+        const entry = { ...input, cachedAt: now().toISOString(), results };
+        const saved = await store.save(key, entry).then(() => true, () => false);
+        if (saved) complete(entry);
+        else fail(new LensFailure("upstream", "Lens couldn't save these results. Try a curated action."));
+        return { ...input, results, creditsCharged, remainingQuota, source: "live" };
+      } catch (error) {
+        fail(error);
+        throw error;
+      } finally {
+        inFlight.delete(key);
+      }
+    } catch (error) {
+      if (error instanceof LensFailure) throw error;
+      if (error instanceof OrianeTimeoutError) throw new LensFailure("timeout", "Oriane took too long. Try a curated action.");
+      throw new LensFailure("upstream", "Lens search is temporarily unavailable. Try a curated action.");
+    } finally {
+      if (owner) await store.release(key, owner).catch(() => undefined);
+    }
+  };
+}

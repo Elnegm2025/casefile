@@ -13,15 +13,18 @@ type AssetResponse = operations["createAsset"]["responses"][201]["content"]["app
 const base = "https://connect.oriane.xyz";
 const maxRows = 20;
 
+export class OrianeTimeoutError extends Error {}
+
 export class Oriane {
   private readonly key: string;
   private prices?: Price[];
   private reserved = 0;
   private requests = 0;
   private reported = 0;
+  private assetsReported = 0;
   private requestIds: string[] = [];
 
-  constructor(private readonly budget = 60) {
+  constructor(private readonly budget = 60, private readonly signal?: AbortSignal) {
     const key = process.env.ORIANE_API_KEY?.trim();
     if (!key) throw new Error("Set ORIANE_API_KEY in the server environment.");
     if (!Number.isSafeInteger(budget) || budget < 1 || budget > 200) {
@@ -36,21 +39,31 @@ export class Oriane {
       if (this.requests >= 8) throw new Error("Oriane request cap reached.");
       this.requests++;
       let response: Response;
+      const timeout = AbortSignal.timeout(path.includes("sort=visualSimilarity") ? 35000 : 12000);
+      const signal = this.signal ? AbortSignal.any([this.signal, timeout]) : timeout;
       try {
         response = await fetch(base + path, {
           method: body === undefined ? "GET" : "POST",
           headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
           body: body === undefined ? undefined : JSON.stringify(body),
-          signal: AbortSignal.timeout(path.includes("sort=visualSimilarity") ? 35000 : 12000),
+          signal,
           redirect: "error",
           cache: "no-store",
         });
       } catch {
+        if (signal.aborted) throw new OrianeTimeoutError("Oriane request timed out.");
         if (attempt + 1 === attempts) throw new Error("Oriane network request timed out or failed.");
         await new Promise((resolve) => setTimeout(resolve, 500));
         continue;
       }
-      if (response.ok) return response.json() as Promise<T>;
+      if (response.ok) {
+        try {
+          return await response.json() as T;
+        } catch (error) {
+          if (signal.aborted) throw new OrianeTimeoutError("Oriane response timed out.");
+          throw error;
+        }
+      }
       if (attempt + 1 < attempts && [500, 502, 503, 504].includes(response.status)) {
         await new Promise((resolve) => setTimeout(resolve, 500));
         continue;
@@ -72,6 +85,10 @@ export class Oriane {
     if (!text.trim() || text.length > 300) throw new Error("Provide a visual description up to 300 characters.");
     await this.reserve("create_asset", "call", 1);
     const result = await this.request<AssetResponse>("/rest/assets", { type: "text", text });
+    const { creditsConsumed, requestId } = result.metadata;
+    if (!Number.isSafeInteger(creditsConsumed) || creditsConsumed! < 0) throw new Error("Missing Oriane asset usage.");
+    this.assetsReported += creditsConsumed!;
+    this.requestIds.push(requestId);
     return result.data.id;
   }
 
@@ -84,12 +101,17 @@ export class Oriane {
       throw new Error("Unexpected Oriane search response.");
     }
     const { creditsConsumed, requestId } = result.metadata;
-    this.reported += creditsConsumed ?? 0;
+    if (!Number.isSafeInteger(creditsConsumed) || creditsConsumed! < 0) throw new Error("Missing Oriane search usage.");
+    this.reported += creditsConsumed!;
     this.requestIds.push(requestId);
     return result;
   }
 
   get searchUsage() {
     return { reportedCredits: this.reported, reservedCredits: this.reserved, requestIds: [...this.requestIds] };
+  }
+
+  get totalUsage() {
+    return { ...this.searchUsage, reportedCredits: this.reported + this.assetsReported };
   }
 }

@@ -90,3 +90,36 @@ This authorized local command still **charges the Oriane wallet** and has its ow
 | **Wallet delta** | **5,096** |
 
 Live generation returned validated Connect the Dots cases for technology (`dispatch-a6e451719345fe1061`), sports (`dispatch-36dd6815a43b84ec5f`) and internet culture (`dispatch-ae1709cce1fc1f200c`). These local probes did not publish to Blob; private persistence and quota concurrency are covered using a fake document store.
+
+## V3 Detective Lens
+
+`POST /api/lens/search` takes `{missionId, actionId}` or `{missionId, query, mode}`. Actions are resolved on the server. Free input allows 3–120 characters (letters, marks, numbers, spaces and limited punctuation), normalized with NFKC, case folding and collapsed spaces. A successful response includes the actual query, `text` or `visual`, unique real cards, current-request credits charged and remaining spendable quota. `source: "cache"` includes `cachedAt` and always charges zero. Errors have a `kind` and `message`: `invalid` (400), `quota` (429), `upstream` (503), or `timeout` (504).
+
+- **Retrieval:** exact caption phrase or verified text-to-visual similarity, restricted to YouTube videos. Search up to four basic rows and fetch at most one full row by exact Oriane ID for richer inspection; reviewed snapshots can include other independently reviewed full rows. Captions, timestamped OCR/transcript and available frames are excerpts of the actual response. Original and official embed URLs come from verified platform IDs. Missing views are `null`, never zero by inference. Similarity is not proof.
+- **Spend:** the Oriane client checks workspace pricing before paid calls and never retries a billable POST. Reserve up to 58 credits (4 × 2 basic + 1 × 48 full + 2 for a visual text asset), with a 40-second Oriane deadline. Reservations aren't refunded; failures may still be charged. The UTC day limits are **232 credits per cookie and per IP**, **1,160 credits globally**. A visitor without a trusted Vercel IP shares an IP bucket. Limits are separate from admin generation. Reported charges come from Oriane's usage metadata; remaining quota reflects conservative reservations, not wallet balance.
+- **Configuration:** set server-only `ORIANE_API_KEY` and `BLOB_READ_WRITE_TOKEN` for deployed live search. `CASEFILE_LENS_LIVE=0` disables new paid searches while leaving any genuine cached results available. The shared private Blob store uses ETag-guarded quota and query leases, and stores normalized-mode/query cache entries with a seven-day freshness window. Missing Blob/failed reservations never permit deployed paid calls. Local development can use process-lifetime memory; committed reviewed cache is always available. Deployments using the same Blob store share the quota.
+- **Flagship:** `the-miniature-alibi` begins with Screen Brief's Clayface suit (`cnt_d87d356ce5f0fdd034859e3a2e94`): it is a real practical effect but does not prove how a crew can simulate a full-size vehicle or environment. The verified answer is **filming physical scale models (miniature effects)**. ILM's [modelmaking retrospective](https://www.ilm.com/evolutions-digital-model-shop-modelmaking-legacy-future-vfx/) independently confirms the method and notes that physical work can be combined with CG.
+
+| Action | Actual query and recorded request | Editorial review |
+| --- | --- | --- |
+| Search the effects credits | Text: `practical effects` (`req_uxDwx3CHY6MblHNOP9UJXTh2sG5p`) | **Supports:** MiniaturesFX Taxi remake (`cnt_7dca9c3f6e5e1bc64b9199aedf96`), caption gives 1/18 scale and the 21.44s frame shows people lifting bridge sections; Corridor Crew (`cnt_b06a367fb4499a7bdd82aa013d98`), 247.694s transcript describes scale details and the 249.05s frame shows kit parts. **Decoys:** legislation (`cnt_afacafa86319074bb6cc106938bd`) and a concert promo (`cnt_2eb0e7e622cf4b31a41f91955951`). |
+| Trace what was built on set | Text: `miniature set` (`req_npxrEpyVKIGFwM8cVbwnepfnxaWo`) | **Supports:** Taxi remake. The second Taxi clip (`cnt_7aad3f3d92699319f1e40bcd6c27`) shows the same build and is not independent; Titanic (`cnt_2b47bab6293b2fff1e08fee30d12`) and metro (`cnt_15c9f8f555fb08c210139fc74789`) are uncorroborated claims in this dossier. |
+| Compare models and workbenches | Visual: `small model cars and a miniature bridge on a filmmaking workbench` (`req_0DWDmya3yoD9lO27scygug5M3S98`) | **Supports:** Taxi remake and BBC Archive (`cnt_63c19bc7cb92bd4ecf4ae7774d45`): 297.24s and 317.293s transcript, spacecraft models at 298s and the Red Dwarf airlock at 317.4s. **Decoys:** theme-park design (`cnt_ea92f1d821257434a7fc55ffe46d`) and a Cars fan display (`cnt_875c1a7a6dd05d2cf31bd17c2029`). |
+
+The commit contains the actual normalized queries, discovery timestamp, reviewed card projections and request IDs. Equipment, captions and images above were inspected; richer lookups were `req_uMTv9fzehrODvRDhnDnYtTEomnql` and `req_xFMYLMi29We2cf9WnhJSVVs0Ty7I`. Mission data and answer keys stay on the server. Use `getMissionBrief(id)` for the briefing and `validateDeduction(id, input)` on the server to verify exact Oriane IDs, independently reviewed attributes and a concrete observation. The UI owns retry, progression and award deduplication. `data/missions/academy.ts` maps lessons 1, 2 and 4 to existing reviewed cases; lesson 3 uses the same Lens endpoint.
+
+### V3 credit ledger (December 12, 2026)
+
+| Operation | Credits |
+| --- | ---: |
+| Starting wallet allowance; no extra credits | 21,114 |
+| Text probes (39 billed basic rows): Orion reentry 0, Orion heat shield 0, Orion splashdown 0, heat shield 2, atmospheric reentry 0, splashdown 8, artemis ii 8, ablative heat shield 0, practical effects 8, movie miniatures 0, stop motion 8, miniature set 8, behind the scenes 8, scale model 8, model maker 8, industrial light and magic 4, miniatures 8 | 78 |
+| Visual workbench query: one text asset + four basic rows | 10 |
+| Exact-ID review: four full rows (Taxi, Corridor Crew, Screen Brief, alternate Taxi) + one full BBC Archive row | 240 |
+| Local live route verification for `miniatures`: four basic rows + one full row | 56 |
+| Local uncached visual probe (`physical scale models built for television`): timed-out search, 2-credit wallet delta for its preceding text asset | 2 |
+| Cache recheck, input validation, wallet and pricing GETs | 0 |
+| **Wallet delta** | **386** |
+| **Ending allowance; no extra credits** | **20,728** |
+
+Live route transcript: `query="miniatures" source=live creditsCharged=56 remainingQuota=174` → `cnt_7dca9c3f6e5e1bc64b9199aedf96`, `cnt_8961581e373cce09a4572151097f`, `cnt_78705e34065042e92616ca245a57`, `cnt_92756fa8d3dd749e2315d9632377`. The same request as `" MINIATURES  "` returned the same IDs with `source=cache creditsCharged=0 cachedAt=2026-12-12T09:14:27.539Z`. The reviewed visual action returned its committed genuine cache separately.

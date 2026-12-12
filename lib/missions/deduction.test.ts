@@ -1,0 +1,59 @@
+import { describe, expect, it, vi } from "vitest";
+import { caseSeeds } from "../../data/cases/v2";
+import { starterChallenges } from "../../data/missions/academy";
+import { sourceIds } from "../../data/missions/starter";
+import { validateDeduction } from "./deduction";
+import { flagshipMissionId, getMission, getMissionBrief, getWarmSearch, lensLessonMissionId } from "./index";
+
+vi.mock("server-only", () => ({}));
+
+const relevant = [sourceIds.taxi, sourceIds.corridor];
+const decoy = "cnt_2eb0e7e622cf4b31a41f91955951";
+const submit = (theory: string, evidenceIds: string[], observation = "The bridge was built at 1/18 scale") =>
+  validateDeduction(flagshipMissionId, { theory, evidenceIds, observation });
+
+describe("mission verification", () => {
+  it("uses reviewed cases for lessons 1, 2 and 4 and projects only the client briefing", () => {
+    for (const lesson of [starterChallenges.observation, starterChallenges.connections, starterChallenges.signalVsNoise]) {
+      expect(caseSeeds.some(({ id }) => id === lesson.challenge.id)).toBe(true);
+    }
+    const brief = getMissionBrief(flagshipMissionId)!;
+    expect(brief.actions).toHaveLength(3);
+    expect(brief.actions[0]).toEqual({ id: "scan-effects", label: "Search the effects credits" });
+    expect(brief).not.toHaveProperty("acceptedAnswer");
+    expect(brief).not.toHaveProperty("supportingEvidenceByOrianeId");
+    for (const action of getMission(flagshipMissionId)!.actions) {
+      expect(getWarmSearch(action)?.results.length).toBeGreaterThan(1);
+    }
+  });
+
+  it("awards full mastery for a correct theory grounded in two distinct sources and a clue", () => {
+    expect(submit("Scale models!", relevant)).toMatchObject({
+      outcome: "full", evidenceVerdicts: relevant.map((orianeId) => ({ orianeId, status: "supporting" })),
+      feedback: expect.stringContaining("legislation"),
+      skillAwards: [{ skill: "deduction", points: 3 }, { skill: "verification", points: 2 }],
+    });
+    expect(submit("miniatures", [sourceIds.taxi, sourceIds.bbc], "BBC shows a model spacecraft")?.outcome).toBe("full");
+  });
+
+  it("does not award mastery for a correct theory with wrong evidence, duplicate IDs, or a generic observation", () => {
+    expect(submit("Miniature effects", [decoy, "cnt_fabricated"])).toMatchObject({
+      outcome: "partial-no-evidence", skillAwards: [],
+      evidenceVerdicts: [{ status: "irrelevant" }, { status: "unverified" }],
+    });
+    expect(submit("scale models", [sourceIds.taxi, sourceIds.taxi])?.outcome).toBe("partial-no-evidence");
+    expect(submit("scale models", relevant, "Looks very similar")?.outcome).toBe("partial-no-evidence");
+  });
+
+  it("separates a wrong theory with a relevant clue from an unsupported guess", () => {
+    expect(submit("CGI", [sourceIds.corridor])).toMatchObject({ outcome: "wrong-with-relevant-evidence", skillAwards: [], feedback: expect.stringContaining("ladders") });
+    expect(submit("CGI", [decoy])?.outcome).toBe("wrong");
+    expect(submit("scale models", ["https://example.com"])).toBeUndefined();
+  });
+
+  it("completes the Lens lesson only with the independent archive source and a specific clue", () => {
+    expect(validateDeduction(lensLessonMissionId, {
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation: "The Red Dwarf airlock uses kit parts",
+    })).toMatchObject({ outcome: "full", skillAwards: [{ skill: "discovery", points: 2 }] });
+  });
+});
