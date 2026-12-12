@@ -2,13 +2,14 @@
 
 import { useSyncExternalStore } from "react";
 import type { PlayerProfile } from "@/lib/contracts/index";
+import { applyLessonAttempt, initialAcademy, type AcademyProgress } from "@/lib/mastery/progress";
 import type { Attempt } from "./progress";
 
 export type Draft = { active: number; pins: readonly string[]; choice: string; order: readonly string[]; hints: readonly string[]; guessing: boolean };
-type PlayerState = { profile: PlayerProfile | null; started: boolean; activeId: string | null; drafts: Record<string, Draft>; attempts: readonly Attempt[] };
+type PlayerState = { profile: PlayerProfile | null; started: boolean; activeId: string | null; drafts: Record<string, Draft>; attempts: readonly Attempt[]; academy: AcademyProgress };
 const key = "casefile.v2.player";
 const event = "casefile-v2-change";
-const initial: PlayerState = { profile: null, started: false, activeId: null, drafts: {}, attempts: [] };
+const initial: PlayerState = { profile: null, started: false, activeId: null, drafts: {}, attempts: [], academy: initialAcademy };
 let cachedRaw: string | null = null;
 let cached = initial;
 const serverState = () => initial;
@@ -44,6 +45,11 @@ export const usePlayerReady = () => useSyncExternalStore(subscribe, () => true, 
 export const saveProfile = (profile: PlayerProfile | null) => update((state) => ({ ...state, profile, started: true }));
 export const saveDraft = (id: string, draft: Draft) =>
   update((state) => ({ ...state, activeId: id, drafts: { ...state.drafts, [id]: draft } }));
+
+export const saveActiveLesson = (id: string | null) => update((state) => ({ ...state, academy: { ...state.academy, activeLessonId: id } }));
+export const saveDailyTarget = (target: number) => update((state) => ({ ...state, academy: { ...state.academy, dailyTarget: target } }));
+export const recordLessonAttempt = (...args: Parameters<typeof applyLessonAttempt> extends [AcademyProgress, ...infer Tail] ? Tail : never) =>
+  update((state) => ({ ...state, academy: applyLessonAttempt(state.academy, ...args) }));
 
 export function recordCompletion(attempt: Attempt) {
   update((state) => {
