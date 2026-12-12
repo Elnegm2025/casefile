@@ -77,16 +77,16 @@ export function Desk({ cases }: { cases: readonly CaseSummary[] }) {
           <h1>{profile?.nickname ?? "Guest detective"}</h1><p>{rank} · Level {progress.level}</p>
           <button className="v2-button subtle" onClick={() => setEditing(true)}>{profile ? "Edit profile" : "Build a profile"}</button></div>
         <dl className="v2-stats">
-          <div><dt>XP</dt><dd>{progress.xp}</dd></div><div><dt>Closed</dt><dd>{completed.length}</dd></div>
+          <div><dt>XP</dt><dd>{progress.xp}</dd></div><div><dt>Completed</dt><dd>{completed.length}</dd></div>
           <div><dt>Correct</dt><dd>{Math.round(progress.correctRate * 100)}%</dd></div><div><dt>Streak</dt><dd>{progress.streak}d</dd></div>
         </dl>
-        <section className="v2-section"><h2>Achievements</h2><p>{progress.achievements.join(" · ") || "Close your first case to earn a badge."}</p></section>
+        <section className="v2-section"><h2>Achievements</h2><p>{progress.achievements.join(" · ") || "Complete your first case to earn a badge."}</p></section>
         {profile && <section className="v2-section"><h2>Your preferences</h2><p>{readable(profile.difficulty)} · {profile.interests.map(readable).join(", ") || "All interests"}</p>
           <p>{profile.preferredMechanics.map((mechanic) => names[mechanic]).join(" · ") || "All mechanics"}</p></section>}
         <section className="v2-section"><h2>Completed investigations</h2>
           {completed.length ? <ul className="v2-history">{progress.completedCases.map((result) => <li key={result.caseId}>
             <Link href={`/play/cases/${result.caseId}`}>{cases.find((entry) => entry.id === result.caseId)?.title ?? result.caseId}</Link>
-            <span>{result.correct ? "Solved" : "Closed"}</span>
+            <span>{result.correct ? "Solved" : "Incorrect deduction"}</span>
           </li>)}</ul> : <p>Your case history will appear here after you lock in an answer.</p>}
         </section>
       </>}

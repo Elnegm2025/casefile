@@ -132,7 +132,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
   function shareText() {
     if (state.stage !== "results") return "";
     const { result } = state;
-    return `CASEFILE · ${dossier.title}\n${result.correct ? "Solved" : "Case closed"} · ${result.score}/${maxScore} points · ${result.hints} hint${result.hints === 1 ? "" : "s"}\n${window.location.href}`;
+    return `CASEFILE · ${dossier.title}\n${result.correct ? "Solved" : "Incorrect deduction"} · ${result.score}/${maxScore} points · ${result.hints} hint${result.hints === 1 ? "" : "s"}\n${window.location.href}`;
   }
 
   async function share() {
@@ -160,7 +160,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
     ctx.font = "900 67px system-ui"; ctx.fillText(dossier.title, 75, 260, 1050);
     ctx.font = "900 82px system-ui"; ctx.fillText(`${state.result.score} / ${maxScore}`, 75, 386);
     ctx.font = "600 27px sans-serif";
-    ctx.fillText(`${state.result.correct ? "Solved" : "Case closed"} · ${state.result.hints} hint${state.result.hints === 1 ? "" : "s"} used`, 75, 465);
+    ctx.fillText(`${state.result.correct ? "Solved" : "Incorrect deduction"} · ${state.result.hints} hint${state.result.hints === 1 ? "" : "s"} used`, 75, 465);
     ctx.fillText("Real videos. Hidden clues. Infinite mysteries.", 75, 551);
     const a = document.createElement("a");
     a.href = canvas.toDataURL("image/png"); a.download = `casefile-${dossier.id}.png`; a.click();
@@ -211,7 +211,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
       </>}
 
       {state.stage === "reveal" && <>
-        <div className="verdict">{state.result.correct ? <Check size={22} /> : <X size={22} />} {state.result.correct ? "Your deduction was correct." : `Your guess: ${dossier.choices[state.result.selected]}.`}</div>
+        <div className="verdict">{state.result.correct ? <Check size={22} /> : <X size={22} />} {state.result.correct ? "Your deduction was correct." : `Incorrect guess: ${dossier.choices[state.result.selected]}.`}</div>
         <p className="reveal-copy">{dossier.reveal}</p>
         <Reconstruction dossier={dossier} />
         <div className="actions"><button className="button primary" onClick={() => dispatch({ type: "results" })}>View case report <ArrowRight size={19} /></button>
@@ -223,7 +223,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
           <p className="eyebrow"><Crosshair size={19} /> CASEFILE / DECLASSIFIED</p>
           <h2>{dossier.title}</h2>
           <p className="big-score">{views.format(state.result.score)} <span>/ {views.format(maxScore)} pts</span></p>
-          <div className="result-details"><span>{state.result.correct ? <Check size={20} /> : <X size={20} />} {state.result.correct ? "Solved" : "Case closed"}</span>
+          <div className="result-details"><span>{state.result.correct ? <Check size={20} /> : <X size={20} />} {state.result.correct ? "Solved" : "Incorrect deduction"}</span>
             <span><Lightbulb size={20} /> {state.result.hints} {state.result.hints === 1 ? "hint" : "hints"}</span><span><Fire size={20} /> {streak} {streak === 1 ? "day" : "days"} streak</span></div>
         </div>
         <div className="actions"><button className="button primary" onClick={share}><ShareNetwork size={19} /> Share result</button>

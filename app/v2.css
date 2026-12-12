@@ -185,7 +185,9 @@ body:has(.v2) > :is(.site-header, .site-footer) { display: none; }
 .v2-result { max-width: 820px; }
 .v2:has(.v2-verdict) { padding: 0; }
 .v2:has(.v2-verdict) > .v2-top { display: none; }
-.v2-verdict { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: clamp(24px,6vw,100px); background: radial-gradient(ellipse at 12% 2%,#ffebb5,transparent 58%),#ea9cae; }
+.v2-verdict { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: clamp(24px,6vw,100px); }
+.v2-verdict[data-correct=false] { background: linear-gradient(155deg,#e8eef2,#a5b7c8); }
+.v2-verdict[data-correct=false] .v2-verdict-xp { border-color: transparent; color: #34495c; font-weight: 650; }
 .v2-verdict[data-correct=true] { background: radial-gradient(ellipse at 16% 3%,#f5ff86,transparent 65%),#73c9b4; }
 .v2-verdict-inner { display: grid; justify-items: center; gap: 13px; }
 .v2-verdict .v2-verdict-inner h1 { font-size: clamp(4rem, 13vw, 12rem); line-height: .84; max-width: 9ch; margin: 4px 0 10px; }

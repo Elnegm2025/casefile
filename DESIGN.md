@@ -16,7 +16,7 @@ Use strong visual variance in the case art, medium density in the desk, and quie
 | Cherry | `#ad2855` | The sole interface accent: progress, focus, and selection edges. |
 | Registration Line | `#d4c5cf` | Fine dividers and quiet control boundaries. |
 
-Case colors are art direction, not competing button accents. Blue Hour uses periwinkle and cobalt halftone; Light Above the Roofs uses butter and apricot cut paper; Arches uses oxblood and cream block print; Loop uses guava, blush and electric-blue overprint; Thames uses spearmint, acid citron and ink registration lines. Let a pale version light up the investigation canvas. Only the confirmation uses a full-viewport gradient: citron into teal for solved, apricot into rose for closed. Never use purple/lime neon gradients, decorative glows, or answer imagery.
+Case colors are art direction, not competing button accents. Blue Hour uses periwinkle and cobalt halftone; Light Above the Roofs uses butter and apricot cut paper; Arches uses oxblood and cream block print; Loop uses guava, blush and electric-blue overprint; Thames uses spearmint, acid citron and ink registration lines. Let a pale version light up the investigation canvas. Only the verdict uses a full-viewport gradient: citron into teal for a correct deduction, frost into slate blue for an incorrect one. Never use purple/lime neon gradients, decorative glows, or answer imagery.
 
 ## 3. Typography
 
@@ -27,7 +27,7 @@ Bricolage Grotesque, self-hosted, carries expressive, compact headlines (700–8
 - **Posters:** Treat each seed case as a separate composition with a specific silhouette, type scale, texture and palette. Art is decorative and absent from the accessible name. For expanding inventory, use a mechanically appropriate graphic with the case palette and case-edition mark. Never fetch a raw evidence image into a poster.
 - **Controls:** Make actions ink pills and secondary actions chalk. Show selection with a contrast change plus a visible check where appropriate, and press in before springing back. A floating rail earns translucent material by moving over real content. Keep tap targets at least 44px, keyboard focus visible, and native form semantics.
 - **Cards and fields:** Lift the featured poster; keep secondary rails and evidence notes quieter. Use one outlined input with a persistent label, inline errors, and a useful empty or unavailable state.
-- **Verdict:** Lock-in exits the evidence palette and opens an entire confirmation scene, not a toast or a report banner. State the result and earned XP, then let the player open the report. Do not dismiss it on a timer.
+- **Verdict:** Lock-in opens a full-screen result. Reserve the sparkle, sweep and spring for a correct deduction. Use a cross and a short fade for an incorrect deduction, and label its XP as earned for the attempt, not the solve. Let the player open the report; never dismiss the verdict on a timer.
 
 ## 5. Layout and motion
 

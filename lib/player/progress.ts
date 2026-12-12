@@ -21,7 +21,7 @@ export function progressFrom(attempts: readonly Attempt[], now = new Date()): Pr
     xp, level: 1 + Math.floor(xp / 200), completedCases: attempts,
     correctRate: attempts.length ? correctCount / attempts.length : 0, streak,
     achievements: [
-      ...(attempts.length ? ["First file closed"] : []),
+      ...(attempts.length ? ["First investigation completed"] : []),
       ...(correctCount ? ["Sharp instincts"] : []),
       ...(streak >= 3 ? ["Three-day trail"] : []),
       ...(attempts.length >= 5 ? ["Case collector"] : []),

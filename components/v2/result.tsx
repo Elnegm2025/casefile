@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle, DownloadSimple, LinkSimple, Play, ShareNetwork, Sparkle } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, DownloadSimple, LinkSimple, Play, ShareNetwork, Sparkle, XCircle } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState, type RefObject } from "react";
 import type { InvestigationCase, Resolution } from "@/lib/game/investigation";
@@ -19,7 +19,10 @@ export function Result({ entry, result, xp, heading }: {
   const [showReport, setShowReport] = useState(false);
   const reduce = useReducedMotion();
   const challenge = () => new URL(`/play/cases/${entry.id}`, window.location.origin).href;
-  const score = result.correct ? "Solved" : "Closed";
+  const score = result.correct ? "Solved" : "Incorrect deduction";
+  const verdictXp = result.correct
+    ? xp ? `+${xp} XP` : "Replay · no extra XP"
+    : xp ? `${xp} XP for the attempt` : "Replay · 0 XP earned";
   const copy = async (text: string, message: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -31,7 +34,7 @@ export function Result({ entry, result, xp, heading }: {
     }
   };
   const share = async () => {
-    const text = `CASEFILE · ${entry.title}\n${score}${xp ? ` · +${xp} XP` : ""}\nTry this case: ${challenge()}`;
+    const text = `CASEFILE · ${entry.title}\n${score}${xp ? ` · ${verdictXp}` : ""}\nTry this case: ${challenge()}`;
     if (navigator.share) {
       try { await navigator.share({ text }); setNotice("Result shared."); return; }
       catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; }
@@ -56,7 +59,7 @@ export function Result({ entry, result, xp, heading }: {
     ink.font = "bold 66px sans-serif";
     ink.fillText(entry.title, 83, 267, 1030);
     ink.font = "bold 56px sans-serif";
-    ink.fillText(`${score}${xp ? ` · +${xp} XP` : ""}`, 83, 377, 1030);
+    ink.fillText(`${score}${xp ? ` · ${verdictXp}` : ""}`, 83, 377, 1030);
     ink.font = "30px sans-serif";
     ink.fillText("Real videos. Hidden clues. Infinite mysteries.", 83, 531);
     const link = document.createElement("a");
@@ -66,14 +69,15 @@ export function Result({ entry, result, xp, heading }: {
     setNotice("Result card downloaded.");
   };
   if (!showReport) return <section className="v2-verdict" data-correct={result.correct} aria-labelledby="verdict-title">
-    <span className="v2-verdict-echo" aria-hidden="true" />
+    {result.correct && <span className="v2-verdict-echo" aria-hidden="true" />}
     <motion.div className="v2-verdict-inner"
-      initial={reduce ? false : { scale: .91, y: 24 }} animate={{ scale: 1, y: 0 }}
-      transition={{ type: "spring", stiffness: 150, damping: 15 }}>
-      <span aria-hidden>{result.correct ? <Sparkle size={64} weight="duotone" /> : <CheckCircle size={64} weight="duotone" />}</span>
-      <h1 id="verdict-title" ref={heading} tabIndex={-1}>{result.correct ? "Case cracked." : "Case closed."}</h1>
-      <p>{result.correct ? "Your deduction was right." : "That deduction didn’t fit. See what the evidence shows."}</p>
-      <span className="v2-verdict-xp">{xp ? `+${xp} XP` : "Replay · no extra XP"}</span>
+      initial={reduce ? false : result.correct ? { scale: .91, y: 24 } : { opacity: 0, y: 8 }}
+      animate={result.correct ? { scale: 1, y: 0 } : { opacity: 1, y: 0 }}
+      transition={result.correct ? { type: "spring", stiffness: 150, damping: 15 } : { duration: .22 }}>
+      <span aria-hidden>{result.correct ? <Sparkle size={64} weight="duotone" /> : <XCircle size={64} weight="duotone" />}</span>
+      <h1 id="verdict-title" ref={heading} tabIndex={-1}>{result.correct ? "Case cracked." : "Cold trail."}</h1>
+      <p>{result.correct ? "Your deduction was right." : "Your deduction was incorrect. The report explains why."}</p>
+      <span className="v2-verdict-xp">{verdictXp}</span>
       <Press className="v2-button" onClick={() => {
         setShowReport(true);
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -82,7 +86,7 @@ export function Result({ entry, result, xp, heading }: {
     </motion.div>
   </section>;
   return <div className="v2-play-body v2-result">
-    <header className="v2-report-heading"><h1 ref={heading} tabIndex={-1}>Case report.</h1><p>{entry.title} · {score}{xp ? ` · +${xp} XP` : ""}</p></header>
+    <header className="v2-report-heading"><h1 ref={heading} tabIndex={-1}>Case report.</h1><p>{entry.title} · {score}{xp ? ` · ${verdictXp}` : ""}</p></header>
     <section className="v2-section"><h2>{result.answer}</h2><p>{result.summary}</p></section>
     <section className="v2-section">
       <h2>The evidence, unsealed.</h2>
