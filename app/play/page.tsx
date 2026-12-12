@@ -5,7 +5,7 @@ import { caseSummary } from "@/lib/game/investigation";
 import { caseStore } from "./store";
 
 export default function Play() {
-  return <Suspense fallback={<main className="v2 v2-loading"><p role="status">Opening the case desk…</p></main>}><Library /></Suspense>;
+  return <Suspense fallback={<main className="v2 v2-loading"><p role="status">Opening Detective Academy…</p></main>}><Library /></Suspense>;
 }
 
 async function Library() {

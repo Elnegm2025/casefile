@@ -82,7 +82,7 @@ export function Onboarding({ cases, initial, onSave, onSkip }: {
         <div className="v2-onboard-actions">
           {step > 0 && <button className="v2-button subtle" type="button" aria-label="Previous step" onClick={() => next(step - 1)}><ArrowLeft size={21} /></button>}
           <button className="v2-button" type="button" disabled={step === 1 && !profile.nickname.trim()}
-            onClick={() => step === 5 ? finish() : next(step + 1)}>{step === 0 ? "Build my profile" : step === 5 ? "Go to my case desk" : "Continue"} <ArrowRight size={21} /></button>
+            onClick={() => step === 5 ? finish() : next(step + 1)}>{step === 0 ? "Build my profile" : step === 5 ? "Go to Detective Academy" : "Continue"} <ArrowRight size={21} /></button>
         </div>
       </section>
     </div>

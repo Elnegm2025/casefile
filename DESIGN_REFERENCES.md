@@ -30,3 +30,13 @@ The poster, page backdrop and archive swatches use only flat color samples from 
 The home capture (screen `fdd31947` in the [Partiful iOS collection](https://mobbin.com/apps/partiful-ios-8d86fde9-d2bf-43ad-9a45-62818f75d1aa)) informed collectible poster rails and a compact floating navigation bar. CASEFILE uses Play, Explore and Profile. The local Impeccable and UI/UX Pro Max skills informed the hierarchy, responsive layouts, interaction states and reduced-motion treatment; CASEFILE does not use their generic marketing layout or Partiful artwork.
 
 The second visual pass makes each case a different print edition, following the theme and effect flows rather than reusing one poster template. The RSVP confirmation now maps to a full-screen, two-outcome verdict with a player-controlled handoff to the report. The local Stitch Taste Design and Stitch Design MD skills informed the [design system](DESIGN.md); native buttons and a small React motion primitive keep the existing interaction semantics.
+
+## V3 Academy flow research — Duolingo iOS
+
+| Mobbin flow | CASEFILE adaptation |
+| --- | --- |
+| [Home and path](https://mobbin.com/flows/08dc9b37-c078-458f-98ae-9c71fe8fd85f) | An offset, connected path with an illustrated chapter masthead and explicit locked, next and completed states. |
+| [Completing a lesson](https://mobbin.com/flows/40841c36-1296-4b96-95a1-1e1c60c64b83) | Separate checking an answer from claiming the moment: immediate explanation, a clearly named skill reward and one next action. |
+| [Mistakes](https://mobbin.com/flows/59fc4768-ccbb-450f-a8b0-f660c9c6fcaf) and [Practice](https://mobbin.com/flows/b71fd80e-4317-4c42-9d38-e402183d77e2) | Give unfinished learning a named place in the field record and let the player reopen the matching lesson from its explanation. |
+
+Partiful remains the primary art direction. The Academy uses original fingerprint print art and skill stamps; no reference artwork or characters are used in the product.
