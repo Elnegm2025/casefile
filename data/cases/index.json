@@ -4,7 +4,7 @@
     "mode": "archaeology",
     "title": "Three Views of the Thames",
     "releaseDate": "2026-12-08",
-    "briefing": "A tall ship, a camera test, and a snowy film promotion all feature Tower Bridge. Put the three uploads in order from oldest to newest. Use the posts’ UTC publication timestamps, not the scenes’ apparent age.",
+    "briefing": "A tall ship, a camera test, and a snowy film promotion all feature Tower Bridge. Look for clues to the upload order. The age of a scene can be misleading.",
     "choices": [
       "02 → 03 → 01",
       "01 → 03 → 02",
@@ -14,7 +14,7 @@
     "answerIndex": 3,
     "hints": [
       "The tall ship is in the newest post.",
-      "The snowy costumes are from a film promotion, not historical footage."
+      "The camera test was uploaded after the snowy promotion."
     ],
     "reveal": "The film promotion was published on November 10, the camera test on November 11, and the tall ship clip on November 13 (all in 2026, UTC). That is the order of these three uploads, not the origin of the event or any trend.",
     "verificationUrl": "https://www.towerbridge.org.uk/",

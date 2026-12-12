@@ -22,7 +22,7 @@ Open [localhost:3000](http://localhost:3000). Play the latest case, pick a mode,
 
 - **Where in the World?** Identify the public landmark shown in three videos. Three cases.
 - **The Common Thread.** Find the activity, object, or theme that connects three seemingly unrelated clips. One case.
-- **Internet Archaeology.** Order three posts by their Oriane publication timestamps. First in this evidence set does not mean first on the internet. One case.
+- **Internet Archaeology.** Deduce the order of three posts from clues. Exact UTC upload dates, playback, and original links unlock after the guess is submitted. First in this evidence set does not mean first on the internet. One case.
 
 ## Checks
 
@@ -33,8 +33,8 @@ npm test
 npm run build
 ```
 
-The production build prerenders all five playable cases. The ten automated tests cover clue and chronology validation, scoring, hint limits, results persistence, and UTC streaks.
+The production build prerenders all five playable cases. The eleven automated tests cover clue and chronology validation, sealed upload dates, scoring, hint limits, results persistence, and UTC streaks.
 
-**Screenshots:** [Case desk](docs/screenshots/01-case-desk.png) · [Evidence](docs/screenshots/02-evidence.png) · [Case report](docs/screenshots/03-report.png) · [Mobile evidence](docs/screenshots/04-mobile-evidence.png) · [Downloadable card](docs/screenshots/05-shared-card.png) · [Chronology choices](docs/screenshots/06-chronology.png) · [Archive](docs/screenshots/07-archive.png)
+**Screenshots:** [Case desk](docs/screenshots/01-case-desk.png) · [Evidence](docs/screenshots/02-evidence.png) · [Case report](docs/screenshots/03-report.png) · [Mobile evidence](docs/screenshots/04-mobile-evidence.png) · [Downloadable card](docs/screenshots/05-shared-card.png) · [Sealed chronology choices](docs/screenshots/06-chronology.png) · [Archive](docs/screenshots/07-archive.png) · [Chronology reveal](docs/screenshots/08-chronology-reveal.png)
 
 See [ORIANE_INTEGRATION.md](ORIANE_INTEGRATION.md) for verified API fields, discovery and publishing; [DESIGN_REFERENCES.md](DESIGN_REFERENCES.md) for design decisions; and [HACKATHON_DEMO.md](HACKATHON_DEMO.md) for the demo path.

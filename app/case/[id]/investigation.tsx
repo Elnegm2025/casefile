@@ -6,7 +6,7 @@ import { useEffect, useReducer, useRef, useState, useSyncExternalStore, type Rea
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Crosshair, Eye, FilmSlate, Fire, Flag, GlobeHemisphereWest, Lightbulb, Play, ShareNetwork, X } from "@phosphor-icons/react";
 import { modes, type Case, type EvidenceItem } from "@/lib/contracts";
-import { currentStreak, gameReducer, hintCost, initialState, maxScore, readAttempts, recordAttempt, storageKey } from "@/lib/game";
+import { currentStreak, gameReducer, hintCost, initialState, maxScore, readAttempts, recordAttempt, storageKey, uploadDatesSealed } from "@/lib/game";
 import { utcDate } from "@/lib/cases";
 
 const date = (iso: string) => new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(iso));
@@ -16,6 +16,7 @@ const phases = ["Briefing", "Evidence", "Answer", "Resolution"];
 const platforms = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" };
 const attemptsChanged = "casefile:attempts";
 const reactions = ["🔎", "💡", "🎯", "🧩"];
+const sealedNote = "Upload dates are sealed until you lock in";
 const prompts = {
   "where-in-the-world": { objective: "Identify the one landmark that appears in all three clips.", title: "Name the location.", question: "Which public landmark appears in all three exhibits?" },
   "common-thread": { objective: "Find the one thing that connects these three seemingly unrelated clips.", title: "Find the connection.", question: "What do all three exhibits have in common?" },
@@ -35,31 +36,61 @@ function attemptsSnapshot() {
   try { return localStorage.getItem(storageKey) ?? "[]"; } catch { return "[]"; }
 }
 
-function EvidenceViewer({ item, index, chronological }: { item: EvidenceItem; index: number; chronological: boolean }) {
+function EvidenceMetadata({ item, dateFormat }: { item: EvidenceItem; dateFormat: "sealed" | "day" | "timestamp" }) {
+  const cue = `${Math.floor(item.cueSeconds / 60)}:${String(item.cueSeconds % 60).padStart(2, "0")}`;
+  return <div className="meta-row">
+    <span>@{item.creator}</span>
+    {dateFormat !== "sealed" && <time dateTime={item.publishedAt}>{dateFormat === "timestamp" ? `${timestamp.format(new Date(item.publishedAt))} UTC` : date(item.publishedAt)}</time>}
+    <span><Eye size={17} /> {views.format(item.views)} views</span><span>Cue {cue}</span>
+  </div>;
+}
+
+function EvidenceViewer({ item, index, sealed }: { item: EvidenceItem; index: number; sealed: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const label = `Evidence ${String(index + 1).padStart(2, "0")}`;
-  const cue = `${Math.floor(item.cueSeconds / 60)}:${String(item.cueSeconds % 60).padStart(2, "0")}`;
   return <article className="evidence-panel">
     <div className="media">
-      {playing && !failed && item.playbackUrl ?
+      {!sealed && playing && !failed && item.playbackUrl ?
         <iframe title={`${label} — ${platforms[item.platform]} video by @${item.creator}`} src={item.playbackUrl}
           onError={() => setFailed(true)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /> :
         <>
           {item.thumbnailUrl && !imageFailed &&
             <Image src={item.thumbnailUrl} alt={`Preview of ${label.toLowerCase()}`} fill unoptimized sizes="(max-width: 760px) 100vw, 690px" onError={() => setImageFailed(true)} referrerPolicy="no-referrer" />}
-          {item.playbackUrl && !failed ? <button className="play" onClick={() => setPlaying(true)} aria-label={`Load ${label.toLowerCase()} player`}><Play size={31} weight="fill" /></button> :
-            <span className="media-note"><FilmSlate size={30} /> Player unavailable</span>}
+          {!sealed && (item.playbackUrl && !failed ? <button className="play" onClick={() => setPlaying(true)} aria-label={`Load ${label.toLowerCase()} player`}><Play size={31} weight="fill" /></button> :
+            <span className="media-note"><FilmSlate size={30} /> Player unavailable</span>)}
         </>}
     </div>
     <div className="evidence-info">
       <div className="evidence-meta"><span className="eyebrow">{label} / {platforms[item.platform]}</span><span className="source-id" title="Oriane source identifier">{item.orianeId}</span></div>
       <p className="clue">{item.clue}</p>
-      <div className="meta-row"><span>@{item.creator}</span><time dateTime={item.publishedAt}>{chronological ? `${timestamp.format(new Date(item.publishedAt))} UTC` : date(item.publishedAt)}</time><span><Eye size={17} /> {views.format(item.views)} views</span><span>Cue {cue}</span></div>
-      <div className="source-row"><span>Video not playing? The clue above still counts. Originals may contain spoilers.</span>{playing && <button className="text-button" onClick={() => setPlaying(false)}>Return to still</button>}<a href={item.url} target="_blank" rel="noreferrer">Open original <ArrowUpRight size={15} /></a></div>
+      <EvidenceMetadata item={item} dateFormat={sealed ? "sealed" : "day"} />
+      <div className="source-row">{sealed ? <span>Players and original links unlock with the upload dates.</span> : <>
+        <span>Video not playing? The clue above still counts. Originals may contain spoilers.</span>{playing && <button className="text-button" onClick={() => setPlaying(false)}>Return to still</button>}<a href={item.url} target="_blank" rel="noreferrer">Open original <ArrowUpRight size={15} /></a>
+      </>}</div>
     </div>
   </article>;
+}
+
+function Reconstruction({ dossier }: { dossier: Case }) {
+  const chronological = dossier.mode === "archaeology";
+  return <div className="reconstruction">{dossier.evidence.map((item, index) =>
+    <article key={item.orianeId}>
+      <p className="eyebrow">Evidence 0{index + 1}</p>
+      <div>
+        <p>{item.relevance}</p>
+        {chronological && <>
+          <div className="evidence-meta"><span>{platforms[item.platform]}</span><span className="source-id" title="Oriane source identifier">{item.orianeId}</span></div>
+          <EvidenceMetadata item={item} dateFormat="timestamp" />
+          <div className="source-row">
+            <a href={item.url} target="_blank" rel="noreferrer">Open original <ArrowUpRight size={15} /></a>
+            {item.playbackUrl && <a href={item.playbackUrl} target="_blank" rel="noreferrer">Open player <ArrowUpRight size={15} /></a>}
+            {item.thumbnailUrl && <a href={item.thumbnailUrl} target="_blank" rel="noreferrer">View still <ArrowUpRight size={15} /></a>}
+          </div>
+        </>}
+      </div>
+    </article>)}</div>;
 }
 
 export function Investigation({ dossier, poster }: { dossier: Case; poster: ReactNode }) {
@@ -93,7 +124,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
   const step = state.stage === "briefing" ? 0 : state.stage === "evidence" ? 1 : state.stage === "answer" ? 2 : 3;
   const streak = state.stage === "results" ? currentStreak(recordAttempt(readAttempts({ getItem: () => savedAttempts }), state.result)) : 0;
   const prompt = prompts[dossier.mode];
-  const chronological = dossier.mode === "archaeology";
+  const sealed = uploadDatesSealed(dossier.mode, state.stage);
   const active = state.stage === "evidence" || state.stage === "answer";
   const title = state.stage === "briefing" ? dossier.title : state.stage === "evidence" ? "Examine the evidence."
     : state.stage === "answer" ? prompt.title : state.stage === "reveal" ? dossier.choices[dossier.answerIndex] : "Case report.";
@@ -149,15 +180,16 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
 
       {state.stage === "briefing" && <>{poster}<div className="briefing">
         <div className="brief-copy"><p>{dossier.briefing}</p><p className="muted">{prompt.objective}</p>
+          {sealed && <p className="muted">{sealedNote}</p>}
           <button className="button primary" onClick={() => dispatch({ type: "start" })}>Begin investigation <ArrowRight size={20} /></button></div>
         <aside className="field-notes"><GlobeHemisphereWest size={38} weight="thin" /><p className="eyebrow">MISSION PARAMETERS</p><dl><div><dt>Evidence</dt><dd>03 verified clips</dd></div><div><dt>Base score</dt><dd>{maxScore} points</dd></div><div><dt>Hints</dt><dd>02 optional</dd></div></dl></aside>
       </div></>}
 
       {active && <>
         {state.stage === "evidence" ? <>
-          <p className="muted game-intro">{chronological ? "Compare the publication timestamps below each clip. All times are UTC." : "Look for what the clips have in common. The cue marks the relevant moment."}</p>
+          <p className="muted game-intro">{sealed ? sealedNote : "Look for what the clips have in common. The cue marks the relevant moment."}</p>
           <div className="evidence-grid">
-            <EvidenceViewer key={state.evidence} item={dossier.evidence[state.evidence]} index={state.evidence} chronological={chronological} />
+            <EvidenceViewer key={state.evidence} item={dossier.evidence[state.evidence]} index={state.evidence} sealed={sealed} />
             <aside className="dossier-rail"><p className="eyebrow">CONTACT SHEET / {state.seen.length} OF 3 INSPECTED</p>
               {dossier.evidence.map((item, index) => <button className="evidence-tab" key={item.orianeId} aria-pressed={state.evidence === index}
                 onClick={() => dispatch({ type: "inspect", index })}>
@@ -166,8 +198,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
             </aside>
           </div>
         </> : <fieldset className="choices"><legend className="muted">{prompt.question}</legend>
-          {chronological && <div className="timeline-dates">{dossier.evidence.map(({ orianeId, publishedAt }, index) =>
-            <div key={orianeId}><strong>Evidence 0{index + 1}</strong> <time dateTime={publishedAt}>{timestamp.format(new Date(publishedAt))} UTC</time></div>)}</div>}
+          {sealed && <p className="muted sealed-note">{sealedNote}</p>}
           {dossier.choices.map((choice, index) => <label className="choice" key={choice}>
             <input type="radio" name="answer" checked={state.selected === index} onChange={() => dispatch({ type: "select", index })} />
             <span className="reaction" aria-hidden="true">{reactions[index]}</span><span>{choice}</span><Check className="picked" aria-hidden="true" size={20} />
@@ -182,7 +213,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
       {state.stage === "reveal" && <>
         <div className="verdict">{state.result.correct ? <Check size={22} /> : <X size={22} />} {state.result.correct ? "Your deduction was correct." : `Your guess: ${dossier.choices[state.result.selected]}.`}</div>
         <p className="reveal-copy">{dossier.reveal}</p>
-        <div className="reconstruction">{dossier.evidence.map((item, index) => <article key={item.orianeId}><p className="eyebrow">EVIDENCE 0{index + 1}</p><p>{item.relevance}</p></article>)}</div>
+        <Reconstruction dossier={dossier} />
         <div className="actions"><button className="button primary" onClick={() => dispatch({ type: "results" })}>View case report <ArrowRight size={19} /></button>
           <a className="button ghost" href={dossier.verificationUrl} target="_blank" rel="noreferrer">{dossier.mode === "where-in-the-world" ? "About the landmark" : "Read the background"} <ArrowUpRight size={16} /></a></div>
       </>}
@@ -199,7 +230,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
           <button className="button outline" onClick={downloadCard}>Download card</button><Link className="button ghost" href="/archive">Explore the archive <ArrowRight size={19} /></Link></div>
         <p className="muted" role="status">{shareStatus}</p>
         <details className="review"><summary>Review the answer</summary><p><strong>{dossier.choices[dossier.answerIndex]}</strong> — {dossier.reveal}</p>
-          <ol>{dossier.evidence.map((item) => <li key={item.orianeId}>{item.relevance}</li>)}</ol>
+          {dossier.mode === "archaeology" ? <Reconstruction dossier={dossier} /> : <ol>{dossier.evidence.map((item) => <li key={item.orianeId}>{item.relevance}</li>)}</ol>}
         </details>
       </>}
     </motion.section>

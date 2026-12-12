@@ -6,7 +6,7 @@
 2. Begin the investigation. Open an evidence preview, switch between all three clips, and show the creator, date, actual views, and original link. The frame and field note remain useful even when the platform player fails.
 3. Reveal one hint and call out its 200-point cost. Lock in a location to see the marked deduction and the three supporting explanations.
 4. Open the case report: an 800-point result for a correct guess with one hint, play streak, and a spoiler-free share or download.
-5. From the case desk, open **The Common Thread** to connect an archival documentary, football community event and modern training tutorial. Open **Internet Archaeology** to order three Tower Bridge uploads by UTC timestamp. Note that the earliest is only the earliest in this evidence set. Open **Case archive** to show all five cases.
+5. From the case desk, open **The Common Thread** to connect an archival documentary, football community event and modern training tutorial. In **Internet Archaeology**, make a guess from the stills and optional clues; then compare the exact UTC timestamps in the reveal. The earliest is only earliest in this evidence set. Open **Case archive** to show all five cases.
 
 **Sponsor contributions**
 

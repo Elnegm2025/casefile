@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { currentStreak, gameReducer, initialState, readAttempts, recordAttempt, storageKey, type GameState } from "./game";
+import { currentStreak, gameReducer, initialState, readAttempts, recordAttempt, storageKey, uploadDatesSealed, type GameState } from "./game";
 
 describe("investigation", () => {
   const submit = { type: "submit", caseId: "test", correctIndex: 2, playedOn: "2026-12-12" } as const;
@@ -32,6 +32,23 @@ describe("investigation", () => {
   it("scores an incorrect guess at zero", () => {
     const state = gameReducer(gameReducer(answer(), { type: "select", index: 1 }), submit);
     expect(state).toMatchObject({ stage: "reveal", result: { correct: false, score: 0, selected: 1 } });
+  });
+
+  it("seals upload dates through review and selection, then unseals on any locked answer", () => {
+    const inspecting = gameReducer(initialState, { type: "start" });
+    const selected = gameReducer(answer(), { type: "select", index: 1 });
+    for (const state of [initialState, inspecting, gameReducer(answer(), submit), selected, gameReducer(selected, { type: "back" })]) {
+      expect(uploadDatesSealed("archaeology", state.stage)).toBe(true);
+      expect(uploadDatesSealed("where-in-the-world", state.stage)).toBe(false);
+      expect(uploadDatesSealed("common-thread", state.stage)).toBe(false);
+    }
+    for (const attempt of [selected, gameReducer(answer(), { type: "select", index: 2 })]) {
+      const resolved = gameReducer(attempt, submit);
+      if (resolved.stage !== "reveal") throw new Error("Expected reveal");
+      expect(uploadDatesSealed("archaeology", resolved.stage)).toBe(false);
+      expect(uploadDatesSealed("archaeology", gameReducer(resolved, { type: "results" }).stage)).toBe(false);
+      expect(uploadDatesSealed("archaeology", gameReducer(initialState, { type: "restore", result: resolved.result }).stage)).toBe(false);
+    }
   });
 
   it("restores a finished case and counts distinct consecutive UTC play dates", () => {

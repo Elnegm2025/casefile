@@ -1,4 +1,5 @@
 import { utcDate } from "./cases";
+import type { Mode } from "./contracts";
 
 export const maxScore = 1000;
 export const hintCost = 200;
@@ -27,6 +28,10 @@ export type GameAction =
   | { type: "submit"; caseId: string; correctIndex: number; playedOn: string };
 
 export const initialState: GameState = { stage: "briefing" };
+
+export function uploadDatesSealed(mode: Mode, stage: GameState["stage"]) {
+  return mode === "archaeology" && stage !== "reveal" && stage !== "results";
+}
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
   if (action.type === "restore" && state.stage === "briefing") return { stage: "results", result: action.result };

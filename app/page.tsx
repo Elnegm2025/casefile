@@ -2,19 +2,19 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, FilmSlate, Fingerprint, Lightbulb } from "@phosphor-icons/react/ssr";
 import { modes } from "@/lib/contracts";
 import { dateLabel } from "./brand";
-import { CasePhoto, PhotoTheme } from "./case-photo";
+import { CaseCover, CaseTheme } from "./case-cover";
 import { catalog, modeCards } from "./catalog";
 
 export default function Home() {
   const latest = catalog[0];
   return <main className="site-width home">
-    <PhotoTheme entry={latest} />
+    <CaseTheme entry={latest} />
     <section aria-labelledby="home-title" className="hero">
       <p className="eyebrow hero-badge"><span className="status-dot" /> The daily video detective game</p>
       <h1 id="home-title">The world leaves clues.</h1>
       <p className="hero-copy">Real videos. Hidden clues. Infinite mysteries.</p>
       {latest ? <div className="featured">
-        <CasePhoto entry={latest} className="hero-poster" priority />
+        <CaseCover entry={latest} className="hero-poster" mark />
         <p className="eyebrow">{modes[latest.mode]} · {dateLabel(latest.releaseDate)}</p>
         <h2>{latest.title}</h2>
         <div className="actions">
