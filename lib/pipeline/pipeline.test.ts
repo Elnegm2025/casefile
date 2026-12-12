@@ -16,9 +16,9 @@ const makeSources = (): Source[] => [8, 18, 28].map((day, i) => ({
     url: "https://social-catalog-static.oriane.xyz/frame.webp" }] }],
 }));
 
-function fakeSearch(full = makeSources()) {
+function fakeSearch(full = makeSources(), basic = makeSources()) {
   const mock = vi.fn()
-    .mockResolvedValueOnce({ data: { results: makeSources() } })
+    .mockResolvedValueOnce({ data: { results: basic } })
     .mockResolvedValueOnce({ data: { results: full } });
   return { search: mock as unknown as Oriane["search"], mock };
 }
@@ -30,7 +30,7 @@ describe("context and evidence generation", () => {
     const entry = await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, [], new Date("2026-12-12"), progress);
     expect(mock.mock.calls).toMatchObject([
       [{ filters: { caption: { includesExactly: { values: ["3D printing", "3d printer", "3d printed", "three d printing"] } },
-        transcript: { includesExactly: { values: expect.arrayContaining(["3D printing"]) } } } }, 10, "basic", "viewsCount:desc"],
+        transcript: { includesExactly: { values: expect.arrayContaining(["3D printing"]) } } } }, 4, "basic", "viewsCount:desc"],
       [{ filters: { id: { includes: ["cnt_puzzle0", "cnt_puzzle1", "cnt_puzzle2"] } } }, 3, "full", "publishedAt:desc"],
     ]);
     expect(progress.mock.calls).toEqual([["loading"], ["validating"]]);
@@ -49,6 +49,19 @@ describe("context and evidence generation", () => {
     sources[0].caption = "I took the train to the mountains.";
     const { search } = fakeSearch(sources);
     expect(await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, [])).toBeUndefined();
+  });
+
+  it("uses a fourth candidate when one fails full review without exceeding 200 credits", async () => {
+    const basic = makeSources();
+    basic.push({ ...basic[2], id: "cnt_spare", platformId: "abcdefghij3", profileHandle: "creator3", title: "3D printing an old radio" });
+    const full = structuredClone(basic);
+    full[0].media[0].frames = [];
+    full[0].media[0].transcriptChunks = [];
+    const { search, mock } = fakeSearch(full, basic);
+    const result = await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, []);
+    expect(result?.evidence.map(({ orianeId }) => orianeId)).toEqual(["cnt_puzzle1", "cnt_puzzle2", "cnt_spare"]);
+    expect(mock.mock.calls.map(([, count, projection]) => [count, projection])).toEqual([[4, "basic"], [4, "full"]]);
+    expect(mock.mock.calls.reduce((credits, [, count, projection]) => credits + count * (projection === "basic" ? 2 : 48), 0)).toBe(200);
   });
 
   it.each(["This is not 3D printing.", "We didn't use 3D printing."])("rejects explicit denial in full speech: %s", async (text) => {

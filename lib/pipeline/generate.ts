@@ -6,8 +6,8 @@ import { topics, type Topic } from "./topics";
 
 export type GenerationInput = { interests: readonly Interest[]; difficulty: Difficulty };
 type Search = Pick<Oriane, "search">;
-const limit = 10;
-export const fullLimit = 3;
+const candidateLimit = 4;
+const exhibitCount = 3;
 export const requestCreditQuota = 200;
 export const dailyCreditQuota = 1_000;
 
@@ -120,7 +120,7 @@ export async function generateCase(client: Search, input: GenerationInput, exist
     transcript: match,
   };
   progress("loading");
-  const basic = await client.search({ operator: "and", filters }, limit, "basic",
+  const basic = await client.search({ operator: "and", filters }, candidateLimit, "basic",
     input.difficulty === "curious" ? "viewsCount:desc" : "publishedAt:desc");
   const creators = new Set<string>(), posts = new Set<string>();
   const shortlist = [...basic.data.results].filter((row) => usable(row) && mention(row, topic) > 0 && !used.has(row.id))
@@ -131,23 +131,30 @@ export async function generateCase(client: Search, input: GenerationInput, exist
       posts.add(post);
       creators.add(creator);
       return true;
-    }).slice(0, fullLimit);
-  if (shortlist.length < fullLimit) return;
+    }).slice(0, candidateLimit);
+  if (shortlist.length < exhibitCount) return;
   const ids = shortlist.map(({ id }) => id);
   const full = await client.search({ operator: "and", filters: { id: { includes: ids, operator: "and" } } },
     ids.length, "full", "publishedAt:desc");
   progress("validating");
   const sourceById = new Map(full.data.results.map((row) => [row.id, row]));
-  const rows = ids.flatMap((id) => sourceById.get(id) ?? []);
-  if (rows.length !== 3) return;
-  const annotations = rows.flatMap((row) => inspect(row, topic) ?? []);
-  if (annotations.length !== 3) return;
-  const proposal = propose(rows, annotations, topic, input.difficulty, now);
-  if (!proposal) return;
-  try {
-    const entry = validateProposal(proposal, rows);
-    if (!existing.some((old) => old.id === entry.id || caseFingerprint(old) === caseFingerprint(entry))) return entry;
-  } catch {
-    return;
+  const reviewed = ids.flatMap((id) => {
+    const row = sourceById.get(id);
+    const annotation = row && inspect(row, topic);
+    return row && annotation ? [{ row, annotation }] : [];
+  });
+  if (reviewed.length < exhibitCount) return;
+  // Try the highest-ranked triple first, then substitute the spare for each of its members.
+  for (let omit = exhibitCount; omit >= (reviewed.length > exhibitCount ? 0 : exhibitCount); omit--) {
+    const group = reviewed.filter((_, i) => i !== omit);
+    const rows = group.map(({ row }) => row);
+    const proposal = propose(rows, group.map(({ annotation }) => annotation), topic, input.difficulty, now);
+    if (!proposal) continue;
+    try {
+      const entry = validateProposal(proposal, rows);
+      if (!existing.some((old) => old.id === entry.id || caseFingerprint(old) === caseFingerprint(entry))) return entry;
+    } catch {
+      continue;
+    }
   }
 }
