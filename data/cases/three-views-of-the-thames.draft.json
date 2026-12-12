@@ -1,0 +1,44 @@
+{
+  "id": "three-views-of-the-thames",
+  "mode": "archaeology",
+  "releaseDate": "2026-12-08",
+  "title": "Three Views of the Thames",
+  "briefing": "A tall ship, a camera test, and a snowy film promotion all feature Tower Bridge. Put the three uploads in order from oldest to newest. Use the posts’ UTC publication timestamps, not the scenes’ apparent age.",
+  "choices": [
+    "02 → 03 → 01",
+    "01 → 03 → 02",
+    "03 → 01 → 02",
+    "03 → 02 → 01"
+  ],
+  "answerIndex": 3,
+  "hints": [
+    "The tall ship is in the newest post.",
+    "The snowy costumes are from a film promotion, not historical footage."
+  ],
+  "answerAliases": [],
+  "reveal": "The film promotion was published on November 10, the camera test on November 11, and the tall ship clip on November 13 (all in 2026, UTC). That is the order of these three uploads, not the origin of the event or any trend.",
+  "verificationUrl": "https://www.towerbridge.org.uk/",
+  "evidence": [
+    {
+      "orianeId": "cnt_0637dbddc89da51bff987166515a",
+      "cueSeconds": 1,
+      "previewAt": 1.02,
+      "clue": "A tall ship passes the raised crossing in bright daylight.",
+      "relevance": "The tall ship post is the newest upload in this evidence set."
+    },
+    {
+      "orianeId": "cnt_974ba87d4fff79bbc0a9b190df93",
+      "cueSeconds": 3,
+      "previewAt": 3.67,
+      "clue": "A phone camera catches the crossing from the riverfront.",
+      "relevance": "The camera test was published between the film promotion and the tall ship post."
+    },
+    {
+      "orianeId": "cnt_f85011408a89b857b0f371f0f292",
+      "cueSeconds": 7,
+      "previewAt": 7.88,
+      "clue": "The crossing appears beyond the snowy set for a costume promotion.",
+      "relevance": "This promotional clip is the earliest of the three uploads, not a claim about who filmed the bridge first."
+    }
+  ]
+}

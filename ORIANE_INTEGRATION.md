@@ -29,7 +29,7 @@ Content search query parameters are `projection`, `limit`, `offset`, `sort`, `ai
 
 The strict upper bound is 200 credits per CLI invocation; a call reserves the maximum from workspace pricing before submission. It uses basic for discovery and full only for a small set of shortlisted source IDs. Requests have bounded timeouts (35 s for visual search, 12 s otherwise); only transient, non-billable GETs retry, once. Total requests are capped at eight per invocation.
 
-The shipped cases are assembled from real responses; all nine selected frames were manually inspected. The compiler verifies three distinct posts with complete metadata, four distinct choices, two hints, one answer and source-derived previews. It checks briefing, hints, case labels, creator handles, embedded YouTube title and selected frame OCR for answer/alias leaks. It intentionally does not rewrite external media; the original page and incidental speech may still give the answer away. External players can be blocked, unembedded or removed at any time. The game never depends on player success: a curated still, observed clue, metadata and original link remain in the dossier.
+The five shipped cases are assembled from real responses; their fifteen selected frames were manually inspected. The compiler verifies three distinct posts with complete metadata, four distinct choices, two hints, one answer and source-derived previews. It checks briefing, hints, case labels, creator handles, embedded YouTube title and selected frame OCR for answer/alias leaks. For Internet Archaeology it rejects tied timestamps, invalid permutations and an answer that disagrees with the source timestamps. The earliest upload in an evidence set is not a claim of origin. External players can be blocked, unembedded or removed at any time. A curated still, observed clue, metadata and original link remain in the dossier; opening an original can reveal the answer.
 
 Use the environment or untracked `.env.local` for the key:
 
@@ -42,7 +42,12 @@ npm run cases -- publish reviewed-source data/cases/CASE.draft.json
 
 Inspect `.oriane/reviewed-source.json` (untracked), open candidate videos, choose distinct sources and spoiler-safe preview timestamps, and ground each clue in a frame and each answer in an authoritative source. Write the draft using a shipped `*.draft.json` as a template. Never backfill unknown metadata. Publishing uses the local genuine snapshot, does not need network or an API key, and atomically replaces the committed `data/cases/index.json`. Review the diff before redeploying.
 
+The additional mode discovery and review began with an allowance of 26,562 credits and used 352 reported credits, including verification of the timed transcript for the football community clip.
+
 Shipped source request IDs (full projection):
+
+- A Loop in Motion: `req_uvH8fKyGB1K1LuU1K9jJBIl6G5zs`, `req_svn0R2pvJC2M7GR4jXajekrbdvu7`.
+- Three Views of the Thames: `req_yU0eTfGFKWizokwdA5nQ2NRG6OpM`, `req_PDSR9gZ68oy4upIURkuwDbNjj5sx`.
 
 - The Blue Hour Crossing: `req_yU0eTfGFKWizokwdA5nQ2NRG6OpM`, `req_4Um5eroMphNkwNhcPb0LH9hKHIId`.
 - A Light Above the Roofs: `req_1Kwc1iYzHbnVNLddiNOL3A5YyhkU`, `req_0DrrZu3lbtNweI1I1JmWSaw6qXZY`.

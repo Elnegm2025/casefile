@@ -1,4 +1,4 @@
-import type { Case, EvidenceItem } from "./contracts";
+import { modes, type Case, type EvidenceItem } from "./contracts";
 import type { Content } from "./oriane/client";
 import type { components } from "./oriane/schema";
 
@@ -7,6 +7,7 @@ type Media = Content["media"][number] & { frames?: Frame[] };
 export type Candidate = Pick<Content, "id" | "platform" | "platformId" | "platformType" | "profileHandle" | "title" | "caption" | "thumbnailMediaUrl" | "publishedAt" | "viewsCount" | "format"> & { media: Media[] };
 
 export type CaseDraft = Omit<Case, "mode" | "evidence"> & {
+  mode?: Case["mode"];
   answerAliases: string[];
   evidence: Array<Pick<EvidenceItem, "orianeId" | "cueSeconds" | "clue" | "relevance"> & { previewAt?: number }>;
 };
@@ -76,11 +77,11 @@ function normalizeEvidence(row: Candidate, reviewed: CaseDraft["evidence"][numbe
 }
 
 export function compileCase(draft: CaseDraft, candidates: Candidate[]): Case {
-  const { id, title, releaseDate, briefing, choices, answerIndex, hints, reveal, verificationUrl } = draft;
+  const { id, mode = "where-in-the-world", title, releaseDate, briefing, choices, answerIndex, hints, reveal, verificationUrl } = draft;
   const date = new Date(releaseDate + "T00:00:00Z");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || !Number.isFinite(date.getTime()) ||
       date.toISOString().slice(0, 10) !== releaseDate ||
-      !title?.trim() || !briefing?.trim() || !reveal?.trim() || !https(verificationUrl) ||
+      !Object.hasOwn(modes, mode) || !title?.trim() || !briefing?.trim() || !reveal?.trim() || !https(verificationUrl) ||
       !Array.isArray(choices) || choices.length !== 4 || choices.some((choice) => !normalized(choice)) ||
       new Set(choices.map(normalized)).size !== 4 ||
       !Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex >= choices.length ||
@@ -88,7 +89,7 @@ export function compileCase(draft: CaseDraft, candidates: Candidate[]): Case {
       !Array.isArray(draft.answerAliases) || !Array.isArray(draft.evidence) || draft.evidence.length !== 3) {
     throw new Error("Incomplete or ambiguous case draft.");
   }
-  const terms = [choices[answerIndex], ...draft.answerAliases].map(normalized).filter(Boolean);
+  const terms = [...(mode === "archaeology" ? [] : [choices[answerIndex]]), ...draft.answerAliases].map(normalized).filter(Boolean);
   if ([id, title, briefing, ...hints].some((value) => leaks(value, terms))) throw new Error("Answer leaks in case copy.");
   const byId = new Map(dedupe(candidates).map((row) => [row.id, row]));
   const evidence = draft.evidence.map((reviewed) => {
@@ -101,6 +102,15 @@ export function compileCase(draft: CaseDraft, candidates: Candidate[]): Case {
     return item;
   });
   if (new Set(evidence.map((item) => item.url)).size !== 3) throw new Error("Case contains duplicate videos.");
-  return { id, mode: "where-in-the-world", title, releaseDate, briefing, choices, answerIndex,
+  if (mode === "archaeology") {
+    const chronology = evidence.map(({ publishedAt }, index) => ({ publishedAt, label: `0${index + 1}` }))
+      .sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+    if (new Set(chronology.map(({ publishedAt }) => publishedAt)).size !== 3 ||
+        choices.some((choice) => !/^0[1-3] → 0[1-3] → 0[1-3]$/.test(choice) || new Set(choice.split(" → ")).size !== 3) ||
+        choices[answerIndex] !== chronology.map(({ label }) => label).join(" → ")) {
+      throw new Error("Chronology choices must match distinct Oriane publication timestamps.");
+    }
+  }
+  return { id, mode, title, releaseDate, briefing, choices, answerIndex,
     hints, reveal, verificationUrl, evidence: evidence as Case["evidence"] };
 }

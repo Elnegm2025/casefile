@@ -45,4 +45,25 @@ describe("reviewed case compiler", () => {
       expect(["www.youtube-nocookie.com", "www.tiktok.com"]).toContain(new URL(item.playbackUrl!).hostname);
     }
   });
+
+  it("publishes the reviewed mode and verifies archaeology choices against source timestamps", () => {
+    expect(compileCase({ ...draft, mode: "common-thread" }, rows).mode).toBe("common-thread");
+    const ordered = rows.map((row, index) => ({ ...row, publishedAt: `2026-11-10T00:00:0${[2, 0, 1][index]}Z` }));
+    const timeline: CaseDraft = { ...draft, mode: "archaeology", choices: ["01 → 02 → 03", "02 → 03 → 01", "02 → 01 → 03", "03 → 02 → 01"] };
+    expect(compileCase(timeline, ordered)).toMatchObject({ mode: "archaeology", answerIndex: 1 });
+    expect(() => compileCase({ ...timeline, answerIndex: 0 }, ordered)).toThrow("publication timestamps");
+    expect(() => compileCase(timeline, rows)).toThrow("publication timestamps");
+    expect(() => compileCase({ ...timeline, choices: ["01 → 02 → 02", ...timeline.choices.slice(1)] as CaseDraft["choices"] }, ordered)).toThrow("publication timestamps");
+  });
+
+  it("ships both additional modes with a verified published chronology", () => {
+    expect(records.some(({ mode }) => mode === "common-thread")).toBe(true);
+    const timelines = records.filter(({ mode }) => mode === "archaeology");
+    expect(timelines.length).toBeGreaterThan(0);
+    for (const entry of timelines) {
+      const ordered = entry.evidence.map(({ publishedAt }, index) => ({ publishedAt, index }))
+        .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt));
+      expect(entry.choices[entry.answerIndex]).toBe(ordered.map(({ index }) => `0${index + 1}`).join(" → "));
+    }
+  });
 });

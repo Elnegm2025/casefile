@@ -1,0 +1,47 @@
+{
+  "id": "loop-in-motion",
+  "mode": "common-thread",
+  "releaseDate": "2026-12-09",
+  "title": "A Loop in Motion",
+  "briefing": "An old gym film, a football community event, and a modern training tutorial have an unexpected piece of equipment in common.",
+  "choices": [
+    "A balance board",
+    "A medicine ball",
+    "An exercise rope",
+    "A resistance band"
+  ],
+  "answerIndex": 2,
+  "hints": [
+    "Watch what the hands move and how the feet respond.",
+    "It can sweep around someone without being anchored to a wall."
+  ],
+  "answerAliases": [
+    "training rope",
+    "exercise ropes"
+  ],
+  "reveal": "Each clip uses a rope as exercise equipment. Double Dutch sends two lines around a jumper; the community drill uses a skipping rope; the trainer swings a flow rope in loops without jumping over it.",
+  "verificationUrl": "https://www.britannica.com/sports/jumping-rope",
+  "evidence": [
+    {
+      "orianeId": "cnt_eb7981d20bba10a2b851d07833d5",
+      "cueSeconds": 70,
+      "previewAt": 70.4,
+      "clue": "Two people turn something in opposite directions while a third times each step.",
+      "relevance": "This archival Double Dutch sequence uses two ropes turning in opposite directions."
+    },
+    {
+      "orianeId": "cnt_5c5b50d23d4fc4e8e74af0457a9c",
+      "cueSeconds": 425,
+      "previewAt": 439.02,
+      "clue": "Listen as the football player reaches the cone-marked station: he calls out a piece of equipment for the next drill.",
+      "relevance": "At the NFL Play 60 community event, Jameis Winston explicitly calls out the jump rope at the station in this segment."
+    },
+    {
+      "orianeId": "cnt_70e8a97e670a69e31fabf292aacf",
+      "cueSeconds": 13,
+      "previewAt": 13.89,
+      "clue": "The trainer sends a blue line in a long loop close to the gym floor.",
+      "relevance": "This rope-flow tutorial demonstrates a weighted flow rope following the trainer’s hand and foot movements."
+    }
+  ]
+}

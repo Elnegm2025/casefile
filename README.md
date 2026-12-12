@@ -1,6 +1,6 @@
 # CASEFILE
 
-**Real videos. Hidden clues. Infinite mysteries.** CASEFILE is a daily detective game. Inspect three real social videos, use clues to identify a public landmark, and share a spoiler-free result. No account required.
+**Real videos. Hidden clues. Infinite mysteries.** CASEFILE is a daily detective game built around real social video evidence. Solve a case and share a spoiler-free result. No account required.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The latest case is featured; the other two are in the archive. Points start at 1,000, each revealed hint costs 200 points, and an incorrect guess earns zero. A streak counts consecutive UTC days with a finished case. Results are stored in this browser.
+Open [localhost:3000](http://localhost:3000). Play the latest case, pick a mode, or open the archive to browse all five cases. Points start at 1,000, each revealed hint costs 200 points, and an incorrect guess earns zero. A streak counts consecutive UTC days with a finished case. Results are stored in this browser.
 
 ## Architecture
 
@@ -20,7 +20,9 @@ Open [localhost:3000](http://localhost:3000). The latest case is featured; the o
 3. **Gameplay:** Next.js renders the home page and case routes from the committed JSON cache. Visits never call Oriane. Supported platform players are loaded on demand; curated previews and textual observations keep the investigation useful even if a third-party video fails. Scoring and optional browser persistence run locally.
 4. **Publication:** add dated editions to the cache and rebuild. The homepage leads with the latest committed edition; no automatic publishing job or global leaderboard runs.
 
-The full gameplay loop is **Where in the World?**. The other two modes are reserved in the shared contract but are not presented as playable.
+- **Where in the World?** Identify the public landmark shown in three videos. Three cases.
+- **The Common Thread.** Find the activity, object, or theme that connects three seemingly unrelated clips. One case.
+- **Internet Archaeology.** Order three posts by their Oriane publication timestamps. First in this evidence set does not mean first on the internet. One case.
 
 ## Checks
 
@@ -31,8 +33,8 @@ npm test
 npm run build
 ```
 
-The production build prerenders all three playable cases. The eight automated tests cover clue validation, scoring, hint limits, results persistence, and UTC streaks. The production build was also exercised in Chromium on desktop and at a 390px mobile viewport, including a correct 800-point result with one hint, an incorrect zero-point result, a blocked-player fallback, and a downloaded result card.
+The production build prerenders all five playable cases. The ten automated tests cover clue and chronology validation, scoring, hint limits, results persistence, and UTC streaks.
 
-**Screenshots:** [Case desk](docs/screenshots/01-case-desk.png) · [Evidence](docs/screenshots/02-evidence.png) · [Case report](docs/screenshots/03-report.png) · [Mobile evidence](docs/screenshots/04-mobile-evidence.png) · [Downloadable card](docs/screenshots/05-shared-card.png)
+**Screenshots:** [Case desk](docs/screenshots/01-case-desk.png) · [Evidence](docs/screenshots/02-evidence.png) · [Case report](docs/screenshots/03-report.png) · [Mobile evidence](docs/screenshots/04-mobile-evidence.png) · [Downloadable card](docs/screenshots/05-shared-card.png) · [Chronology choices](docs/screenshots/06-chronology.png) · [Archive](docs/screenshots/07-archive.png)
 
 See [ORIANE_INTEGRATION.md](ORIANE_INTEGRATION.md) for verified API fields, discovery and publishing; [DESIGN_REFERENCES.md](DESIGN_REFERENCES.md) for design decisions; and [HACKATHON_DEMO.md](HACKATHON_DEMO.md) for the demo path.

@@ -1,5 +1,127 @@
 [
   {
+    "id": "three-views-of-the-thames",
+    "mode": "archaeology",
+    "title": "Three Views of the Thames",
+    "releaseDate": "2026-12-08",
+    "briefing": "A tall ship, a camera test, and a snowy film promotion all feature Tower Bridge. Put the three uploads in order from oldest to newest. Use the posts’ UTC publication timestamps, not the scenes’ apparent age.",
+    "choices": [
+      "02 → 03 → 01",
+      "01 → 03 → 02",
+      "03 → 01 → 02",
+      "03 → 02 → 01"
+    ],
+    "answerIndex": 3,
+    "hints": [
+      "The tall ship is in the newest post.",
+      "The snowy costumes are from a film promotion, not historical footage."
+    ],
+    "reveal": "The film promotion was published on November 10, the camera test on November 11, and the tall ship clip on November 13 (all in 2026, UTC). That is the order of these three uploads, not the origin of the event or any trend.",
+    "verificationUrl": "https://www.towerbridge.org.uk/",
+    "evidence": [
+      {
+        "orianeId": "cnt_0637dbddc89da51bff987166515a",
+        "cueSeconds": 1,
+        "clue": "A tall ship passes the raised crossing in bright daylight.",
+        "relevance": "The tall ship post is the newest upload in this evidence set.",
+        "platform": "youtube",
+        "creator": "kingsguardtours",
+        "views": 20828,
+        "url": "https://www.youtube.com/watch?v=bIP54T3NnHQ",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/bIP54T3NnHQ?start=1",
+        "publishedAt": "2026-11-13T18:32:01.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/bIP54T3NnHQ/1_1.02.cde9c6912bb06a996c56fc075278310e.1738668_1888571.webp"
+      },
+      {
+        "orianeId": "cnt_974ba87d4fff79bbc0a9b190df93",
+        "cueSeconds": 3,
+        "clue": "A phone camera catches the crossing from the riverfront.",
+        "relevance": "The camera test was published between the film promotion and the tall ship post.",
+        "platform": "youtube",
+        "creator": "dji_italia_official",
+        "views": 6262,
+        "url": "https://www.youtube.com/watch?v=v6OEaHkJVKo",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/v6OEaHkJVKo?start=3",
+        "publishedAt": "2026-11-11T08:01:12.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/v6OEaHkJVKo/3_3.67.355f503d225de350ef74beb783944a96.1172412_1231611.webp"
+      },
+      {
+        "orianeId": "cnt_f85011408a89b857b0f371f0f292",
+        "cueSeconds": 7,
+        "clue": "The crossing appears beyond the snowy set for a costume promotion.",
+        "relevance": "This promotional clip is the earliest of the three uploads, not a claim about who filmed the bridge first.",
+        "platform": "youtube",
+        "creator": "paramountpicturesuk",
+        "views": 6234,
+        "url": "https://www.youtube.com/watch?v=Ty8QcMKjdEs",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/Ty8QcMKjdEs?start=7",
+        "publishedAt": "2026-11-10T18:00:22.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/10_7.88.b7b78aae0718d2aefd6c2d6d7aa7453c.3316196_3377195.webp"
+      }
+    ]
+  },
+  {
+    "id": "loop-in-motion",
+    "mode": "common-thread",
+    "title": "A Loop in Motion",
+    "releaseDate": "2026-12-09",
+    "briefing": "An old gym film, a football community event, and a modern training tutorial have an unexpected piece of equipment in common.",
+    "choices": [
+      "A balance board",
+      "A medicine ball",
+      "An exercise rope",
+      "A resistance band"
+    ],
+    "answerIndex": 2,
+    "hints": [
+      "Watch what the hands move and how the feet respond.",
+      "It can sweep around someone without being anchored to a wall."
+    ],
+    "reveal": "Each clip uses a rope as exercise equipment. Double Dutch sends two lines around a jumper; the community drill uses a skipping rope; the trainer swings a flow rope in loops without jumping over it.",
+    "verificationUrl": "https://www.britannica.com/sports/jumping-rope",
+    "evidence": [
+      {
+        "orianeId": "cnt_eb7981d20bba10a2b851d07833d5",
+        "cueSeconds": 70,
+        "clue": "Two people turn something in opposite directions while a third times each step.",
+        "relevance": "This archival Double Dutch sequence uses two ropes turning in opposite directions.",
+        "platform": "youtube",
+        "creator": "davidhoffmanfilmmaker",
+        "views": 144836,
+        "url": "https://www.youtube.com/watch?v=boHq60FF8ok",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/boHq60FF8ok?start=70",
+        "publishedAt": "2026-11-07T18:00:33.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/boHq60FF8ok/33_70.40.1ebe0e26ac2e7076159b408529bbb232.2211452_2228349.webp"
+      },
+      {
+        "orianeId": "cnt_5c5b50d23d4fc4e8e74af0457a9c",
+        "cueSeconds": 425,
+        "clue": "Listen as the football player reaches the cone-marked station: he calls out a piece of equipment for the next drill.",
+        "relevance": "At the NFL Play 60 community event, Jameis Winston explicitly calls out the jump rope at the station in this segment.",
+        "platform": "youtube",
+        "creator": "wheresjameis",
+        "views": 12368,
+        "url": "https://www.youtube.com/watch?v=rWWd8ff99L4",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/rWWd8ff99L4?start=425",
+        "publishedAt": "2026-11-06T14:00:30.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/rWWd8ff99L4/115_439.02.e1ce4e8c1770117aeaf7311f108bee58.0_46637.webp"
+      },
+      {
+        "orianeId": "cnt_70e8a97e670a69e31fabf292aacf",
+        "cueSeconds": 13,
+        "clue": "The trainer sends a blue line in a long loop close to the gym floor.",
+        "relevance": "This rope-flow tutorial demonstrates a weighted flow rope following the trainer’s hand and foot movements.",
+        "platform": "youtube",
+        "creator": "weckmethod",
+        "views": 6713,
+        "url": "https://www.youtube.com/watch?v=WciyouB1n6o",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/WciyouB1n6o?start=13",
+        "publishedAt": "2026-10-09T07:00:04.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/3_13.89.0da3c7f128521610db1cb8fff7cef2ea.3360116_3412021.webp"
+      }
+    ]
+  },
+  {
     "id": "arches-after-dark",
     "mode": "where-in-the-world",
     "title": "Arches After Dark",
