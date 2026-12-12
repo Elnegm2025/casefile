@@ -56,4 +56,21 @@ describe("mission verification", () => {
       theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation: "The Red Dwarf airlock uses kit parts",
     })).toMatchObject({ outcome: "full", skillAwards: [{ skill: "discovery", points: 2 }] });
   });
+
+  it("recognizes the science-series model detail without requiring a memorized phrase", () => {
+    expect(validateDeduction(lensLessonMissionId, {
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation: "The presenter shows a model made for a science series.",
+    })?.outcome).toBe("full");
+  });
+
+  it.each([
+    "There were no kit parts.",
+    "The model didn't use kit parts.",
+    "The model had kit parts? No.",
+    "No kit parts were used, but the clip was popular.",
+  ])("does not treat a denied or questioned clue as proof: %s", (observation) => {
+    expect(validateDeduction(lensLessonMissionId, {
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation,
+    })?.outcome).toBe("partial-no-evidence");
+  });
 });

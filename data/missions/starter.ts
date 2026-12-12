@@ -98,7 +98,10 @@ export const lensLessonMission: Mission = {
 };
 
 export const observationTerms: Readonly<Record<string, readonly RegExp[]>> = {
-  [sourceIds.taxi]: [/\b1\s*[/:-]\s*18\b|\bone eighteenth\b/, /\bbridge\b.*\b(model|miniature|sections?|lift|hold|pieces?)\b|\b(model|miniature|sections?|lift|hold|pieces?)\b.*\bbridge\b/],
-  [sourceIds.corridor]: [/\b(ladders?|hatches?|rivets|kit ?bash\w*|kit parts|plastic parts)\b/],
-  [sourceIds.bbc]: [/\b(red dwarf|spaceships? of the mind|model spacecraft|model spaceship|plastic pipework|kit parts|model airlock)\b/],
+  [sourceIds.taxi]: [/\b1\s*[/:-]\s*18\b|\bone[ -]eighteenth\b/, /\bbridge\b.*\b(models?|miniatures?|sections?|lift\w*|hold\w*|pieces?)\b|\b(models?|miniatures?|sections?|lift\w*|hold\w*|pieces?)\b.*\bbridge\b/],
+  [sourceIds.corridor]: [/\b(ladders?|hatches?|rivets?|kit[ -]?bash\w*|(?:model )?kit[ -]parts|plastic (?:parts|components|pieces))\b/],
+  [sourceIds.bbc]: [
+    /\b(red dwarf|spaceships? of the mind|model (?:spacecraft|spaceships?)|plastic (?:pipework|pipes)|kit[ -]parts|model airlock)\b/,
+    /\bmodels?\b.*\b(?:science[ -](?:fiction[ -])?series|spacecraft|spaceships?)\b|\b(?:science[ -](?:fiction[ -])?series|spacecraft|spaceships?)\b.*\bmodels?\b/,
+  ],
 };

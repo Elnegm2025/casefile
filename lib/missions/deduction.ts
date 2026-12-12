@@ -28,6 +28,14 @@ function hasAttribute(card: LensEvidenceCard, attr: VerifiedAttribute) {
   return card[attr.kind].some(({ text, timestampSeconds }) => timestampSeconds === attr.timestampSeconds && normalized(text).includes(expected));
 }
 
+function observationClauses(text: string) {
+  return text.normalize("NFKC").toLowerCase().replace(/’/g, "'")
+    .match(/[^.!?;\n]+[.!?;]?/g)?.filter((clause) => !clause.endsWith("?"))
+    .flatMap((clause) => clause.split(/\b(?:but|however)\b/))
+    .filter((clause) => !/\b(?:no|not|never|without|neither|nor|none|absent|lack\w*|\w+n't)\b/.test(clause))
+    .map((clause) => clause.replace(/[^\p{L}\p{N}/:-]+/gu, " ")) ?? [];
+}
+
 function evaluate(mission: Mission, submission: TheorySubmission): DeductionResult {
   const theory = normalized(submission.theory);
   const correct = [mission.acceptedAnswer.text, ...mission.acceptedAnswer.aliases].some((answer) => normalized(answer) === theory);
@@ -42,8 +50,9 @@ function evaluate(mission: Mission, submission: TheorySubmission): DeductionResu
     return { orianeId, status: "unverified", feedback: "This clip has not been verified as support for this mission. Choose a source whose actual frame, caption, or words establish the connection." };
   });
   const supporting = evidenceVerdicts.filter(({ status }) => status === "supporting");
-  const observation = submission.observation.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}/:-]+/gu, " ");
-  const namesClue = supporting.some(({ orianeId }) => observationTerms[orianeId]?.some((term) => term.test(observation)));
+  const observations = observationClauses(submission.observation);
+  const namesClue = supporting.some(({ orianeId }) => observationTerms[orianeId]?.some((term) =>
+    observations.some((observation) => term.test(observation))));
   if (correct && supporting.length >= mission.minimumSupportingSources && namesClue) {
     const rejected = evidenceVerdicts.filter(({ status }) => status !== "supporting").map(({ feedback }) => feedback);
     if (!rejected.length) {
