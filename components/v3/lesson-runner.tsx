@@ -21,7 +21,7 @@ export function LessonRunner({ lesson, progress, open }: {
   useEffect(() => { title.current?.focus(); }, []);
   const reduce = useReducedMotion();
   const next = lesson.unlocks[0];
-  const replay = progress.completed.includes(lesson.id) && feedback !== "correct";
+  const [replay] = useState(() => progress.completed.includes(lesson.id));
   const [startingAttempt] = useState(progress.attempts[lesson.id] ?? 0);
   const awards = Object.values(progress.awards).filter((record) =>
     record?.lessonId === lesson.id && record.attempt > startingAttempt).flatMap((record) => record?.awards ?? []);
