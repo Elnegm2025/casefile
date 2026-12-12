@@ -10,8 +10,8 @@ import { Press } from "./press";
 
 const stamp = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" });
 
-export function Result({ entry, result, xp, heading }: {
-  entry: InvestigationCase; result: Resolution; xp: number; heading: RefObject<HTMLHeadingElement | null>;
+export function Result({ entry, result, xp, heading, choice }: {
+  entry: InvestigationCase; result: Resolution; xp: number; heading: RefObject<HTMLHeadingElement | null>; choice?: string;
 }) {
   const [notice, setNotice] = useState("");
   const [copyFallback, setCopyFallback] = useState("");
@@ -87,7 +87,11 @@ export function Result({ entry, result, xp, heading }: {
   </section>;
   return <div className="v2-play-body v2-result">
     <header className="v2-report-heading"><h1 ref={heading} tabIndex={-1}>Case report.</h1><p>{entry.title} · {score}{xp ? ` · ${verdictXp}` : ""}</p></header>
-    <section className="v2-section"><h2>{result.answer}</h2><p>{result.summary}</p></section>
+    <section className="v2-section">
+      <h2>{result.answer}</h2>
+      {choice && !result.correct && <p>You chose <strong>{choice}</strong>. The evidence supports <strong>{result.answer}</strong>.</p>}
+      <p>{result.summary}</p>
+    </section>
     <section className="v2-section">
       <h2>The evidence, unsealed.</h2>
       <div className="v2-reconstruction">{result.evidence.map((item, index) => <details key={item.orianeId}>

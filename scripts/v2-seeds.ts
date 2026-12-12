@@ -3,7 +3,7 @@ import type { Difficulty, Interest, Mechanic } from "../lib/contracts/index";
 import { caseFingerprint, validateProposal, type Source } from "../lib/pipeline/evidence";
 import reviews from "../data/cases/seed-reviews.json";
 
-type ReviewPost = [platformId: string, timestamp: number, context: string, observation: string, connection: string, options?: { incidental?: boolean; hideFrame?: boolean; calendarClue?: string }];
+type ReviewPost = [platformId: string, timestamp: number, context: string, observation: string, connection: string, options?: { incidental?: boolean; hideFrame?: boolean; sealFrame?: boolean; calendarClue?: string }];
 type Review = {
   id: string; title: string; briefing: string; question: string; mechanic: Mechanic;
   interests: Interest[]; difficulty: Difficulty; answer: string; distractors: string[];
@@ -23,7 +23,7 @@ async function buildSeeds() {
       return row;
     });
     const chronology = [...rows].sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt));
-    return validateProposal({
+    const entry = validateProposal({
       ...fields,
       releaseDate: "2026-12-12",
       theme: { palette: { light: "#c5b696", dark: "#333137" }, poster: null },
@@ -35,6 +35,8 @@ async function buildSeeds() {
         ...(options?.hideFrame ? {} : { previewAt: timestamp }),
       })),
     }, rows);
+    return { ...entry, evidence: entry.evidence.map((item, index) => posts[index][5]?.sealFrame
+      ? { ...item, revealStage: { ...item.revealStage, thumbnailUrl: "reveal" as const } } : item) };
   });
   if (new Set(cases.map(caseFingerprint)).size !== cases.length || new Set(cases.map(({ id }) => id)).size !== cases.length) {
     throw new Error("Duplicate seed case.");

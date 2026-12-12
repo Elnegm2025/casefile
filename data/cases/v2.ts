@@ -7,6 +7,7 @@ type Context = {
   primaryContext: string;
   role: EvidenceItem["role"];
   spoken?: boolean;
+  sealFrame?: boolean;
 };
 
 type Review = {
@@ -48,7 +49,7 @@ const reviews: Record<string, Review> = {
     contexts: {
       cnt_93779b6ac62fded5ce49da366cf0: { primaryContext: "An outdoor dance at night.", role: "incidental" },
       cnt_558b7c23ec1b2f7563ac7aae977c: { primaryContext: "A street-level view of an ancient arena exterior.", role: "primary" },
-      cnt_9d72a2d9ab961d4f4be1018d67f5: { primaryContext: "An interior tour looks down into the arena passages.", role: "primary" },
+      cnt_9d72a2d9ab961d4f4be1018d67f5: { primaryContext: "An interior tour looks down into the arena passages.", role: "primary", sealFrame: true },
     },
   },
   "light-above-the-roofs": {
@@ -99,6 +100,7 @@ function migrateCase(entry: Case, review: Review): CaseV2 | undefined {
         connectionToAnswer: "reveal",
         relevance: "reveal",
         ...(context.spoken && { evidence: "reveal" }),
+        ...(context.sealFrame && { thumbnailUrl: "reveal" }),
         ...(entry.mode === "archaeology" && { publishedAt: "reveal" }),
       },
     });

@@ -37,6 +37,16 @@ describe("private Blob-backed case library", () => {
     expect(await new BlobCaseStore(docs, []).list()).toHaveLength(1);
   });
 
+  it("lists and retrieves a new publication alongside the committed fallback", async () => {
+    const docs = memoryBlob();
+    const [source, ...seed] = caseSeeds;
+    const reader = new BlobCaseStore(docs, seed);
+    expect(await reader.get(source.id)).toBeUndefined();
+    await new BlobCaseStore(docs, seed).put(source);
+    expect(await reader.get(source.id)).toEqual(source);
+    expect(await reader.list()).toHaveLength(caseSeeds.length);
+  });
+
   it("keeps the first recorded attempt and scopes it by player across instances", async () => {
     const docs = memoryBlob();
     const firstStore = new BlobCaseStore(docs);

@@ -32,3 +32,9 @@ The 12 new cases are compiled from the manually annotated `seed-reviews.json` in
 | Swim-week show and “Smalltown Boy” catwalk parody | The first returned no usable frames; the second’s real performers enact a trend, not an in-game fashion walk. Neither proved the proposed distinction. |
 
 Private Blob itself was not available locally. No unreviewed automatically generated probe was added to the static library.
+
+## Integration spoiler audit
+
+Reviewed all 17 public briefings, option sets, clues and poster treatments against their actual answers, and inspected contact sheets of the 50 initially public Oriane stills. Public artwork uses only local abstract art and palette data. The raw legacy Colosseum interior frame spells out the landmark, and the learner frame in Three Times Around contains an exact on-screen date: both are now reveal-only, with the field notes still available during play. The Undersea Production Line uses broad calendar windows rather than clues that identify exact dates. Existing source logos and visible puzzle clues are not additional metadata fields. Source links, creator metadata, answer keys and exact upload dates remain sealed until the report.
+
+The four reviewed Odd One Out files each contain three genuine exhibit videos and a fourth authored answer choice (for example, “None of them”). The comparison board uses the actual exhibit count; it does not invent a fourth video.

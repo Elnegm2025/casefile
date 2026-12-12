@@ -5,20 +5,19 @@ import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, DotsSixVertical, Lightbulb, Play, PushPin, X } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { requestHint, submitDeduction } from "@/app/play/cases/actions";
-import { moveExhibit, type InvestigationCase, type Resolution } from "@/lib/game/investigation";
+import { exhibitLabel, moveExhibit, type InvestigationCase, type Resolution } from "@/lib/game/investigation";
 import { recordCompletion, saveDraft, usePlayer, usePlayerReady, type Draft } from "@/lib/player/local";
 import { earnedXp } from "@/lib/player/progress";
 import { Mark, names, Poster, readable } from "./pieces";
 import { caseLight } from "./art";
+import { ComparisonBoard, InspectionFrame } from "./inspection";
 import { Press } from "./press";
 import { Result } from "./result";
-
-const exhibitLabel = (index: number) => `Exhibit ${String(index + 1).padStart(2, "0")}`;
 
 export function Investigation({ entry }: { entry: InvestigationCase }) {
   const player = usePlayer();
   const ready = usePlayerReady();
-  const [result, setResult] = useState<{ data: Resolution; xp: number } | null>(null);
+  const [result, setResult] = useState<{ data: Resolution; xp: number; choice: string } | null>(null);
   const [playing, setPlaying] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -29,6 +28,8 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const draft = player.drafts[entry.id];
   const timeWarp = entry.mechanic === "time-warp";
+  const eagleEye = entry.mechanic === "eagle-eye";
+  const oddOneOut = entry.mechanic === "odd-one-out";
   const evidenceKeys = entry.evidence.map(({ key }) => key);
   const fallback: Draft = { active: 0, pins: [], choice: "", order: evidenceKeys, hints: [], guessing: false };
   const state = draft ?? fallback;
@@ -36,6 +37,8 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
   const item = entry.evidence[active];
   const order = state.order.length === evidenceKeys.length && evidenceKeys.every((key) => state.order.includes(key)) ? state.order : evidenceKeys;
   const change = (changes: Partial<Draft>) => saveDraft(entry.id, { ...state, ...changes });
+  const togglePin = (key: string) => change({ pins: state.pins.includes(key)
+    ? state.pins.filter((pin) => pin !== key) : [...state.pins, key] });
   const focusStep = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
     requestAnimationFrame(() => stepHeading.current?.focus());
@@ -70,16 +73,18 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
       if (!data) { setError("That deduction could not be checked. Try again."); return; }
       const xp = player.attempts.some(({ caseId }) => caseId === entry.id) ? 0 : earnedXp(data.correct, state.hints.length);
       recordCompletion({ caseId: entry.id, completedAt: new Date().toISOString(), correct: data.correct, xp });
-      setResult({ data, xp });
+      setResult({ data, xp, choice: state.choice });
       focusStep();
     } catch { setError("Couldn’t check your deduction. Your draft is saved; try again."); }
     finally { setBusy(false); }
   };
-  const guessing = !!draft?.guessing;
+  const guessing = !!draft?.guessing && !oddOneOut;
+  const locking = guessing || oddOneOut;
   return <main className="v2 v2-investigation" style={caseLight(entry)}>
     <header className="v2-top"><Mark /><Link className="v2-text" href="/play"><ArrowLeft size={16} /> Case desk</Link></header>
     {!ready ? <div className="v2-play-body"><p role="status">Opening investigation…</p></div> : result ?
-      <Result entry={entry} result={result.data} xp={result.xp} heading={stepHeading} /> : !draft ?
+      <Result entry={entry} result={result.data} xp={result.xp} heading={stepHeading}
+        choice={eagleEye || oddOneOut ? result.choice : undefined} /> : !draft ?
       <div className="v2-play-body v2-brief">
         <Poster entry={entry} />
         <div className="v2-play-heading"><p>{names[entry.mechanic]} · {readable(entry.difficulty)}</p><h1 ref={stepHeading} tabIndex={-1}>{entry.title}</h1>
@@ -89,10 +94,12 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
       </div> :
       <div className="v2-play-body">
         <div className="v2-play-heading"><p>{names[entry.mechanic]} · {guessing ? "Deduction" : "Investigation"}</p>
-          <h1 ref={stepHeading} tabIndex={-1}>{guessing ? (timeWarp ? "Build the timeline." : "Choose your theory.") : entry.title}</h1>
+          <h1 ref={stepHeading} tabIndex={-1}>{guessing ? (timeWarp ? "Build the timeline." :
+            eagleEye ? "Name the detail." : "Choose your theory.") : entry.title}</h1>
           <p>{entry.question}</p>{timeWarp && <p className="v2-sealed">Upload dates are sealed until you lock in</p>}
         </div>
-        {guessing ? timeWarp ? <>
+        {oddOneOut ? <ComparisonBoard entry={entry} choice={state.choice} pins={state.pins}
+          choose={(choice) => change({ choice })} togglePin={togglePin} /> : guessing ? timeWarp ? <>
           <p>Put the first upload at the top. Drag a handle or use the arrow buttons.</p>
           <ol className="v2-timeline" aria-label="Timeline from oldest to newest">
             {order.map((key, index) => {
@@ -126,10 +133,11 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
               </li>;
             })}
           </ol><p className="v2-sr" role="status">{notice}</p>
-        </> : <div className="v2-options v2-theories" role="group" aria-label="Theories">{entry.options.map((option) =>
+        </> : <div className="v2-options v2-theories" role="group" aria-label={eagleEye ? "Visual details" : "Theories"}>{entry.options.map((option) =>
           <Press key={option} aria-pressed={state.choice === option} onClick={() => change({ choice: option })}>
             <span><strong>{option}</strong></span>{state.choice === option && <Check size={21} />}
           </Press>)}</div> : item ? <div className="v2-evidence-layout">
+          {eagleEye ? <InspectionFrame key={item.key} item={item} label={exhibitLabel(active)} /> :
           <div className="v2-media" onTouchStart={(event) => { touchStart.current = event.touches[0].clientX; }}
             onTouchEnd={(event) => {
               const delta = event.changedTouches[0].clientX - (touchStart.current ?? event.changedTouches[0].clientX);
@@ -140,7 +148,7 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
               item.thumbnailUrl && !imageFailed ? <Image src={item.thumbnailUrl} alt={`Reviewed still for ${exhibitLabel(active)}`}
                 width={700} height={440} unoptimized onError={() => setImageFailed(true)} /> :
               <p>Still unavailable. Use the field note.</p>}
-          </div>
+          </div>}
           <div className="v2-filmstrip" role="group" aria-label="Evidence navigation">
             {entry.evidence.map(({ key, thumbnailUrl }, index) => <Press key={key} aria-pressed={active === index} onClick={() => pick(index)}>
               {thumbnailUrl && index !== active ? <Image className="v2-film-image" src={thumbnailUrl} alt="" width={132} height={84} unoptimized /> :
@@ -149,13 +157,13 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
             </Press>)}
           </div>
           <section className="v2-fieldnote">
-            <span className="v2-evidence-label">Evidence field notes</span>
+            <span className="v2-evidence-label">{eagleEye ? "Visual field notes" : "Evidence field notes"}</span>
             <h2>{exhibitLabel(active)}</h2><p>{item.clue ?? "This clue is sealed until the reveal."}</p>
             {item.platform && <p>{readable(item.platform)}{item.cueSeconds !== undefined && ` · Cue ${Math.floor(item.cueSeconds / 60)}:${String(item.cueSeconds % 60).padStart(2, "0")}`}</p>}
             {item.playbackUrl ? <button className="v2-text" onClick={() => setPlaying(!playing)}><Play size={16} /> {playing ? "Return to still" : "Play video"}</button> :
               <p>Original playback and source details unlock after your deduction.</p>}
             <Press className="v2-button subtle" aria-pressed={state.pins.includes(item.key)}
-              onClick={() => change({ pins: state.pins.includes(item.key) ? state.pins.filter((key) => key !== item.key) : [...state.pins, item.key] })}>
+              onClick={() => togglePin(item.key)}>
               <PushPin size={18} weight={state.pins.includes(item.key) ? "fill" : "regular"} /> {state.pins.includes(item.key) ? "Unpin clue" : "Pin clue"}
             </Press>
             <p>{active + 1} of {entry.evidence.length} exhibits · {state.pins.length} pinned</p>
@@ -168,9 +176,9 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
         <div className="v2-case-actions">
           {guessing && <button className="v2-button subtle" disabled={busy} onClick={() => { change({ guessing: false }); focusStep(); }}><ArrowLeft size={18} /> Evidence</button>}
           {state.hints.length < entry.hintCount && <button className="v2-button subtle" type="button" onClick={hint} disabled={busy}><Lightbulb size={18} /> Hint <small>−20 XP</small></button>}
-          {guessing ? <Press className="v2-button" disabled={busy || (!timeWarp && !state.choice)} onClick={submit}>Lock in <Check size={20} /></Press> :
+          {locking ? <Press className="v2-button" disabled={busy || (!timeWarp && !state.choice)} onClick={submit}>Lock in <Check size={20} /></Press> :
             <button className="v2-button" type="button" disabled={busy || !item} onClick={() => { change({ guessing: true }); focusStep(); }}>
-              {timeWarp ? "Order clips" : "Make a guess"} <ArrowRight size={20} /></button>}
+              {timeWarp ? "Order clips" : eagleEye ? "Name the detail" : "Make a guess"} <ArrowRight size={20} /></button>}
         </div>
       </div>}
   </main>;

@@ -66,8 +66,8 @@ export function Desk({ cases }: { cases: readonly CaseSummary[] }) {
           {!cases.some((entry) => !filter || entry.mechanic === filter) && <p>No verified cases for this mechanic yet. Choose another filter to keep playing.</p>}
         </section>
         <details className="v2-inventory" open={newCases} onToggle={(e) => setNewCases(e.currentTarget.open)}>
-          <summary><Plus size={20} /> Find a new case</summary>
-          <p>The library has {cases.length} verified cases. On-demand generation isn’t enabled here yet.</p>
+          <summary><Plus size={20} /> About the case library</summary>
+          <p>{cases.length} verified cases. New files appear here after they’re reviewed and published.</p>
           <button className="v2-text" onClick={() => { setFilter(null); setNewCases(false); }}>Show the whole library</button>
         </details>
         <Link className="v2-text" href="/classic">Open classic CASEFILE ↗</Link>

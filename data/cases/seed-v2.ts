@@ -4,7 +4,7 @@ export const reviewedSeeds: readonly CaseV2[] = [
   {
     "id": "the-undersea-production-line",
     "title": "The Undersea Production Line",
-    "briefing": "An official cartoon channel spent three Mondays building characters and scenery out of folded paper. Match the projects to their original release order.",
+    "briefing": "An official cartoon channel built characters and scenery out of folded paper. Match the projects to their original release order.",
     "question": "Which order runs from oldest to newest?",
     "mechanic": "time-warp",
     "interests": [
@@ -20,7 +20,7 @@ export const reviewedSeeds: readonly CaseV2[] = [
     ],
     "hints": [
       "There are two October uploads and one November upload.",
-      "The week before Halloween begins after October 19."
+      "The pink build was uploaded after the yellow build."
     ],
     "releaseDate": "2026-12-12",
     "theme": {
@@ -41,7 +41,7 @@ export const reviewedSeeds: readonly CaseV2[] = [
         "playbackUrl": "https://www.youtube-nocookie.com/embed/5Q_RQ9CPt5A?start=14",
         "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/5Q_RQ9CPt5A/12_14.81.12d1f58885229b797b8c26b7e544f915.2540810_2570053.webp",
         "cueSeconds": 14,
-        "clue": "An orange paper shell has a hollow center. The upload was the first Monday of November.",
+        "clue": "An orange paper shell has a hollow center. The upload landed in early November.",
         "relevance": "The pineapple house build was uploaded November 2, 2026.",
         "primaryContext": "The official SpongeBob channel builds the character’s pineapple house with modular paper folding.",
         "evidence": [
@@ -75,7 +75,7 @@ export const reviewedSeeds: readonly CaseV2[] = [
         "playbackUrl": "https://www.youtube-nocookie.com/embed/mGh5NTvLmR0?start=18",
         "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/mGh5NTvLmR0/12_18.44.535a3197fdeaedb7f00def49c6a33249.2569466_2585387.webp",
         "cueSeconds": 18,
-        "clue": "Hands hold a round yellow paper assembly. This is the October upload from before the final full week of the month.",
+        "clue": "Hands hold a round yellow paper assembly. The upload landed in mid-October.",
         "relevance": "The baby SpongeBob build was uploaded October 19, 2026.",
         "primaryContext": "The official channel builds a baby SpongeBob figure out of folded yellow modules.",
         "evidence": [
@@ -109,7 +109,7 @@ export const reviewedSeeds: readonly CaseV2[] = [
         "playbackUrl": "https://www.youtube-nocookie.com/embed/a9GFc-UlRcc?start=19",
         "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/a9GFc-UlRcc/12_19.06.d3ccd6ff7640d317f8dcf8d51b0e5bf9.853958_878309.webp",
         "cueSeconds": 19,
-        "clue": "Hands turn a hollow pink paper body toward the lens. This upload landed the Monday immediately before Halloween.",
+        "clue": "Hands turn a hollow pink paper body toward the lens. The upload landed in late October.",
         "relevance": "The baby Patrick build was uploaded October 26, 2026.",
         "primaryContext": "The official channel shows how a baby Patrick figure is assembled from folded paper.",
         "evidence": [
@@ -1395,7 +1395,8 @@ export const reviewedSeeds: readonly CaseV2[] = [
           "primaryContext": "reveal",
           "evidence": "reveal",
           "relevance": "reveal",
-          "connectionToAnswer": "reveal"
+          "connectionToAnswer": "reveal",
+          "thumbnailUrl": "reveal"
         }
       },
       {

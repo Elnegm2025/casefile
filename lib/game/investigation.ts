@@ -1,8 +1,10 @@
 import type { CaseV2, EvidenceItem } from "@/lib/contracts/index";
 
+export const exhibitLabel = (index: number) => `Exhibit ${String(index + 1).padStart(2, "0")}`;
+
 export function caseSummary(entry: CaseV2) {
   const { id, title, briefing, mechanic, interests, difficulty, theme, releaseDate } = entry;
-  return { id, title, briefing, mechanic, interests, difficulty, theme, releaseDate };
+  return { id, title, briefing, mechanic, interests, difficulty, theme: { palette: theme.palette }, releaseDate };
 }
 
 export type CaseSummary = ReturnType<typeof caseSummary>;
