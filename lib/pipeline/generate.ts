@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { CaseV2, Difficulty, Interest } from "../contracts/index";
 import type { Oriane, SearchBody } from "../oriane/client";
-import { caseFingerprint, contains, contextText, denies, terms, usable, validateProposal, videoOf, type Annotation, type Proposal, type Source } from "./evidence";
+import { caseFingerprint, contains, contextText, denies, leaksAnswer, terms, usable, validateProposal, videoOf, type Annotation, type Proposal, type Source } from "./evidence";
 import { topics, type Topic } from "./topics";
 
 export type GenerationInput = { interests: readonly Interest[]; difficulty: Difficulty };
@@ -52,17 +52,21 @@ function inspect(row: Source, topic: Topic): Annotation | undefined {
 function captionClue(row: Source, topic: Topic) {
   const headline = (row.title || row.caption?.split("\n")[0] || "").slice(0, 145);
   const words = headline.split(/\s+/);
-  const answers = [topic.answer, ...topic.aliases];
+  const answers = [topic.answer, ...topic.aliases].map(terms);
+  const compact = new Set(answers.map((answer) => answer.replaceAll(" ", "")));
   const clean: string[] = [];
   for (let position = 0; position < words.length; position++) {
-    const width = [3, 2, 1].find((n) => answers.some((term) => terms(words.slice(position, position + n).join(" ")) === terms(term)));
+    const width = [3, 2, 1].find((n) => {
+      const phrase = terms(words.slice(position, position + n).join(" "));
+      return answers.includes(phrase) || (n === 1 && compact.has(phrase));
+    });
     if (width) {
       clean.push("▰▰▰");
       position += width - 1;
     } else clean.push(words[position]);
   }
   const clue = clean.join(" ").replace(/https?:\/\/\S+/g, "").trim();
-  if (terms(clue).length < 9 || contains(clue, answers) || contains(clue, topic.distractors)) return;
+  if (terms(clue).length < 9 || leaksAnswer(clue, answers) || contains(clue, topic.distractors)) return;
   return `Creator’s headline, with any answer terms withheld: “${clue}”`;
 }
 

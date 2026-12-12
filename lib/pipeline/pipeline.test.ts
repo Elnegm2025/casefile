@@ -43,6 +43,14 @@ describe("context and evidence generation", () => {
     }
   });
 
+  it("masks compacted hashtag answers without rejecting the clue", async () => {
+    const sources = makeSources();
+    sources[0].title += " #3DPrinting";
+    const { search } = fakeSearch(sources);
+    const entry = await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, []);
+    expect(entry?.evidence[0].clue).toContain("▰▰▰ a chess set ▰▰▰");
+  });
+
   it("rejects discovery matches when full evidence cannot support the theme", async () => {
     const sources = makeSources();
     sources[0].title = "An unrelated travel diary";
@@ -130,8 +138,11 @@ describe("context and evidence generation", () => {
     };
     const [first, ...other] = proposal.annotations;
     expect(() => validateProposal({ ...proposal, title: "3D-printer", annotations: proposal.annotations }, rows)).toThrow("leaks");
+    expect(() => validateProposal({ ...proposal, title: "#3DPrinting" }, rows)).toThrow("leaks");
     expect(() => validateProposal({ ...proposal, annotations: [{ ...first, role: "incidental" }, ...other] }, rows)).toThrow("Incidental");
     expect(() => validateProposal({ ...proposal, annotations: [{ ...first, excerpt: { ...first.excerpt, timestampSeconds: 4 } }, ...other] }, rows)).toThrow("timestamped");
+    expect(() => validateProposal({ ...proposal, annotations: [{ ...first, previewAt: 3.2 }, ...other] }, rows)).toThrow("spoiler-bearing");
+    rows[0].media[0].frames![0].onScreenTextRegions![0].text = "#3dprinting";
     expect(() => validateProposal({ ...proposal, annotations: [{ ...first, previewAt: 3.2 }, ...other] }, rows)).toThrow("spoiler-bearing");
     rows[0].title = "This is not actually 3D printing.";
     expect(() => validateProposal(proposal, rows)).toThrow("negates the shared subject");

@@ -31,6 +31,10 @@ export function contains(value: string, needles: readonly string[]) {
   return needles.some((needle) => terms(needle) && padded.includes(` ${terms(needle)} `));
 }
 
+export function leaksAnswer(value: string, needles: readonly string[]) {
+  return contains(value, needles.flatMap((needle) => [needle, terms(needle).replaceAll(" ", "")]));
+}
+
 export function denies(value: string, needles: readonly string[]) {
   const phrases = needles.map(terms).filter(Boolean);
   return value.split(/[.!?;:\n]/).some((sentence) => {
@@ -90,7 +94,7 @@ function evidenceFor(row: Source, annotation: Annotation, spoilers: readonly str
   }
   if (previewAt !== undefined && (!preview || preview.timestampSeconds < 0 || preview.timestampSeconds >= video.duration! ||
       !preview.url.startsWith("https://social-catalog-static.oriane.xyz/") ||
-      preview.onScreenTextRegions?.some(({ text }) => contains(text, spoilers)))) {
+      preview.onScreenTextRegions?.some(({ text }) => leaksAnswer(text, spoilers)))) {
     throw new Error(`Missing or spoiler-bearing frame: ${row.id}`);
   }
   const cueSeconds = Math.floor(timestamp ?? 0);
@@ -126,8 +130,8 @@ export function validateProposal(proposal: Proposal, sources: readonly Source[])
       hints.some((hint) => !hint.trim()) || choices.length !== 4 || new Set(choices).size !== 4 || choices.some((choice) => !choice) ||
       annotations.length !== 3) throw new Error("Incomplete or ambiguous puzzle.");
 
-  const spoilers = mechanic === "time-warp" ? aliases : [answer, ...aliases];
-  if ([title, briefing, question, ...hints, ...annotations.map(({ clue }) => clue)].some((value) => contains(value, spoilers))) {
+  const spoilers = mechanic === "time-warp" ? [...(subject ? [subject] : []), ...aliases] : [answer, ...aliases];
+  if ([title, briefing, question, ...hints, ...annotations.map(({ clue }) => clue)].some((value) => leaksAnswer(value, spoilers))) {
     throw new Error("Public copy leaks the answer.");
   }
   if (mechanic !== "eagle-eye" && annotations.some(({ role }) => role !== "primary")) {
