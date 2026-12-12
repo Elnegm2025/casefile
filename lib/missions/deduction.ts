@@ -50,6 +50,8 @@ function hasAffirmedTerm(clause: string, term: RegExp) {
   return false;
 }
 
+const digitalBuild = /\b(?:cgi|computer[ -]generated|digital(?:ly)?)\b/;
+
 function evaluate(mission: Mission, submission: TheorySubmission): DeductionResult {
   const theory = normalizedTheory(submission.theory);
   const correct = [mission.acceptedAnswer.text, ...mission.acceptedAnswer.aliases].some((answer) => normalizedTheory(answer) === theory);
@@ -64,7 +66,7 @@ function evaluate(mission: Mission, submission: TheorySubmission): DeductionResu
     return { orianeId, status: "unverified", feedback: "This clip has not been verified as support for this mission. Choose a source whose actual frame, caption, or words establish the connection." };
   });
   const supporting = evidenceVerdicts.filter(({ status }) => status === "supporting");
-  const observations = observationClauses(submission.observation);
+  const observations = observationClauses(submission.observation).filter((clause) => !hasAffirmedTerm(clause, digitalBuild));
   const namesClue = supporting.some(({ orianeId }) => observationTerms[orianeId]?.some((term) =>
     observations.some((observation) => hasAffirmedTerm(observation, term))));
   if (correct && supporting.length >= mission.minimumSupportingSources && namesClue) {

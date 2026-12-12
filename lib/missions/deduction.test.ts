@@ -82,6 +82,22 @@ describe("mission verification", () => {
   });
 
   it.each([
+    "The clip shows CGI models built for a science fiction series.",
+    "The science fiction series used computer-generated models.",
+    "The model spacecraft is digital.",
+  ])("does not credit a digital build as a physical model: %s", (observation) => {
+    expect(validateDeduction(lensLessonMissionId, {
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation,
+    })?.outcome).toBe("partial-no-evidence");
+  });
+
+  it("credits a physical model explicitly contrasted with CGI", () => {
+    expect(validateDeduction(lensLessonMissionId, {
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation: "The model spacecraft is not CGI.",
+    })?.outcome).toBe("full");
+  });
+
+  it.each([
     "There were no kit parts.",
     "The model didn't use kit parts.",
     "The model had kit parts? No.",
