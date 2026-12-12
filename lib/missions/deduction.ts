@@ -7,6 +7,10 @@ import { getMission } from "./index";
 const sourceId = /^cnt_[a-z\d]{1,80}$/i;
 const normalized = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
+function normalizedTheory(text: string) {
+  return normalized(text).replace(/\b(?:a|an|the)\s+/g, "").replace(/\b(miniature|model|effect|set)s\b/g, "$1");
+}
+
 export function parseTheorySubmission(input: unknown): TheorySubmission | undefined {
   if (!input || typeof input !== "object" || Array.isArray(input) || !("theory" in input) ||
       !("evidenceIds" in input) || !("observation" in input)) return;
@@ -37,8 +41,8 @@ function observationClauses(text: string) {
 }
 
 function evaluate(mission: Mission, submission: TheorySubmission): DeductionResult {
-  const theory = normalized(submission.theory);
-  const correct = [mission.acceptedAnswer.text, ...mission.acceptedAnswer.aliases].some((answer) => normalized(answer) === theory);
+  const theory = normalizedTheory(submission.theory);
+  const correct = [mission.acceptedAnswer.text, ...mission.acceptedAnswer.aliases].some((answer) => normalizedTheory(answer) === theory);
   const evidenceVerdicts: EvidenceVerdict[] = submission.evidenceIds.map((orianeId) => {
     const rule = mission.supportingEvidenceByOrianeId[orianeId];
     const verified = verifiedSources.get(orianeId);

@@ -36,6 +36,18 @@ describe("mission verification", () => {
     expect(submit("miniatures", [sourceIds.taxi, sourceIds.bbc], "BBC shows a model spacecraft")?.outcome).toBe("full");
   });
 
+  it.each(["Filming physical scale models", "FILMING PHYSICAL SCALE-MODELS!", "Filming a physical scale model"])(
+    "accepts the canonical technique without requiring the parenthetical label: %s",
+    (theory) => expect(submit(theory, relevant)?.outcome).toBe("full"),
+  );
+
+  it("accepts the displayed archive title only for the lesson that asks which clip is relevant", () => {
+    const title = "1990: Building Dioramas and Models | Techno | BBC Archive";
+    const observation = "The Red Dwarf airlock uses kit parts";
+    expect(validateDeduction(lensLessonMissionId, { theory: title, evidenceIds: [sourceIds.bbc], observation })?.outcome).toBe("full");
+    expect(submit(title, [sourceIds.taxi, sourceIds.bbc], observation)?.outcome).toBe("wrong-with-relevant-evidence");
+  });
+
   it("does not award mastery for a correct theory with wrong evidence, duplicate IDs, or a generic observation", () => {
     expect(submit("Miniature effects", [decoy, "cnt_fabricated"])).toMatchObject({
       outcome: "partial-no-evidence", skillAwards: [],

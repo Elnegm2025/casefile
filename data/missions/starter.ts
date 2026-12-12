@@ -56,7 +56,7 @@ export const flagshipMission: Mission = {
   skill: "deduction",
   acceptedAnswer: { text: "Filming physical scale models (miniature effects)", aliases: [
     "miniatures", "miniature effects", "practical miniature effects", "scale models", "scale modeling", "scale modelling",
-    "physical scale models", "physical miniatures", "filming miniatures", "filming scale models", "model miniatures",
+    "physical scale models", "physical miniatures", "filming miniatures", "filming scale models", "filming physical scale models", "model miniatures",
     "miniature filmmaking", "miniature model", "miniature models", "miniature practical effects", "miniature sets",
   ] },
   minimumSupportingSources: 2,
@@ -91,7 +91,10 @@ export const lensLessonMission: Mission = {
   initialEvidence: verifiedSources.get(sourceIds.taxi)!,
   actions: [visualAction],
   skill: "discovery",
-  acceptedAnswer: { text: "BBC Archive", aliases: ["BBC", "Building Dioramas and Models", "1990 Building Dioramas and Models", "Techno", "Red Dwarf"] },
+  acceptedAnswer: { text: "BBC Archive", aliases: [
+    "BBC", "Building Dioramas and Models", "1990 Building Dioramas and Models", verifiedSources.get(sourceIds.bbc)?.title ?? "",
+    "Techno", "Red Dwarf",
+  ] },
   minimumSupportingSources: 1,
   supportingEvidenceByOrianeId: { [sourceIds.bbc]: bbc },
   decoyNotesByOrianeId: { ...decoys, [sourceIds.taxi]: "This is the starting example, not an independent television-production source." },
