@@ -88,6 +88,29 @@ describe("context and evidence generation", () => {
     expect(result?.evidence.map(({ orianeId }) => orianeId)).toEqual(fresh.map(({ id }) => id));
   });
 
+  it("caps discovery at 500 total filter values and skips used clips beyond the cap", async () => {
+    const fresh = makeSources();
+    const existing = Array.from({ length: 167 }, (_, i) => {
+      const seed = caseSeeds[0];
+      return { ...seed, evidence: seed.evidence.map((item, j) => ({ ...item, orianeId: `cnt_used${i * 3 + j}` })) };
+    });
+    const overflow = { ...fresh[0], id: "cnt_used500" };
+    const mock = vi.fn(async ({ filters }: SearchBody, limit: number, projection: string) => {
+      if (projection === "full") return { data: { results: fresh } };
+      const total = (filters?.id?.excludes?.length ?? 0) + (filters?.platform?.includes?.length ?? 0) +
+        (filters?.format?.includes?.length ?? 0) + (filters?.caption?.includesExactly?.values.length ?? 0) +
+        (filters?.transcript?.includesExactly?.values.length ?? 0);
+      if (total > 500) throw new Error("QUERY_SIZE_EXCEEDED");
+      expect(total).toBe(500);
+      expect(filters?.id?.excludes).not.toContain(overflow.id);
+      return { data: { results: [overflow, ...fresh].slice(0, limit) } };
+    });
+    const result = await generateCase({ search: mock as unknown as Oriane["search"] },
+      { interests: ["technology"], difficulty: "curious" }, existing);
+    expect(mock.mock.calls[1][0].filters?.id?.includes).toEqual(fresh.map(({ id }) => id));
+    expect(result?.evidence.map(({ orianeId }) => orianeId)).toEqual(fresh.map(({ id }) => id));
+  });
+
   it("tries another requested interest when discovery falls short, with one bounded full review", async () => {
     const sources = makeSources();
     const mock = vi.fn()

@@ -9,6 +9,9 @@ type Search = Pick<Oriane, "search">;
 const candidateLimit = 4;
 const exhibitCount = 3;
 const maxTopicAttempts = 3;
+const maxFilterValues = 500;
+const discoveryPlatforms = ["youtube", "tiktok"] as const;
+const discoveryFormat = "video";
 export const requestCreditQuota = 200;
 export const dailyCreditQuota = 1_000;
 
@@ -111,10 +114,12 @@ function propose(rows: readonly Source[], annotations: readonly Annotation[], to
 
 async function discover(client: Search, topic: Topic, difficulty: Difficulty, used: ReadonlySet<string>) {
   const match = { includesExactly: { values: [topic.answer, ...topic.aliases], operator: "or" as const }, operator: "and" as const };
+  const remainingFilterValues = maxFilterValues - discoveryPlatforms.length - 1 - 2 * match.includesExactly.values.length;
+  const excluded = [...used].slice(0, remainingFilterValues);
   const filters: SearchBody["filters"] = {
-    ...(used.size && { id: { excludes: [...used], operator: "and" } }),
-    platform: { includes: ["youtube", "tiktok"], operator: "and" },
-    format: { includes: ["video"], operator: "and" },
+    ...(excluded.length && { id: { excludes: excluded, operator: "and" } }),
+    platform: { includes: [...discoveryPlatforms], operator: "and" },
+    format: { includes: [discoveryFormat], operator: "and" },
     caption: match,
     transcript: match,
   };
