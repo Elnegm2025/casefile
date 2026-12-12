@@ -34,9 +34,9 @@ function hasAttribute(card: LensEvidenceCard, attr: VerifiedAttribute) {
 
 function observationClauses(text: string) {
   return text.normalize("NFKC").toLowerCase().replace(/’/g, "'")
-    .split(/(?<=[!?;\n])|(?<=(?<!\d)[.:])|(?<=[.:])(?!\d)/)
+    .split(/(?<=[!?\n])|(?<=(?<!\d)\.)|(?<=\.)(?!\d)/)
     .filter((clause) => !clause.endsWith("?"))
-    .flatMap((clause) => clause.split(/\b(?:but|however)\b/))
+    .flatMap((clause) => clause.split(/;|\b(?:but|however)\b/))
     .map((clause) => clause.replace(/[^\p{L}\p{N}'/.:-]+/gu, " "));
 }
 

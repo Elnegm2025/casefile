@@ -108,6 +108,16 @@ describe("mission verification", () => {
     expect(submit("scale models", relevant, `The model bridge at ${cue}? No.`)?.outcome).toBe("partial-no-evidence");
   });
 
+  it("accepts a clue written as a field note with a colon", () => {
+    expect(submit("scale models", relevant, "Bridge: held in sections")?.outcome).toBe("full");
+  });
+
+  it("rejects a question even when a colon separates the clue from the question mark", () => {
+    expect(validateDeduction(lensLessonMissionId, {
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation: "The model spacecraft: physical or digital?",
+    })?.outcome).toBe("partial-no-evidence");
+  });
+
   it.each([
     "There were no kit parts.",
     "The model didn't use kit parts.",
