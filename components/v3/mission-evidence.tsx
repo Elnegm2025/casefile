@@ -9,6 +9,7 @@ import { Press } from "../v2/press";
 const embedHosts = ["www.youtube-nocookie.com", "www.youtube.com", "www.tiktok.com", "www.instagram.com"];
 const formatDate = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 const formatViews = new Intl.NumberFormat("en");
+const viewsLabel = (views: number | null) => views === null ? "views unknown" : `${formatViews.format(views)} views`;
 
 function httpsUrl(value: string | null, hosts?: readonly string[]) {
   if (!value) return;
@@ -34,7 +35,7 @@ export function EvidenceCard({ item, heading, pinned, rejected, inspect, pin, re
     <Still url={item.thumbnailUrl} alt="" />
     <div>
       {heading && <span className="academy-kicker">{heading}</span>}
-      <h3>{title}</h3><p>{item.platform} · @{item.creator} · {formatViews.format(item.views)} views</p>
+      <h3>{title}</h3><p>{item.platform} · @{item.creator} · {viewsLabel(item.views)}</p>
       <div className="academy-evidence-actions">
         <Press className="v2-button subtle" onClick={inspect} aria-label={`Inspect ${title}`}><Eye size={16} aria-hidden /> Inspect</Press>
         <Press className="v2-button subtle" onClick={pin} aria-pressed={pinned} aria-label={`Pin ${title}`}><PushPin size={16} aria-hidden /> {pinned ? "Pinned" : "Pin"}</Press>
@@ -55,7 +56,7 @@ export function EvidenceInspector({ item, close }: { item: LensEvidenceCard; clo
     <form method="dialog"><button className="academy-close v2-text" aria-label="Close evidence"><X size={22} /></button></form>
     <span className="academy-kicker">Evidence inspection</span>
     <h2 id="inspector-title">{item.title || "Video evidence"}</h2>
-    <p>@{item.creator} · {item.platform} · {formatViews.format(item.views)} views
+    <p>@{item.creator} · {item.platform} · {viewsLabel(item.views)}
       {Number.isFinite(date.getTime()) && <> · <time dateTime={item.publishedAt}>{formatDate.format(date)}</time></>}</p>
     {playing && player ? <iframe className="academy-evidence-still" title="Source video" src={player} allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> :
       <Still url={item.thumbnailUrl} alt="Source video still" />}

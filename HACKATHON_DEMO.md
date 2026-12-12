@@ -6,14 +6,20 @@
 
 ## V3 academy and Lens preview checklist
 
-The production link above is the fallback, not the V3 preview. Run this checklist on the integrated V3 preview before calling it demo-ready.
+Open the [V3 preview](https://casefile-git-v2-elnegm2025s-projects.vercel.app/play) with Vercel access. The production link above is the classic fallback.
 
-1. Open the personalized Academy, then complete **Observation** (Rails at an Angle), **Connections** (The Invisible Frame), **Detective Lens** (use **Compare models and workbenches** to find BBC Archive and explain the Red Dwarf model), and **Signal vs. Noise** (The Third Board). Verify each completion makes the next lesson available immediately, and refresh to check persistence.
-2. Start **The Miniature Alibi**. Inspect the Clayface suit and explain why it is not proof of the technique used for miniature vehicles or environments.
-3. For a live demonstration, enter `miniatures` in text mode on a fresh Lens cache. Show the actual normalized query and the **Live** source, actual charge, and returned cards. A used query may return **Cache**; if it does, do not call it live. A repeat of the same query (including changed capitalization) should show **Cache**, a timestamp and zero credits.
-4. Use **Search the effects credits** and **Compare models and workbenches**. These preset actions intentionally use reviewed Oriane snapshots (marked **Cache**, with timestamps) so the mission remains solvable without the upstream API. Open an original link or supported embed and inspect creator, actual views or unknown, publication date, OCR/transcript, and an available timestamped frame. Reject the concert promo, Cars fan display, or theme-park design.
-5. Pin MiniaturesFX plus BBC Archive or Corridor Crew. Submit `scale models` and an observation such as “The Taxi remake was shot using 1/18-scale miniatures.” The reveal should cite the selected evidence, show why at least one result is irrelevant, and award deduction and verification mastery. Use the next-step action and check refresh and mobile play.
-6. Also submit the correct theory with only an irrelevant result (partial; no mastery); submit `CGI` with a verified source (wrong theory with relevant evidence; retry); and test an uncached query with live disabled (`CASEFILE_LENS_LIVE=0`). Confirm the error does not show fabricated results and curated actions still work.
+1. Open **Play** and start a profile or play as a guest.
+2. Show the Field Training trail and field record. Complete **Observation** (Rails at an Angle) and **Connections** (The Invisible Frame) using the reviewed stills and clues.
+3. Select **Next mission** to start **A Match Is Not Proof**.
+4. Inspect the initial MiniaturesFX Taxi clip: it is a real example, but not an independent television source.
+5. If live search is enabled and budgeted, search for `miniatures` once. Read the actual normalized query, source and charged or estimated credits. A previously used query may be a timestamped, zero-credit **Cache** hit; don't call it live.
+6. Inspect the live result if available. Then use **Compare models and workbenches** (reviewed Oriane cache) and inspect the BBC Archive card, source link, views or “views unknown,” and timestamped frame.
+7. Pin and cite BBC Archive in the evidence board.
+8. Submit `BBC Archive` and the observation “Red Dwarf shows a model spacecraft.”
+9. Read the server's evidence verdict and open the reward to see Discovery mastery.
+10. Choose **Next mission** to immediately start **Signal vs. Noise** (The Third Board), then continue to **The Miniature Alibi**. Refresh to verify persisted progress.
+
+In the finale, inspect the Clayface suit and use **Search the effects credits** and **Compare models and workbenches**. Cite the MiniaturesFX Taxi clip plus BBC Archive or Corridor Crew. Submit `scale models` with a source-specific observation (e.g. “The Taxi remake was shot using 1/18-scale miniatures”). To show the alternatives, submit the correct theory with only the concert promo, or submit `CGI` with a verified source. For a safe failure demo, start with `CASEFILE_LENS_LIVE=0` and use an uncached query: the error should appear without new cards, and curated actions should still work.
 
 The [Lens integration and credit ledger](ORIANE_INTEGRATION.md#v3-detective-lens) document source IDs, verification and the local live transcript. Live preview calls require the server-only Oriane key and private Blob; otherwise use the reviewed snapshots and state the limitation.
 

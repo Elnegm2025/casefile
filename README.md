@@ -28,9 +28,9 @@ Open [localhost:3000](http://localhost:3000). Play the latest case, pick a mode,
 
 ### V3 Academy and Detective Lens
 
-The V3 workstream adds a curated investigation, **The Miniature Alibi**, and a starter lesson that uses the same Detective Lens. `POST /api/lens/search` returns genuine Oriane cards from bounded live text/visual discovery or from explicitly marked cache. The deduction engine checks the theory, selected verified sources and a concrete observation before recommending mastery awards. Reviewed starter challenges and the game-software handoff are in `data/missions/` and `lib/missions/`.
+On the [V3 preview](https://casefile-git-v2-elnegm2025s-projects.vercel.app/play), Field Training opens with reviewed Oriane case evidence, teaches investigative search with **A Match Is Not Proof**, and culminates in **The Miniature Alibi**. Academy progress, badges, and mastery persist in the browser. The Lens API returns genuine Oriane cards from bounded live or explicitly marked cached search. The server checks the theory, cited verified sources and observation; the Academy applies eligible awards without paying again for replays. See the [V3 screenshots](docs/screenshots/v3/README.md).
 
-The linked production game is the fallback, not the V3 preview. Reviewed Lens actions work without a key. For live Lens on a deployment, configure server-only `ORIANE_API_KEY` and private `BLOB_READ_WRITE_TOKEN`; set `CASEFILE_LENS_LIVE=0` to turn off paid calls. See the [Lens integration](ORIANE_INTEGRATION.md#v3-detective-lens) for quotas and the [demo runbook](HACKATHON_DEMO.md#v3-academy-and-lens-preview-checklist) for the integrated Academy smoke test.
+The linked production game is the fallback; the V3 preview requires Vercel access. Reviewed Lens actions work without a key. For deployed live search, configure server-only `ORIANE_API_KEY` and private `BLOB_READ_WRITE_TOKEN`; set `CASEFILE_LENS_LIVE=0` to disable paid calls. See the [Lens integration](ORIANE_INTEGRATION.md#v3-detective-lens) for quota details and the [demo runbook](HACKATHON_DEMO.md#v3-academy-and-lens-preview-checklist) for the judge journey.
 
 ## Checks
 

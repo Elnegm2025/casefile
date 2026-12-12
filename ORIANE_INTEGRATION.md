@@ -125,3 +125,9 @@ If usage metadata is missing, the Lens preserves the genuine live results and se
 | **Ending allowance; no extra credits** | **20,728** |
 
 Live route transcript: `query="miniatures" source=live creditsCharged=56 remainingQuota=174` → `cnt_7dca9c3f6e5e1bc64b9199aedf96`, `cnt_8961581e373cce09a4572151097f`, `cnt_78705e34065042e92616ca245a57`, `cnt_92756fa8d3dd749e2315d9632377`. The same request as `" MINIATURES  "` returned the same IDs with `source=cache creditsCharged=0 cachedAt=2026-12-12T09:14:27.539Z`. The reviewed visual action returned its committed genuine cache separately.
+
+### Step 8 integrated browser verification
+
+Chromium sent exactly one new paid free query, `miniatures`, from the Academy against `next build` / `next start`. The route returned HTTP 200, `source: "live"`, one real card and **50 reported credits** (one basic row at 2, one enriched row at 48; not estimated). The returned Taxi clip was already on the board as the starting exhibit. The browser inspected it, repeated the query for a timestamped zero-credit cache hit, and discovered and inspected the independent BBC Archive clip via the reviewed visual action. This is separate from the PR's 386-credit ledger above.
+
+For this production-build smoke test only, `CASEFILE_LENS_LOCAL_VERIFY=1` on a non-Vercel server bound to loopback uses a process-local ledger capped at 50 credits, and restricts new paid searches to text. It does not relax the private Blob requirement on Vercel. A separate process with `CASEFILE_LENS_LIVE=0` returned HTTP 503 for an uncached query and still served reviewed snapshots.

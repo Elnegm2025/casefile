@@ -36,6 +36,8 @@ export function TheoryFeedback({ result, complete, discovery, skill, awards, tit
           {status === "supporting" ? <Check size={15} aria-hidden /> : null}{status === "supporting" ? "Supporting" : status === "irrelevant" ? "Irrelevant" : "Unverified"}
         </span><p>{feedback}</p></li>)}</ul> : <p>No sources were credited. Look for a specific detail you can cite.</p>}
       <p><strong>{complete ? "Skill demonstrated" : "Skill to practice"}:</strong> {skillNames[skill]}.</p>
+      {result.skillAwards.length > 0 && <p><strong>Mastery recognized by the validator:</strong> {result.skillAwards.map(({ skill, points }) =>
+        `${points} ${skillNames[skill]}`).join(" · ")}</p>}
       {awards.length > 0 && <p><strong>Mastery earned:</strong> {awards.map(({ skill, points }) => `+${points} ${skillNames[skill]}`).join(" · ")}</p>}
     </div>
   </motion.section>

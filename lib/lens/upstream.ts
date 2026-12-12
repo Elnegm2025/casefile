@@ -6,8 +6,8 @@ import type { LensQuery } from "./query";
 export const searchRows = 4;
 export const requestBudget = 58; // 4 basic rows + 1 full row + 1 text asset at verified prices.
 
-export async function searchOriane({ query, mode }: LensQuery) {
-  const client = new Oriane(requestBudget, AbortSignal.timeout(40000));
+export async function searchOriane({ query, mode }: LensQuery, rows = searchRows, budget = requestBudget) {
+  const client = new Oriane(budget, AbortSignal.timeout(40000));
   const filters: NonNullable<SearchBody["filters"]> = {
     format: { includes: ["video"], operator: "and" },
     platform: { includes: ["youtube"], operator: "and" },
@@ -17,7 +17,7 @@ export async function searchOriane({ query, mode }: LensQuery) {
   } else {
     filters.visualSimilarity = { includes: { values: [{ assetId: await client.textAsset(query) }], operator: "or" }, operator: "and" };
   }
-  const discovery = await client.search({ operator: "and", filters }, searchRows, "basic",
+  const discovery = await client.search({ operator: "and", filters }, rows, "basic",
     mode === "visual" ? "visualSimilarity:desc" : "viewsCount:desc");
   const sourceIds = new Set<string>(), postIds = new Set<string>();
   const cards = discovery.data.results.flatMap((row) => {

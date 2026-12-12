@@ -159,8 +159,8 @@ function Investigation({ mission, skill, awards, discoveryTarget, onResult, onSt
       {searchState?.kind === "success" && <div className="academy-search-summary" role="status">
         <span className="academy-source">{searchState.data.source === "live" ? "Live Oriane" : "Oriane cache"}</span>
         <p><strong>Query:</strong> {searchState.data.query} · {searchState.data.mode} search</p>
-        {searchState.data.source === "cache" && <p>Saved <time dateTime={searchState.data.cachedAt}>{searchState.data.cachedAt.slice(0, 10)}</time></p>}
-        <p>{searchState.data.results.length} returned · {searchState.data.creditsCharged} credits charged · {searchState.data.remainingQuota} credits left</p>
+        {searchState.data.source === "cache" && <p>Cached <time dateTime={searchState.data.cachedAt}>{searchState.data.cachedAt.replace("T", " ").replace(/\.\d{3}Z$|Z$/, " UTC")}</time></p>}
+        <p>{searchState.data.results.length} returned · {searchState.data.creditsCharged} credits {searchState.data.source === "live" && searchState.data.creditsEstimated ? "estimated" : "charged"} · {searchState.data.remainingQuota} credits left</p>
         {!searchState.data.results.length && <p>No matches for this lead. Try a more specific visible detail.</p>}
       </div>}
     </section>

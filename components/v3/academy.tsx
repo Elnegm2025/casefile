@@ -4,6 +4,7 @@ import { ArrowRight, Check, Crown, Fire, Lock, SealCheck, Sparkle, X } from "@ph
 import { useEffect, useRef, useState } from "react";
 import { lessonState, starterChapter } from "@/lib/academy/chapter";
 import type { Chapter, Lesson } from "@/lib/contracts/index";
+import type { InvestigationCase } from "@/lib/game/investigation";
 import { abilities, academyBadges, masteryFrom, rankFrom, skillNames, type AcademyProgress } from "@/lib/mastery/progress";
 import { saveActiveLesson, saveDailyTarget } from "@/lib/player/local";
 import { Press } from "../v2/press";
@@ -11,7 +12,9 @@ import { LessonRunner } from "./lesson-runner";
 import { skillIcons } from "./skill-icons";
 import { ChapterArt, TrailVignettes } from "./trail-art";
 
-export function Academy({ active, progress, nickname, streak }: { active?: Lesson; progress: AcademyProgress; nickname?: string; streak: number }) {
+export function Academy({ active, trainingCases, progress, nickname, streak }: {
+  active?: Lesson; trainingCases: readonly InvestigationCase[]; progress: AcademyProgress; nickname?: string; streak: number;
+}) {
   const [selected, setSelected] = useState<Lesson | null>(null);
   const complete = starterChapter.lessons.every(({ id }) => progress.completed.includes(id));
   const heading = useRef<HTMLHeadingElement>(null);
@@ -21,7 +24,8 @@ export function Academy({ active, progress, nickname, streak }: { active?: Lesso
     window.scrollTo({ top: 0, behavior: "instant" });
     if (!id) requestAnimationFrame(() => heading.current?.focus());
   };
-  if (active) return <LessonRunner key={active.id} lesson={active} progress={progress} open={open} />;
+  if (active) return <LessonRunner key={active.id} lesson={active} progress={progress} open={open}
+    entry={trainingCases.find(({ id }) => id === active.challenge.id)} />;
 
   const mastery = masteryFrom(progress, new Date().toISOString().slice(0, 10));
   const rank = rankFrom(Object.values(mastery.skills).reduce((sum, item) => sum + item.points, 0));

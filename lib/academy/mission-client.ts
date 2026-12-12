@@ -16,7 +16,7 @@ function object(value: unknown): value is Record<string, unknown> {
 function isEvidence(value: unknown): value is LensEvidenceCard {
   return object(value) && typeof value.orianeId === "string" && typeof value.platformId === "string" &&
     (value.platform === "youtube" || value.platform === "tiktok" || value.platform === "instagram") &&
-    typeof value.creator === "string" && typeof value.views === "number" && typeof value.publishedAt === "string" &&
+    typeof value.creator === "string" && (value.views === null || typeof value.views === "number") && typeof value.publishedAt === "string" &&
     typeof value.url === "string" && [value.title, value.caption, value.thumbnailUrl, value.playbackUrl].every((field) =>
       field === null || typeof field === "string") &&
     [value.ocr, value.transcript].every((field) => Array.isArray(field) && field.every((excerpt) => object(excerpt) &&
@@ -34,7 +34,8 @@ function isBrief(value: unknown): value is MissionBrief {
 
 function isSearch(value: unknown): value is LensSearchResponse {
   return object(value) && typeof value.query === "string" && (value.mode === "text" || value.mode === "visual") &&
-    (value.source === "live" || (value.source === "cache" && typeof value.cachedAt === "string")) &&
+    ((value.source === "live" && (value.creditsEstimated === undefined || typeof value.creditsEstimated === "boolean")) ||
+      (value.source === "cache" && typeof value.cachedAt === "string")) &&
     typeof value.creditsCharged === "number" && typeof value.remainingQuota === "number" &&
     Array.isArray(value.results) && value.results.every(isEvidence);
 }

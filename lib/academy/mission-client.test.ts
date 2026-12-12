@@ -4,7 +4,7 @@ import { fetchMission, searchLens, submitTheory } from "./mission-client";
 
 const evidence: LensEvidenceCard = {
   orianeId: "test-source", platformId: "test-video", platform: "youtube", creator: "test-creator", title: "Test clip",
-  caption: null, views: 1, publishedAt: "2026-01-01T00:00:00.000Z", url: "https://example.test/source",
+  caption: null, views: null, publishedAt: "2026-01-01T00:00:00.000Z", url: "https://example.test/source",
   thumbnailUrl: null, playbackUrl: null, transcript: [], ocr: [], frames: [],
 };
 const mission: MissionBrief = {
@@ -29,6 +29,13 @@ describe("mission client", () => {
     expect(fetch).toHaveBeenLastCalledWith("/api/lens/search", expect.objectContaining({
       body: JSON.stringify(input), method: "POST", signal,
     }));
+  });
+
+  it("passes through a live search's estimated credit flag", async () => {
+    const result: LensSearchResponse = { query: "miniatures", mode: "text", source: "live", results: [evidence],
+      creditsCharged: 50, creditsEstimated: true, remainingQuota: 174 };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(result)));
+    expect(await searchLens({ missionId: mission.id, query: "miniatures", mode: "text" }, signal)).toEqual({ ok: true, data: result });
   });
 
   it.each(["full", "partial-no-evidence", "wrong-with-relevant-evidence", "wrong"] as const)("reads the %s verdict", async (outcome) => {

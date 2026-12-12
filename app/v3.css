@@ -84,6 +84,8 @@
 .academy-exercise { padding-block: clamp(10px, 4vw, 32px); }
 .academy-exercise h2 { margin: 10px 0 14px; }
 .academy-exercise .v2-options { margin-bottom: 14px; }
+.academy-case-evidence { margin-bottom: 14px; }
+.academy-case-still { display: block; margin: 8px 0; width: min(100%, 380px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
 .academy-exercise button[data-checked] { opacity: 1; }
 .academy-exercise button[data-checked="correct"] { background: #e6edcd; border-color: #718759; }
 .academy-exercise button[data-checked="incorrect"] { background: #fbdde2; border-color: #ad2855; }

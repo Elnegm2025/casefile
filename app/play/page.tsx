@@ -1,7 +1,8 @@
 import { io } from "next/cache";
 import { Suspense } from "react";
 import { Desk } from "@/components/v2/desk";
-import { caseSummary } from "@/lib/game/investigation";
+import { starterChapter } from "@/lib/academy/chapter";
+import { caseSummary, investigationForPlay } from "@/lib/game/investigation";
 import { caseStore } from "./store";
 
 export default function Play() {
@@ -11,5 +12,9 @@ export default function Play() {
 async function Library() {
   await io();
   const cases = await caseStore.list();
-  return <Desk cases={cases.map(caseSummary)} />;
+  const trainingCases = starterChapter.lessons.flatMap(({ challenge }) => {
+    const entry = challenge.kind === "case" && cases.find(({ id }) => id === challenge.id);
+    return entry ? [investigationForPlay(entry)] : [];
+  });
+  return <Desk cases={cases.map(caseSummary)} trainingCases={trainingCases} />;
 }
