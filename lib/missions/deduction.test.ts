@@ -91,9 +91,15 @@ describe("mission verification", () => {
     })?.outcome).toBe("partial-no-evidence");
   });
 
-  it("credits a physical model explicitly contrasted with CGI", () => {
+  it.each([
+    "The model spacecraft is not CGI.",
+    "The crew built a model spacecraft instead of using CGI.",
+    "The crew built a model spacecraft rather than using computer-generated effects.",
+    "The crew built a model spacecraft without CGI.",
+    "The crew built a model spacecraft with no digital effects.",
+  ])("credits a physical model explicitly contrasted with digital effects: %s", (observation) => {
     expect(validateDeduction(lensLessonMissionId, {
-      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation: "The model spacecraft is not CGI.",
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation,
     })?.outcome).toBe("full");
   });
 
