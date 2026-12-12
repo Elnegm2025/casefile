@@ -3,6 +3,7 @@ import type { components, operations } from "./schema";
 
 export type SearchBody = components["schemas"]["SearchContentsRequest.Body"];
 export type Content = components["schemas"]["SearchContentsResponse.BasicResult.Body"];
+export type FullContent = components["schemas"]["SearchContentsResponse.FullResult.Body"];
 export type Projection = "basic" | "default" | "full";
 type SearchResponse = operations["searchContents"]["responses"][200]["content"]["application/json"];
 type Price = components["schemas"]["GetWalletPricingResponse.Body"];
@@ -17,6 +18,8 @@ export class Oriane {
   private prices?: Price[];
   private reserved = 0;
   private requests = 0;
+  private reported = 0;
+  private requestIds: string[] = [];
 
   constructor(private readonly budget = 60) {
     const key = process.env.ORIANE_API_KEY?.trim();
@@ -80,6 +83,13 @@ export class Oriane {
     if (!Array.isArray(result.data?.results) || result.data.results.length > limit) {
       throw new Error("Unexpected Oriane search response.");
     }
+    const { creditsConsumed, requestId } = result.metadata;
+    this.reported += creditsConsumed ?? 0;
+    this.requestIds.push(requestId);
     return result;
+  }
+
+  get searchUsage() {
+    return { reportedCredits: this.reported, reservedCredits: this.reserved, requestIds: [...this.requestIds] };
   }
 }

@@ -52,3 +52,41 @@ Shipped source request IDs (full projection):
 - The Blue Hour Crossing: `req_yU0eTfGFKWizokwdA5nQ2NRG6OpM`, `req_4Um5eroMphNkwNhcPb0LH9hKHIId`.
 - A Light Above the Roofs: `req_1Kwc1iYzHbnVNLddiNOL3A5YyhkU`, `req_0DrrZu3lbtNweI1I1JmWSaw6qXZY`.
 - Arches After Dark: `req_vZ8KLAzMI4NU67BOpaqxqxxbuC5u`, `req_pMVjsUuJv5GCcqT2VuUO3e1DWmSx`.
+
+## V2 generation and persistence
+
+The V2 library contains the five legacy reviews plus 12 individually reviewed cases. The [review log](data/cases/REVIEW.md) records the selected evidence and explains why weaker candidates were not published.
+
+- **Discover:** `lib/pipeline/generate.ts` selects a curated topic from the requested interests and prioritizes popular videos for Curious or newer videos otherwise. It requests up to four basic rows, requiring independent caption and transcript search matches. It looks up up to four distinct, not-yet-used videos from different creators using full projection, leaving room for one spare if a clip fails review. No similarity score can qualify a source.
+- **Ground:** keep a clip only when its title or caption introduction names the topic and a full-projection transcript chunk, OCR region, or unaligned transcript corroborates it. No missing date, handle, view count, or transcript is backfilled. Auto-generated exhibits use a scrubbed creator headline or a date window and never display an unreviewed frame. A distinct set of upload windows can become Time Warp; otherwise, compatible clues can become Connect the Dots. Reviewed seeds separately support Eagle Eye and Odd One Out.
+- **Validate:** independently re-match excerpts and timestamps to source rows, require three distinct posts and four distinct choices, reject answer/alias leakage in player copy or selected frame OCR, and verify Time Warp against distinct upload dates. Visual observations are manually reviewed before publication. Incidental evidence is only allowed for an intentional Eagle Eye challenge with the actual frame. Time Warp asks about upload order, not the dates of the underlying events. Source links, handles, dates and answer-bearing excerpts are reveal-only in new entries.
+- **Serve from cache:** `new BlobCaseStore()` merges validated Blob reads with `caseSeeds` from `data/cases/v2.ts`. The existing `v2Cases` export and legacy static store stay compatible. `recommendFromStore`/ `recommendFromCache` rank by player interests, difficulty and mechanics, exclude played cases and remove duplicates without accessing Oriane. They are server helpers: project a spoiler-safe payload before sending anything to the browser; `revealStage` is not a redactor.
+- **Persist:** Blob documents are private and server-only. Atomic create/ETag writes deduplicate by case ID and evidence set, and store first attempts under hashed player IDs. Empty/unavailable Blob returns committed seeds for reads; writes and paid generation fail closed rather than pretending to persist. `BLOB_READ_WRITE_TOKEN` must point to the project's private store; quota scope is shared across any deployments using the same store.
+
+### Controlled generation
+
+`POST /api/admin/generate` requires `Authorization: Bearer $CASEFILE_ADMIN_TOKEN`, `ORIANE_API_KEY`, and private Blob credentials. Send `Content-Type: application/json` with a body such as `{"interests":["technology"],"difficulty":"curious"}`. There are no public generation triggers. The route returns a case ID only after storing the validated case; insufficient evidence or duplicates return `state: "unavailable"`. Use `Accept: application/x-ndjson` to receive `loading` and `validating` events when those stages execute, followed by a terminal result carrying its status (the response itself is HTTP 200 once streaming starts).
+
+A request reserves at most **200 credits**. At the verified prices, four basic and four full rows cost 200 credits. If the first discovery page has too few eligible clips, the pipeline tries up to two more requested interests and reviews at most three clips (12 basic plus three full rows cost at most 168 credits). The private Blob ledger reserves 200 credits before each request's first paid search, up to **1,000 reserved credits per UTC day** (five requests). Reservations are deliberately not refunded after a failure, timeout, or early return; a timed-out POST may still have charged. The Oriane adapter checks live prices, never retries a paid POST, and returns reported credits, reserved search credits and request IDs to the admin.
+
+To exercise the pipeline locally without storing or charging the deployed quota, run:
+
+```sh
+node --conditions=react-server --import tsx scripts/v2-generate.ts technology curious
+```
+
+This authorized local command still **charges the Oriane wallet** and has its own 200-credit cap. For offline reviewed-seed builds, use the full `.oriane/review-*.json` snapshots and run `node --import tsx scripts/v2-seeds.ts`.
+
+### V2 credit ledger
+
+| Workstream B usage | Credits |
+| --- | ---: |
+| Wallet at start, December 12, 2026 (allowance + no extras) | 26,210 |
+| Caption discovery: 304 returned basic rows | 608 |
+| Exact-ID review: 69 returned full rows | 3,312 |
+| Six pipeline probes, 164 each: three rejected, three ready | 984 |
+| Unattributed difference; consistent with one timed-out four-row full lookup | 192 |
+| Wallet at end (allowance + no extras) | 21,114 |
+| **Wallet delta** | **5,096** |
+
+Live generation returned validated Connect the Dots cases for technology (`dispatch-a6e451719345fe1061`), sports (`dispatch-36dd6815a43b84ec5f`) and internet culture (`dispatch-ae1709cce1fc1f200c`). These local probes did not publish to Blob; private persistence and quota concurrency are covered using a fake document store.

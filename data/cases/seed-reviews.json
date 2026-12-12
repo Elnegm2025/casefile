@@ -1,0 +1,222 @@
+[
+  {
+    "id": "the-undersea-production-line",
+    "title": "The Undersea Production Line",
+    "briefing": "An official cartoon channel spent three Mondays building characters and scenery out of folded paper. Match the projects to their original release order.",
+    "question": "Which order runs from oldest to newest?",
+    "mechanic": "time-warp",
+    "interests": ["entertainment", "internet-culture"],
+    "difficulty": "detective",
+    "answer": "02 → 03 → 01",
+    "distractors": ["03 → 02 → 01", "01 → 02 → 03", "02 → 01 → 03"],
+    "hints": ["There are two October uploads and one November upload.", "The week before Halloween begins after October 19."],
+    "notes": "Oriane logs baby SpongeBob on October 19, baby Patrick on October 26, and the pineapple house on November 2, all in 2026.",
+    "posts": [
+      ["5Q_RQ9CPt5A", 14.81, "The official SpongeBob channel builds the character’s pineapple house with modular paper folding.", "An orange paper shell has a hollow center.", "The pineapple house build was uploaded November 2, 2026.", {"calendarClue": "The upload was the first Monday of November."}],
+      ["mGh5NTvLmR0", 18.44, "The official channel builds a baby SpongeBob figure out of folded yellow modules.", "Hands hold a round yellow paper assembly.", "The baby SpongeBob build was uploaded October 19, 2026.", {"calendarClue": "This is the October upload from before the final full week of the month."}],
+      ["a9GFc-UlRcc", 19.06, "The official channel shows how a baby Patrick figure is assembled from folded paper.", "Hands turn a hollow pink paper body toward the lens.", "The baby Patrick build was uploaded October 26, 2026.", {"calendarClue": "This upload landed the Monday immediately before Halloween."}]
+    ]
+  },
+  {
+    "id": "the-crust-conspiracy",
+    "title": "The Crust Conspiracy",
+    "briefing": "A Halloween kitchen, a reviewer, and a dough lesson agree on one pizza tradition even when the toppings disagree.",
+    "question": "Which style has inspired all three videos?",
+    "mechanic": "connect-the-dots",
+    "interests": ["food", "travel"],
+    "difficulty": "detective",
+    "answer": "Neapolitan",
+    "distractors": ["Detroit-style", "Chicago deep-dish", "Roman pizza al taglio"],
+    "aliases": ["napoletana", "napolitan"],
+    "hints": ["Look at what is happening at the rim of the dough.", "The classic version takes its name from Naples."],
+    "notes": "The Halloween creator describes the black dough as Neapolitan; the Pizza Shed reviewer calls the pie modern Neapolitan; the Pizza University lesson ties its airy cornicione to the same style.",
+    "posts": [
+      ["LFfXnGKwU5E", 65, "A cook makes a Halloween-themed pizza with black dough and a burrata eyeball.", "Watch the open-mouthed oven rather than the spooky topping.", "The cook’s caption identifies the black dough as Neapolitan."],
+      ["h1WBHO5XjkE", 63.68, "A food reviewer tastes a spicy ’nduja pizza from Pizza Shed.", "Bursts of color sit inside a broad, uneven baked rim.", "The reviewer explicitly calls the pizza modern Neapolitan and points out large air pockets."],
+      ["iveYGgJ5KZ8", 11.6, "A hands-on lesson demonstrates the way to stretch dough for a puffy crust.", "The cook works the dough by hand instead of flattening it with a rolling pin.", "The caption ties pressing from the center outward to the airy cornicione that defines a Neapolitan pizza."]
+    ]
+  },
+  {
+    "id": "the-invisible-frame",
+    "title": "The Invisible Frame",
+    "briefing": "A car chase, a forest adventure and a tiny kitchen seem to live on different shelves. Look at how their worlds move.",
+    "question": "Which filmmaking technique connects the three?",
+    "mechanic": "connect-the-dots",
+    "interests": ["entertainment", "internet-culture"],
+    "difficulty": "detective",
+    "answer": "Stop motion",
+    "distractors": ["Motion capture", "Time-lapse of live action", "Projection mapping"],
+    "aliases": ["stop-motion"],
+    "hints": ["Nothing in these scenes needs to move while the camera is taking a picture.", "With each exposure, someone can make a tiny change to a model."],
+    "notes": "The DC and tomosteen captions explicitly describe stop motion, and the Wildwood review discusses the stop-motion production and shows work with physical material at the studio.",
+    "posts": [
+      ["sip_5opxZz4", 83.88, "DC tells a Batman Returns chase with LEGO figures and sets.", "Small rigid figures fill the vehicle cab; their toy hands and fixed joints are visible.", "The DC caption calls the chase LEGO stop motion."],
+      ["ZoubzylKPoE", 477.62, "A film critic discusses the making of Wildwood, intercut with clips and production footage.", "A studio worker handles a tiny piece at a workbench.", "Wildwood’s physical production materials are part of the review’s discussion of stop-motion filmmaking."],
+      ["EC1xXS-RqIA", 250.4, "A toy factory builds a pizza out of LEGO bricks.", "The food, grill and countertop are assembled from short plastic pieces.", "The creator describes stringing together photos to animate the LEGO kitchen."]
+    ]
+  },
+  {
+    "id": "rails-at-an-angle",
+    "title": "Rails at an Angle",
+    "briefing": "Pause three city itineraries at the right instant. These travel clips have more in common than their uphill views.",
+    "question": "What type of transport is visible in all three selected frames?",
+    "mechanic": "eagle-eye",
+    "interests": ["travel", "technology"],
+    "difficulty": "curious",
+    "answer": "Funicular",
+    "distractors": ["Aerial gondola", "Monorail", "Ferry"],
+    "aliases": ["funiculars"],
+    "hints": ["Focus on what is underneath the vehicle.", "The short line climbs a steep hillside on rails."],
+    "notes": "The clips show the Petřín line in Prague, the Monte Serrat line in Santos, and a red hillside car in Lyon. The challenge is about specific visible ground-running rail cars, not a claim that the whole trips are about trains.",
+    "posts": [
+      ["gOgSL-GCU9E", 1.2, "A creator presents a day in Prague, beginning with views from the hillside.", "Look straight down the green corridor: a small car sits in the narrow line below.", "The selected moment is a view down Prague’s Petřín funicular line.", {"incidental": true}],
+      ["1d1TL0VQZsk", 12.43, "A Santos local gives a budget itinerary with stops beyond the beach.", "A red vehicle is set between two green banks, with track visible downhill.", "Santos’s steep Monte Serrat funicular is an itinerary stop.", {"incidental": true}],
+      ["EVjTLsBDLUw", 3.83, "A hotel brand runs through stops in a short Lyon itinerary.", "A red car crosses between buildings on a tilted track.", "The Lyon itinerary includes riding the funicular, seen here mid-ascent.", {"incidental": true}]
+    ]
+  },
+  {
+    "id": "same-desk-different-box",
+    "title": "Same Desk, Different Box",
+    "briefing": "Three makers show compact keyboards. Two videos actually feature the same model, despite the change of color.",
+    "question": "Which exhibit is the odd model out?",
+    "mechanic": "odd-one-out",
+    "interests": ["technology", "internet-culture"],
+    "difficulty": "detective",
+    "answer": "Exhibit 02",
+    "distractors": ["Exhibit 01", "Exhibit 03", "None of them"],
+    "hints": ["Don’t rely on the color of the case.", "Look at the controls and display on the right-hand end."],
+    "notes": "The first and third uploads are AULA NEOS75 videos. The second is a Lofree Flow Lite 2 unboxing and typing test.",
+    "posts": [
+      ["LX1LEos1Jfg", 2.85, "AULA advertises the NEOS75 keyboard in a pre-order trailer.", "The close-up shows a distinct rotary control next to the keys.", "The pre-order video identifies the model as AULA NEOS75."],
+      ["Usw4SO3xG7U", 17.02, "A creator unboxes and tests a Lofree Flow Lite 2.", "The pale key deck has no matching large round control and inset display panel.", "The model identified in the unboxing is the Lofree Flow Lite 2, unlike the other two."],
+      ["X9sB1tLwm74", 24.87, "AULA shows both colors of the NEOS75 and its right-side controls.", "The close-up shows a dark side panel with a dial above it.", "The manufacturer’s color showcase identifies this as AULA NEOS75, just like the pre-order clip."]
+    ]
+  },
+  {
+    "id": "the-halloween-patch",
+    "title": "The Halloween Patch",
+    "briefing": "Two synth breakdowns and a horror cover chase a wavering melody. The videos don't all use the same hardware.",
+    "question": "Which instrument’s sound are two clips trying to reproduce and one performing?",
+    "mechanic": "connect-the-dots",
+    "interests": ["music", "technology", "entertainment"],
+    "difficulty": "detective",
+    "answer": "Theremin",
+    "distractors": ["Harpsichord", "Vocoder", "Marimba"],
+    "hints": ["You’re looking for the floating sound, not the bass line.", "On a traditional one, hand position changes pitch without touching a string or key."],
+    "notes": "Behringer’s Thriller episode and its D-mini follow-up recreate a theremin patch with synthesizers. The Elm Street cover identifies its instrument as a Stylophone Theremin.",
+    "posts": [
+      ["AJBm5ZCays0", 94.4, "A synth-maker rebuilds individual sounds from Thriller, including its eerie melodic patch.", "The overhead shot has an electronic control panel. This is a recreation, not necessarily the original instrument.", "The creator names the theremin among the sounds being reconstructed on a Poly D."],
+      ["nnMd9zVymyU", 47.6, "A short Behringer demo uses the D-mini to build the Thriller sound.", "One hand adjusts the controls as the other works the keyboard.", "The speaker explicitly asks if the D-mini can reproduce the theremin riff."],
+      ["c2GUptujv34", 8.13, "A performer covers the A Nightmare on Elm Street theme on a Stylophone Theremin.", "A musician holds one hand up in the space above the unit.", "The creator names the device and the performance shows why hand position matters."]
+    ]
+  },
+  {
+    "id": "the-workbench-is-the-set",
+    "title": "The Workbench Is the Set",
+    "briefing": "A jump, a creature and a desert vehicle all required someone to build an object that could actually sit in front of a camera.",
+    "question": "What approach ties the evidence together?",
+    "mechanic": "connect-the-dots",
+    "interests": ["entertainment", "technology"],
+    "difficulty": "curious",
+    "answer": "Practical effects",
+    "distractors": ["Digital matte painting", "Motion capture", "Computer-generated crowd simulation"],
+    "aliases": ["fully practical"],
+    "hints": ["Pay attention to the scale of the things on set.", "Look for physical builds, whether tiny or big enough to wear."],
+    "notes": "MiniaturesFX demonstrates a miniature jump rig, Screen Brief shows the wearable Clayface suit, and Corridor Crew interviews ILM model maker Lorne Peterson about physical film models.",
+    "posts": [
+      ["ooFjjr5YFB8", 21.44, "A behind-the-scenes miniature remake of the bridge jump in Taxi.", "People stand next to bridge sections small enough to sit on supports.", "The recreated bridge jump uses physical miniature vehicles and scenery."],
+      ["c1S6Ws6AfB4", 12.03, "A movie-news short shows Clayface’s final monster suit.", "The creature fills the hallway, from the high shoulders to its oversized hands.", "The uploader identifies this as a wearable suit built by the practical effects team.", {"hideFrame": true}],
+      ["Y0pVMTPkMng", 592.29, "Corridor Crew interviews ILM fabricator and model maker Lorne Peterson and examines effects shots.", "An angular desert vehicle is seen against bright sky and a real-looking landscape.", "The show discusses model making with the credited fabricator and uses vehicle shots as examples."]
+    ]
+  },
+  {
+    "id": "one-bench-three-bakes",
+    "title": "One Bench, Three Bakes",
+    "briefing": "The same pastry creator puts three projects on the same workbench. Decode the release calendar rather than the order in which you’d bake them.",
+    "question": "Which sequence goes from the oldest upload to the newest?",
+    "mechanic": "time-warp",
+    "interests": ["food", "internet-culture"],
+    "difficulty": "detective",
+    "answer": "03 → 01 → 02",
+    "distractors": ["01 → 03 → 02", "03 → 02 → 01", "02 → 01 → 03"],
+    "hints": ["Watch for the end of October and the beginning of November.", "The upload before autumn’s last ten October days comes first."],
+    "notes": "The creator posted the fig and raspberry pastry on October 5, the pain au chocolat on October 26, and the chocolate flan on November 9, 2026, according to Oriane.",
+    "posts": [
+      ["VxEzAVmNCsU", 49.63, "A pastry creator demonstrates hand-laminated pains au chocolat.", "Golden pastry rolls sit in a row.", "Oriane records the pain au chocolat upload on October 26.", {"calendarClue": "This landed late in October."}],
+      ["u2jm3aCJx1w", 38, "The same pastry creator makes a chocolate flan concept.", "A knife or straightedge crosses a dark sheet of dough.", "Oriane records the chocolate flan upload on November 9.", {"calendarClue": "This landed in the first ten days of November."}],
+      ["Y25JjvF7WF4", 47.4, "The same creator assembles a fig and raspberry pastry.", "A piping bag puts a light filling into a shell.", "Oriane records the fig and raspberry upload on October 5.", {"calendarClue": "This landed in the first ten days of October."}]
+    ]
+  },
+  {
+    "id": "the-third-board",
+    "title": "The Third Board",
+    "briefing": "Three skatepark cameras follow riders, but not all of those riders were there in person.",
+    "question": "Which exhibit was recorded inside a video game rather than at a real skatepark?",
+    "mechanic": "odd-one-out",
+    "interests": ["sports", "internet-culture", "entertainment"],
+    "difficulty": "curious",
+    "answer": "Exhibit 03",
+    "distractors": ["Exhibit 01", "Exhibit 02", "All three"],
+    "hints": ["Look beyond what each rider can do.", "One camera keeps a fixed third-person view and has a graphic tracking the run."],
+    "notes": "The first two are live footage of a family skate session and Antwuan Dixon showing his setup. The third is Jimmy Cruck playing ReSkate, a mod for Skate.",
+    "posts": [
+      ["dFEYF5OGkGA", 43.02, "A father documents a real skatepark session with his toddler.", "From above, a hand touches the straps and top of a young rider’s helmet.", "A handheld camera follows a real child and parent at the skatepark."],
+      ["x2dVOkLvGI0", 17.4, "Antwuan Dixon breaks down his current board setup and skates in live footage.", "The low camera catches a real shoe and skateboard above the surface of the park.", "The creator documents a physical skateboard and a live skate session."],
+      ["bcl8TXxr4wQ", 97.42, "A gaming creator plays modded skatepark maps.", "The camera trails the skater with a small indicator fixed in the lower corner.", "The scene is gameplay footage; the presenter introduces the ReSkate mod."]
+    ]
+  },
+  {
+    "id": "three-times-around",
+    "title": "Three Times Around",
+    "briefing": "An adult learner, a holiday rehearsal and a Grand Prix preview open three different doors into the same sport.",
+    "question": "Which upload order runs from oldest to newest?",
+    "mechanic": "time-warp",
+    "interests": ["sports", "entertainment"],
+    "difficulty": "curious",
+    "answer": "02 → 01 → 03",
+    "distractors": ["01 → 02 → 03", "03 → 01 → 02", "02 → 03 → 01"],
+    "hints": ["These are publication windows, not necessarily when the skating happened.", "The Christmas rehearsal video was posted before December."],
+    "notes": "Oriane records the adult learner’s update on October 4, the holiday rehearsal on November 14, and the Grand Prix preview on December 9, 2026.",
+    "posts": [
+      ["Im4iGQAexos", 18.22, "A family channel films a group preparing for a Christmas ice skating performance.", "A small group travels together across the rink.", "The rehearsal was uploaded November 14, 2026.", {"calendarClue": "This arrived in the middle of the month after Halloween."}],
+      ["miorUvOi_98", 45.4, "An adult learner shares a progress update from the ice rink.", "A solo skater holds both arms out while practicing.", "The learner’s update was uploaded October 4, 2026.", {"calendarClue": "This arrived earlier in the same month as Halloween."}],
+      ["X5kX9lDk2sA", 53.82, "NBC Sports previews the December Grand Prix Final with competition footage.", "A lone competitor crosses the ice in front of a crowded stand.", "NBC’s preview was uploaded December 9, 2026.", {"calendarClue": "This arrived in the first ten days of the last month of the year."}]
+    ]
+  },
+  {
+    "id": "the-towel-and-the-tide",
+    "title": "The Towel and the Tide",
+    "briefing": "Two uploads follow the care of a rescued animal. Another observes a wild animal solving a problem without people on the scene.",
+    "question": "Which exhibit is the wild hunt rather than the rescue story?",
+    "mechanic": "odd-one-out",
+    "interests": ["wildlife", "entertainment"],
+    "difficulty": "curious",
+    "answer": "Exhibit 02",
+    "distractors": ["Exhibit 01", "Exhibit 03", "None of them"],
+    "hints": ["Look for human hands and care equipment.", "Two animals are shown on towels; one is among rocks."],
+    "notes": "OttersHome’s uploads show the rescue and temporary care of a young otter. BBC Earth’s sequence shows an octopus hunting among rocks, away from its pool.",
+    "posts": [
+      ["AoxBG_QxUTY", 60.83, "OttersHome reports the rescue and initial care of a wild otter pup.", "A gloved hand supports a small animal’s head as a feeding bottle is brought to its mouth.", "This is the first rescue report; the creators explain how the animal was found."],
+      ["jk4S1R8zp1M", 75.68, "BBC Earth observes an octopus leaving the water to hunt.", "An animal with curling arms moves among wet-looking rocks.", "BBC Earth describes the sequence as an octopus venturing onto land to find food."],
+      ["OPGEsSXgQuA", 151.82, "OttersHome follows up on temporary care for a rescued Korean otter.", "A small brown animal rests on a white towel.", "The follow-up’s on-screen introduction links this clip to the rescue and temporary care."]
+    ]
+  },
+  {
+    "id": "runway-without-a-room",
+    "title": "Runway Without a Room",
+    "briefing": "Three shows dress for an entrance. Only one of them can swap its entire palace without moving a single stage prop.",
+    "question": "Which exhibit shows an in-game fashion walk rather than models at a physical show?",
+    "mechanic": "odd-one-out",
+    "interests": ["fashion", "entertainment", "internet-culture"],
+    "difficulty": "curious",
+    "answer": "Exhibit 01",
+    "distractors": ["Exhibit 02", "Exhibit 03", "All three"],
+    "hints": ["Compare the edges and lighting on the clothes.", "One red carpet has the flat colors and geometry of a game environment."],
+    "notes": "The palace runway is part of a mini-game in the PRISM Runway Show promotion. The Sydney and Miami clips show physical runway events.",
+    "posts": [
+      ["V1-rs0zbQt4", 81.8, "A promotion for a mini-game in the world of The Remarried Empress shows an avatar runway.", "The red gown and palace appear in a stylized environment with crisp, uniform edges.", "The caption invites viewers to play the mini-game for themselves."],
+      ["nAkLSZRxqgg", 39.4, "A reporter attends CHANEL’s physical Cruise show in Sydney.", "Onlookers sit behind the live model, with foliage and stage lights above them.", "The reporter and caption identify the occasion as the real Sydney runway show."],
+      ["cjD-udxJVtA", 26, "Miami TV films models at a Halloween runway event.", "A model crosses a lit floor; spectators line the darkened sides.", "Miami TV describes this as footage from its physical Halloween Runway Night."]
+    ]
+  }
+]

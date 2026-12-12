@@ -56,7 +56,8 @@ async function main() {
     ({ id, platform, platformId, platformType, profileHandle, title, caption, thumbnailMediaUrl, publishedAt, viewsCount, format, media: media.map((row) => {
       const { type, duration, caption } = row;
       return { type, duration, caption, ...("frames" in row ? { frames: row.frames } : {}),
-        ...("transcript" in row ? { transcript: row.transcript, onScreenText: row.onScreenText } : {}) };
+        ...("transcript" in row ? { transcript: row.transcript, onScreenText: row.onScreenText } : {}),
+        ...("transcriptChunks" in row ? { transcriptChunks: row.transcriptChunks } : {}) };
     }) })));
   const snapshot: Snapshot = { requestId: result.metadata.requestId, results: rows };
   await mkdir(dir, { recursive: true });
