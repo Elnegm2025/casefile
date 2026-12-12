@@ -127,14 +127,14 @@ describe("context and evidence generation", () => {
     expect(result?.interests).toEqual(["technology"]);
   });
 
-  it.each(["This is not 3D printing.", "We didn't use 3D printing."])("rejects explicit denial in full speech: %s", async (text) => {
+  it.each(["This is not 3D printing.", "We didn't use 3D printing.", "I made this without any 3D printing."])("rejects explicit denial in full speech: %s", async (text) => {
     const sources = makeSources();
     sources[0].media[0].transcriptChunks![0].text = text;
     const { search } = fakeSearch(sources);
     expect(await generateCase({ search }, { interests: ["technology"], difficulty: "curious" }, [])).toBeUndefined();
   });
 
-  it.each(["No special tools — 3D printing a chess set", "No tools for 3D printing a chess set"])(
+  it.each(["No special tools — 3D printing a chess set", "No tools for 3D printing a chess set", "Without any special tools — 3D printing a chess set"])(
     "does not mistake negation of tools for negation of the subject: %s", async (title) => {
       const sources = makeSources();
       sources[0].title = title;

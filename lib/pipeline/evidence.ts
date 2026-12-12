@@ -38,11 +38,11 @@ export function leaksAnswer(value: string, needles: readonly string[]) {
 export function denies(value: string, needles: readonly string[]) {
   const phrases = needles.map(terms).filter(Boolean);
   if (!phrases.length) return false;
-  const negation = /(?:^| )(?:no(?: actual)?|without(?: (?:using|doing))?|(?:not|never|\p{L}+n t)(?: (?:actually|really|ever))?(?: (?:use|uses|used|using|do|does|did|doing|cover|feature|show|involve))?)$/u;
+  const negation = /(?:^| )(?:no(?: actual)?|without(?: (?:using|doing))?|(?:not|never|\p{L}+n t)(?: (?:actually|really|ever))?(?: (?:use|uses|used|using|do|does|did|doing|cover|feature|show|involve))?)(?: (?:any|a|an|the|much|some))?$/u;
   return value.split(/[.!?;:,\n–—]/).some((sentence) => {
     const words = terms(sentence).split(" ");
     return words.some((_, i) => {
-      const prior = words.slice(Math.max(0, i - 4), i).join(" ");
+      const prior = words.slice(Math.max(0, i - 5), i).join(" ");
       if (!negation.test(prior)) return false;
       const rest = words.slice(i).join(" ");
       return phrases.some((phrase) => rest === phrase || rest.startsWith(phrase + " "));
