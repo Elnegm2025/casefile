@@ -41,6 +41,20 @@ describe("Lens guardrails and results", () => {
     await expect(coldProcess({ ...query, query: "other query" }, ["new-cookie", "ip-1"])).rejects.toMatchObject({ kind: "quota" });
   });
 
+  it("serves recorded Lens results with the original time and types uncached replay misses", async () => {
+    const store = new LensStore(memoryDocuments(), { visitor: 58, global: 58 });
+    const upstream = vi.fn();
+    const original = { ...query, cachedAt: "2025-10-01T00:00:00.000Z", results: [] };
+    const disk = vi.fn().mockResolvedValueOnce(original).mockResolvedValue(undefined);
+    const search = createLensService({ store, warm: getWarmSearch, replay: disk, upstream,
+      reservation: 58, liveEnabled: false, mode: "replay", now: day });
+    expect(await search(query, first)).toEqual({ ...original, source: "cache", replay: true,
+      creditsCharged: 0, remainingQuota: 0 });
+    await expect(search(query, first)).rejects.toMatchObject({ kind: "offline" });
+    expect(upstream).not.toHaveBeenCalled();
+    expect(await store.remaining(day(), first)).toBe(58);
+  });
+
   it("enforces the global and joint cookie/IP cap atomically across stores and resets by UTC day", async () => {
     const docs = memoryDocuments();
     const stores = Array.from({ length: 3 }, () => new LensStore(docs, { visitor: 58, global: 116 }));

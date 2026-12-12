@@ -1,4 +1,6 @@
 import "server-only";
+import { orianeMode, OrianeReplayMiss, rawRequestKey, readRecording, reserveRecording, writeRecording,
+  type RawRecording } from "./cache";
 import type { components, operations } from "./schema";
 
 export type SearchBody = components["schemas"]["SearchContentsRequest.Body"];
@@ -20,7 +22,8 @@ function addUsage(total: number | null, credits: number | undefined) {
 }
 
 export class Oriane {
-  private readonly key: string;
+  private readonly key?: string;
+  private readonly mode = orianeMode();
   private prices?: Price[];
   private reserved = 0;
   private requests = 0;
@@ -30,7 +33,7 @@ export class Oriane {
 
   constructor(private readonly budget = 60, private readonly signal?: AbortSignal) {
     const key = process.env.ORIANE_API_KEY?.trim();
-    if (!key) throw new Error("Set ORIANE_API_KEY in the server environment.");
+    if (this.mode === "live" && !key) throw new Error("Set ORIANE_API_KEY in the server environment.");
     if (!Number.isSafeInteger(budget) || budget < 1 || budget > 200) {
       throw new Error("Credit budget must be between 1 and 200.");
     }
@@ -38,6 +41,8 @@ export class Oriane {
   }
 
   private async request<T>(path: string, body?: unknown): Promise<T> {
+    if (this.mode === "replay") throw new OrianeReplayMiss();
+    if (!this.key) throw new Error("Set ORIANE_API_KEY in the server environment.");
     const attempts = body === undefined ? 2 : 1;
     for (let attempt = 0; attempt < attempts; attempt++) {
       if (this.requests >= 8) throw new Error("Oriane request cap reached.");
@@ -82,27 +87,53 @@ export class Oriane {
     const price = this.prices.find((row) => row.reason === reason && row.unit === unit)?.credits;
     if (!price || !Number.isSafeInteger(price) || price < 1) throw new Error("Oriane unit price unavailable.");
     if (this.reserved + price * quantity > this.budget) throw new Error("Oriane credit cap would be exceeded.");
+    if (this.mode === "record") reserveRecording(price * quantity);
     this.reserved += price * quantity;
+  }
+
+  private async paid<T extends { metadata?: { creditsConsumed?: number } }>(
+    path: string, body: unknown, reason: Price["reason"], unit: Price["unit"], quantity: number, validate: (result: T) => void,
+  ) {
+    const key = rawRequestKey(path, body);
+    if (this.mode !== "live") {
+      const entry = await readRecording<RawRecording<T>>("requests", key);
+      if (entry) {
+        validate(entry.response);
+        return { result: entry.response, replay: true };
+      }
+      if (this.mode === "replay") throw new OrianeReplayMiss();
+    }
+    await this.reserve(reason, unit, quantity);
+    const result = await this.request<T>(path, body);
+    validate(result);
+    if (this.mode === "record") {
+      await writeRecording("requests", key, {
+        path, body, fetchedAt: new Date().toISOString(),
+        creditsCharged: addUsage(0, result.metadata?.creditsConsumed), response: result,
+      } satisfies RawRecording<T>);
+    }
+    return { result, replay: false };
   }
 
   async textAsset(text: string) {
     if (!text.trim() || text.length > 300) throw new Error("Provide a visual description up to 300 characters.");
-    await this.reserve("create_asset", "call", 1);
-    const result = await this.request<AssetResponse>("/rest/assets", { type: "text", text });
-    this.assetsReported = addUsage(this.assetsReported, result.metadata?.creditsConsumed);
+    const { result, replay } = await this.paid<AssetResponse>("/rest/assets", { type: "text", text }, "create_asset", "call", 1,
+      (response) => { if (!response.data?.id) throw new Error("Unexpected Oriane asset response."); });
+    this.assetsReported = addUsage(this.assetsReported, replay ? 0 : result.metadata?.creditsConsumed);
     if (result.metadata?.requestId) this.requestIds.push(result.metadata.requestId);
     return result.data.id;
   }
 
   async search(body: SearchBody, limit = 12, projection: Projection = "basic", sort = "visualSimilarity:desc") {
     if (!Number.isInteger(limit) || limit < 1 || limit > maxRows) throw new Error("Search limit must be 1–20.");
-    await this.reserve(`search_contents_${projection}`, "row", limit);
     const query = new URLSearchParams({ projection, limit: String(limit), sort });
-    const result = await this.request<SearchResponse>(`/rest/contents/search?${query}`, body);
-    if (!Array.isArray(result.data?.results) || result.data.results.length > limit) {
-      throw new Error("Unexpected Oriane search response.");
-    }
-    this.reported = addUsage(this.reported, result.metadata?.creditsConsumed);
+    const { result, replay } = await this.paid<SearchResponse>(`/rest/contents/search?${query}`, body,
+      `search_contents_${projection}`, "row", limit, (response) => {
+        if (!Array.isArray(response.data?.results) || response.data.results.length > limit) {
+          throw new Error("Unexpected Oriane search response.");
+        }
+      });
+    this.reported = addUsage(this.reported, replay ? 0 : result.metadata?.creditsConsumed);
     if (result.metadata?.requestId) this.requestIds.push(result.metadata.requestId);
     return result;
   }

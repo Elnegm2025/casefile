@@ -5,7 +5,10 @@ import { digest, type LensQuery } from "./query";
 export type CachedSearch = LensQuery & {
   cachedAt: string;
   results: readonly LensEvidenceCard[];
+  originalCreditsCharged?: number;
+  originalCreditsEstimated?: boolean;
 };
+export const lensCachePrefix = "casefile/v3/lens/cache/";
 export type Limits = { visitor: number; global: number };
 type Visitor = readonly [cookie: string, ip: string];
 type Ledger = { total: number; visitors: Record<string, number> };
@@ -39,13 +42,13 @@ export function memoryDocuments(capacity = 512): BlobDocuments {
 export class LensStore {
   constructor(private readonly docs: BlobDocuments, private readonly limits: Limits) {}
 
-  async cache(key: string, now: Date) {
-    const entry = (await this.docs.read<CachedSearch>(`${prefix}/cache/${key}.json`))?.data;
-    if (entry && now.getTime() - Date.parse(entry.cachedAt) < cacheLifetimeMs) return entry;
+  async cache(key: string, now: Date, allowStale = false) {
+    const entry = (await this.docs.read<CachedSearch>(`${lensCachePrefix}${key}.json`))?.data;
+    if (entry && (allowStale || now.getTime() - Date.parse(entry.cachedAt) < cacheLifetimeMs)) return entry;
   }
 
   async save(key: string, entry: CachedSearch) {
-    const path = `${prefix}/cache/${key}.json`;
+    const path = `${lensCachePrefix}${key}.json`;
     const prior = await this.docs.read(path);
     if (!await this.docs.write(path, entry, prior?.etag ?? null)) throw new Error("Lens cache changed.");
   }

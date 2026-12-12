@@ -75,7 +75,7 @@ To exercise the pipeline locally without storing or charging the deployed quota,
 node --conditions=react-server --import tsx scripts/v2-generate.ts technology curious
 ```
 
-This authorized local command still **charges the Oriane wallet** and has its own 200-credit cap. For offline reviewed-seed builds, use the full `.oriane/review-*.json` snapshots and run `node --import tsx scripts/v2-seeds.ts`.
+This command defaults to replay, with no wallet charge and an explicit offline error when the exact request is missing. Its 200-credit cap still applies in explicit live mode; local record mode also has a smaller process cap. For offline reviewed-seed builds, use the full `.oriane/review-*.json` snapshots and run `node --import tsx scripts/v2-seeds.ts`.
 
 ### V2 credit ledger
 
@@ -97,7 +97,7 @@ Live generation returned validated Connect the Dots cases for technology (`dispa
 
 - **Retrieval:** exact caption phrase or verified text-to-visual similarity, restricted to YouTube videos. Search up to four basic rows and fetch at most one full row by exact Oriane ID for richer inspection; reviewed snapshots can include other independently reviewed full rows. Captions, timestamped OCR/transcript and available frames are excerpts of the actual response. Original and official embed URLs come from verified platform IDs. Missing views are `null`, never zero by inference. Similarity is not proof.
 - **Spend:** the Oriane client checks workspace pricing before paid calls and never retries a billable POST. Reserve up to 58 credits (4 × 2 basic + 1 × 48 full + 2 for a visual text asset), with a 40-second Oriane deadline. Reservations aren't refunded; failures may still be charged. The UTC day limits are **232 credits per cookie and per IP**, **1,160 credits globally**. A visitor without a trusted Vercel IP shares an IP bucket. Limits are separate from admin generation. Reported charges come from Oriane's usage metadata; remaining quota reflects conservative reservations, not wallet balance.
-- **Configuration:** set server-only `ORIANE_API_KEY` and `BLOB_READ_WRITE_TOKEN` for deployed live search. `CASEFILE_LENS_LIVE=0` disables new paid searches while leaving any genuine cached results available. The shared private Blob store uses ETag-guarded quota and query leases, and stores normalized-mode/query cache entries with a seven-day freshness window. Missing Blob/failed reservations never permit deployed paid calls. Local development can use process-lifetime memory; committed reviewed cache is always available. Deployments using the same Blob store share the quota.
+- **Configuration:** set server-only `ORIANE_API_KEY` and `BLOB_READ_WRITE_TOKEN` for deployed live search. Preview additionally needs explicit live mode. `CASEFILE_LENS_LIVE=0` disables new paid searches while leaving any genuine cached results available. The shared private Blob store uses ETag-guarded quota and query leases, and stores normalized-mode/query cache entries with a seven-day freshness window in live mode. Missing Blob/failed reservations never permit deployed paid calls. Deployments using the same Blob store share the quota.
 - **Flagship:** `the-miniature-alibi` begins with Screen Brief's Clayface suit (`cnt_d87d356ce5f0fdd034859e3a2e94`): it is a real practical effect but does not prove how a crew can simulate a full-size vehicle or environment. The verified answer is **filming physical scale models (miniature effects)**. ILM's [modelmaking retrospective](https://www.ilm.com/evolutions-digital-model-shop-modelmaking-legacy-future-vfx/) independently confirms the method and notes that physical work can be combined with CG.
 
 | Action | Actual query and recorded request | Editorial review |
@@ -130,4 +130,18 @@ Live route transcript: `query="miniatures" source=live creditsCharged=56 remaini
 
 Chromium sent exactly one new paid free query, `miniatures`, from the Academy against `next build` / `next start`. The route returned HTTP 200, `source: "live"`, one real card and **50 reported credits** (one basic row at 2, one enriched row at 48; not estimated). The returned Taxi clip was already on the board as the starting exhibit. The browser inspected it, repeated the query for a timestamped zero-credit cache hit, and discovered and inspected the independent BBC Archive clip via the reviewed visual action. This is separate from the PR's 386-credit ledger above.
 
-For this production-build smoke test only, `CASEFILE_LENS_LOCAL_VERIFY=1` on a non-Vercel server bound to loopback uses a process-local ledger capped at 50 credits, and restricts new paid searches to text. It does not relax the private Blob requirement on Vercel. A separate process with `CASEFILE_LENS_LIVE=0` returned HTTP 503 for an uncached query and still served reviewed snapshots.
+The one-off Step 8 verification flag was retired in favor of record/replay. In Step 8, a separate process with `CASEFILE_LENS_LIVE=0` returned HTTP 503 for an uncached query and still served reviewed snapshots.
+
+## Oriane record/replay
+
+| `CASEFILE_ORIANE_MODE` | Behavior |
+| --- | --- |
+| `replay` | Default for development, tests, CI, local production builds and Vercel Preview. Lens reads reviewed snapshots, disk, then optional private Blob (including older snapshots). It never calls Oriane. A miss returns HTTP 404, `kind: "offline"`, and “Not cached — offline replay mode.” The admin route dry-runs without publishing or reserving Blob credits. |
+| `record` | Local opt-in. Cache first; a miss requires `ORIANE_API_KEY`. A process reserves no more than 58 credits across the Oriane client, Lens, and scripts, in addition to existing request and applicable daily limits. Paid reservations are not refunded. Writes genuine responses atomically to local disk. |
+| `live` | Default only on Vercel production; explicit elsewhere. Retains existing bounded live behavior and deployed Blob quotas. |
+
+Run `npm run oriane:cache:list` to see replayable Lens and raw entries, and `npm run oriane:record -- "<query>"` to record one text Lens query when needed. The helper checks existing saved results first and uses one basic row plus at most one full row, with a 50-credit ceiling on a miss. To record a specific pipeline or visual request, run the applicable CLI or local dev server with `CASEFILE_ORIANE_MODE=record`. The central Oriane client replays exact paid HTTP requests (including body, projection, limit and sort), preserves original response metadata, and separately counts credits actually spent this run. Replay needs no pricing call or key.
+
+The committed cache contains the three reviewed mission searches, the exact one-card Step 8 `miniatures` response (original timestamp and 50-credit charge), and the 16 historical discovery/review snapshots available in this checkout. Historic snapshots that did not retain the original request or per-response charge are kept as archived publishing input, not guessed into exact request recordings. Unknown original costs remain unknown. For private Lens Blob export, bind `BLOB_READ_WRITE_TOKEN` securely and set `CASEFILE_ORIANE_CACHE_DIR` to a private review directory outside the repository, then run `npm run oriane:cache:export-blob`. This reads only Lens cache documents and never calls Oriane. Review exported queries and payloads for private data before moving approved files into the repository. No Blob token was available for the initial local import.
+
+**Step 9 spend: 0 Oriane credits.**

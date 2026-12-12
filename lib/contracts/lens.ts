@@ -43,10 +43,10 @@ export type LensSearchResponse = {
   remainingQuota: number;
 } & (
   | { source: "live"; cachedAt?: never; creditsEstimated?: boolean }
-  | { source: "cache"; cachedAt: string }
+  | { source: "cache"; cachedAt: string; replay?: true }
 );
 
 export interface LensError {
-  kind: "quota" | "timeout" | "upstream" | "invalid";
+  kind: "quota" | "timeout" | "upstream" | "invalid" | "offline";
   message: string;
 }

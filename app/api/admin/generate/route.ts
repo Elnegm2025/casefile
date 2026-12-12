@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { difficulties, interests, type Difficulty, type Interest } from "../../../../lib/contracts/index";
 import { Oriane } from "../../../../lib/oriane/client";
+import { orianeMode, OrianeRecordLimit, OrianeReplayMiss } from "../../../../lib/oriane/cache";
 import { dailyCreditQuota, generateCase, requestCreditQuota, type GenerationInput, type GenerationPhase } from "../../../../lib/pipeline/generate";
 import { BlobCaseStore } from "../../../../lib/store/blob";
 
@@ -49,12 +50,13 @@ export async function POST(request: Request) {
 
   const now = new Date();
   const store = new BlobCaseStore();
+  const replay = orianeMode() === "replay";
   let client: Oriane;
   let existing: Awaited<ReturnType<BlobCaseStore["listForGeneration"]>>;
   try {
     client = new Oriane(requestCreditQuota);
-    existing = await store.listForGeneration();
-    if (!await store.reserveGenerationCredits(now, requestCreditQuota, dailyCreditQuota)) {
+    existing = await (replay ? store.list() : store.listForGeneration());
+    if (!replay && !await store.reserveGenerationCredits(now, requestCreditQuota, dailyCreditQuota)) {
       return respond(429, { state: "unavailable", reason: "daily-quota" });
     }
   } catch {
@@ -64,11 +66,18 @@ export async function POST(request: Request) {
   async function run(progress?: (state: GenerationPhase) => void) {
     try {
       const entry = await generateCase(client, input!, existing, now, progress);
+      if (entry && replay) return { status: 200, state: "ready", caseId: entry.id, replay: true, usage: client.searchUsage };
       if (!entry || !await store.putIfNew(entry)) {
         return { status: 200, state: "unavailable", reason: "no-new-validated-case", usage: client.searchUsage };
       }
       return { status: 201, state: "ready", caseId: entry.id, usage: client.searchUsage };
-    } catch {
+    } catch (error) {
+      if (error instanceof OrianeReplayMiss) {
+        return { status: 404, state: "unavailable", reason: "offline", message: error.message, usage: client.searchUsage };
+      }
+      if (error instanceof OrianeRecordLimit) {
+        return { status: 429, state: "unavailable", reason: "record-quota", message: error.message, usage: client.searchUsage };
+      }
       return { status: 503, state: "unavailable", reason: "generation-unavailable", usage: client.searchUsage };
     }
   }

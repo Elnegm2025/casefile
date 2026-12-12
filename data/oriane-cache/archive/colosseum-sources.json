@@ -1,0 +1,1401 @@
+{
+  "requestId": "req_vZ8KLAzMI4NU67BOpaqxqxxbuC5u",
+  "results": [
+    {
+      "id": "cnt_f9180842889e01a57bb79260bc68",
+      "platform": "youtube",
+      "platformId": "ZbS7fcZQ7MI",
+      "platformType": "short",
+      "profileHandle": "explorerschoice",
+      "title": "Burano’s Colorful Canals & Italy’s Stunning Views #Shorts",
+      "caption": "Burano’s colorful houses open this quick escape through Italy. Discover the Venetian Lagoon, Rome’s Colosseum, coastal scenery, Lake Garda and Milan’s spectacular cathedral.\n\nWhich Italian place would you love to explore first? Comment your favorite! 👇\n\nEnjoy selected travel clips, arranged into a scenic journey with destination names. Subscribe for more Italy travel inspiration.\n\n🎵 Mamas — Josh Lippi & The Overtimers | YouTube Audio Library\n\n#Burano #VisitItaly #Shorts",
+      "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/ZbS7fcZQ7MI/thumbnail.webp",
+      "publishedAt": "2026-11-23T15:48:46.000Z",
+      "viewsCount": 8456,
+      "format": "video",
+      "media": [
+        {
+          "type": "video",
+          "duration": 33,
+          "caption": null,
+          "frames": [
+            {
+              "id": "med_57a62f3bc44f13d36b243c66e3f2",
+              "position": 1,
+              "timestampSeconds": 2.4,
+              "onScreenTextRegions": [
+                {
+                  "text": "Burano",
+                  "polygon": [
+                    {
+                      "x": 0.38333333,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.60833335,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.60833335,
+                      "y": 0.115625
+                    },
+                    {
+                      "x": 0.38333333,
+                      "y": 0.115625
+                    }
+                  ]
+                },
+                {
+                  "text": "tal",
+                  "polygon": [
+                    {
+                      "x": 0.4,
+                      "y": 0.80625
+                    },
+                    {
+                      "x": 0.48333332,
+                      "y": 0.80625
+                    },
+                    {
+                      "x": 0.48333332,
+                      "y": 0.8390625
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 0.8390625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/1_2.40.a1e46f92c48b0875a3882b9ce192ba51.1190312_1284167.webp"
+            },
+            {
+              "id": "med_2efa382b15e610fc966e935594ca",
+              "position": 2,
+              "timestampSeconds": 4.6,
+              "onScreenTextRegions": [
+                {
+                  "text": "Rome",
+                  "polygon": [
+                    {
+                      "x": 0.4097222,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.5875,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.5875,
+                      "y": 0.115625
+                    },
+                    {
+                      "x": 0.4097222,
+                      "y": 0.115625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/2_4.60.a1e46f92c48b0875a3882b9ce192ba51.1284168_1454065.webp"
+            },
+            {
+              "id": "med_066f74a12c53a0868314fa4e658d",
+              "position": 3,
+              "timestampSeconds": 8,
+              "onScreenTextRegions": [
+                {
+                  "text": "Portofino",
+                  "polygon": [
+                    {
+                      "x": 0.35277778,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.64444447,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.64444447,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.35277778,
+                      "y": 0.1171875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/3_8.00.a1e46f92c48b0875a3882b9ce192ba51.1454066_1652845.webp"
+            },
+            {
+              "id": "med_1b469b1508035439a8cf6ef32a0f",
+              "position": 4,
+              "timestampSeconds": 11.2,
+              "onScreenTextRegions": [
+                {
+                  "text": "Naples",
+                  "polygon": [
+                    {
+                      "x": 0.3861111,
+                      "y": 0.07265625
+                    },
+                    {
+                      "x": 0.6111111,
+                      "y": 0.07734375
+                    },
+                    {
+                      "x": 0.60833335,
+                      "y": 0.12421875
+                    },
+                    {
+                      "x": 0.38333333,
+                      "y": 0.11953125
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.38055557,
+                      "y": 0.74140626
+                    },
+                    {
+                      "x": 0.5402778,
+                      "y": 0.74609375
+                    },
+                    {
+                      "x": 0.5361111,
+                      "y": 0.79609376
+                    },
+                    {
+                      "x": 0.37638888,
+                      "y": 0.7914063
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/4_11.20.a1e46f92c48b0875a3882b9ce192ba51.1652846_1720675.webp"
+            },
+            {
+              "id": "med_08b9dbba63f3d7eda4b960f60316",
+              "position": 5,
+              "timestampSeconds": 12.2,
+              "onScreenTextRegions": [
+                {
+                  "text": "Limone sul Garda",
+                  "polygon": [
+                    {
+                      "x": 0.2361111,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.7583333,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.7583333,
+                      "y": 0.1140625
+                    },
+                    {
+                      "x": 0.2361111,
+                      "y": 0.1140625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/5_12.20.a1e46f92c48b0875a3882b9ce192ba51.1720676_1809897.webp"
+            },
+            {
+              "id": "med_0745aaf6da7786c6aec9f8e503ff",
+              "position": 6,
+              "timestampSeconds": 16.87,
+              "onScreenTextRegions": [
+                {
+                  "text": "Riva del Garda",
+                  "polygon": [
+                    {
+                      "x": 0.275,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.71944445,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.71944445,
+                      "y": 0.115625
+                    },
+                    {
+                      "x": 0.275,
+                      "y": 0.115625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/6_16.87.a1e46f92c48b0875a3882b9ce192ba51.1809898_1905741.webp"
+            },
+            {
+              "id": "med_9720d11fe6b045d959ec6fe0e8c0",
+              "position": 7,
+              "timestampSeconds": 19.2,
+              "onScreenTextRegions": [
+                {
+                  "text": "Borromean Islands",
+                  "polygon": [
+                    {
+                      "x": 0.21805556,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.78055555,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.78055555,
+                      "y": 0.1140625
+                    },
+                    {
+                      "x": 0.21805556,
+                      "y": 0.1140625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/7_19.20.a1e46f92c48b0875a3882b9ce192ba51.1905742_2101071.webp"
+            },
+            {
+              "id": "med_183d410733741a9a9dcca9f6dae6",
+              "position": 8,
+              "timestampSeconds": 23.87,
+              "onScreenTextRegions": [
+                {
+                  "text": "Sirmione",
+                  "polygon": [
+                    {
+                      "x": 0.35833332,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.6388889,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.6388889,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.35833332,
+                      "y": 0.1171875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/8_23.87.a1e46f92c48b0875a3882b9ce192ba51.2101072_2179471.webp"
+            },
+            {
+              "id": "med_17bd98dc31891be87683636878cf",
+              "position": 9,
+              "timestampSeconds": 24.4,
+              "onScreenTextRegions": [
+                {
+                  "text": "Positano",
+                  "polygon": [
+                    {
+                      "x": 0.3638889,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.6333333,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.6333333,
+                      "y": 0.115625
+                    },
+                    {
+                      "x": 0.3638889,
+                      "y": 0.115625
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.37777779,
+                      "y": 0.7890625
+                    },
+                    {
+                      "x": 0.5138889,
+                      "y": 0.7890625
+                    },
+                    {
+                      "x": 0.5138889,
+                      "y": 0.825
+                    },
+                    {
+                      "x": 0.37777779,
+                      "y": 0.825
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/9_24.40.a1e46f92c48b0875a3882b9ce192ba51.2179472_2303581.webp"
+            },
+            {
+              "id": "med_c2fcdb50459b314d5afa93ca9d52",
+              "position": 10,
+              "timestampSeconds": 27.83,
+              "onScreenTextRegions": [
+                {
+                  "text": "Positano",
+                  "polygon": [
+                    {
+                      "x": 0.3611111,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.63611114,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.63611114,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.3611111,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.37222221,
+                      "y": 0.784375
+                    },
+                    {
+                      "x": 0.5277778,
+                      "y": 0.784375
+                    },
+                    {
+                      "x": 0.5277778,
+                      "y": 0.8328125
+                    },
+                    {
+                      "x": 0.37222221,
+                      "y": 0.8328125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/10_27.83.a1e46f92c48b0875a3882b9ce192ba51.2303582_2363403.webp"
+            },
+            {
+              "id": "med_1497274a92acc362ac9321cd0128",
+              "position": 11,
+              "timestampSeconds": 29.03,
+              "onScreenTextRegions": [
+                {
+                  "text": "Milan",
+                  "polygon": [
+                    {
+                      "x": 0.4027778,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.5847222,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.5847222,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.4027778,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.36944443,
+                      "y": 0.7453125
+                    },
+                    {
+                      "x": 0.5138889,
+                      "y": 0.7453125
+                    },
+                    {
+                      "x": 0.5138889,
+                      "y": 0.78125
+                    },
+                    {
+                      "x": 0.36944443,
+                      "y": 0.78125
+                    }
+                  ]
+                },
+                {
+                  "text": "R间",
+                  "polygon": [
+                    {
+                      "x": 0.4027778,
+                      "y": 0.8953125
+                    },
+                    {
+                      "x": 0.4722222,
+                      "y": 0.8953125
+                    },
+                    {
+                      "x": 0.4722222,
+                      "y": 0.9125
+                    },
+                    {
+                      "x": 0.4027778,
+                      "y": 0.9125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/11_29.03.a1e46f92c48b0875a3882b9ce192ba51.2363404_2461025.webp"
+            },
+            {
+              "id": "med_2c3d244c42d6327c224eccb5541d",
+              "position": 12,
+              "timestampSeconds": 32.23,
+              "onScreenTextRegions": [
+                {
+                  "text": "Milan",
+                  "polygon": [
+                    {
+                      "x": 0.40555555,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.5847222,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.5847222,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.40555555,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.33194444,
+                      "y": 0.74375
+                    },
+                    {
+                      "x": 0.525,
+                      "y": 0.74375
+                    },
+                    {
+                      "x": 0.525,
+                      "y": 0.7859375
+                    },
+                    {
+                      "x": 0.33194444,
+                      "y": 0.7859375
+                    }
+                  ]
+                },
+                {
+                  "text": "+ +",
+                  "polygon": [
+                    {
+                      "x": 0.89166665,
+                      "y": 0.9195312
+                    },
+                    {
+                      "x": 0.975,
+                      "y": 0.9195312
+                    },
+                    {
+                      "x": 0.975,
+                      "y": 0.9898437
+                    },
+                    {
+                      "x": 0.89166665,
+                      "y": 0.9898437
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/ZbS7fcZQ7MI/12_32.23.a1e46f92c48b0875a3882b9ce192ba51.2461026_2544977.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cnt_93779b6ac62fded5ce49da366cf0",
+      "platform": "youtube",
+      "platformId": "-JMRWmW9MVM",
+      "platformType": "short",
+      "profileHandle": "natemainsdance",
+      "title": "Did ancient Romans dance like this? #shorts #dance",
+      "caption": "A little samba after dark, with Rome’s legendary Colosseum as the backdrop! 🇮🇹🎶\n\n#NateMainsDance #Dance #Samba #Rome #Colosseum #LatinDance #BallroomDance #DWTS",
+      "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/-JMRWmW9MVM/thumbnail.webp",
+      "publishedAt": "2026-11-13T21:00:36.000Z",
+      "viewsCount": 2896,
+      "format": "video",
+      "media": [
+        {
+          "type": "video",
+          "duration": 7,
+          "caption": null,
+          "frames": [
+            {
+              "id": "med_c40fe0037d0128eccdea94e01c69",
+              "position": 1,
+              "timestampSeconds": 1.1,
+              "onScreenTextRegions": [
+                {
+                  "text": "LLCCCAY",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.26067615
+                    },
+                    {
+                      "x": 0.6638889,
+                      "y": 0.26067615
+                    },
+                    {
+                      "x": 0.6638889,
+                      "y": 0.33896798
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.33896798
+                    }
+                  ]
+                },
+                {
+                  "text": "10f00h",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.36921707
+                    },
+                    {
+                      "x": 0.50416666,
+                      "y": 0.36565837
+                    },
+                    {
+                      "x": 0.50555557,
+                      "y": 0.44039145
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.44395018
+                    }
+                  ]
+                },
+                {
+                  "text": "Wild Roman Nights...",
+                  "polygon": [
+                    {
+                      "x": 0.16805555,
+                      "y": 0.66548043
+                    },
+                    {
+                      "x": 0.82222223,
+                      "y": 0.66903913
+                    },
+                    {
+                      "x": 0.82222223,
+                      "y": 0.71708184
+                    },
+                    {
+                      "x": 0.16805555,
+                      "y": 0.71352315
+                    }
+                  ]
+                },
+                {
+                  "text": "Anyone?",
+                  "polygon": [
+                    {
+                      "x": 0.2736111,
+                      "y": 0.7188612
+                    },
+                    {
+                      "x": 0.72083336,
+                      "y": 0.71530247
+                    },
+                    {
+                      "x": 0.72083336,
+                      "y": 0.76690394
+                    },
+                    {
+                      "x": 0.275,
+                      "y": 0.77046263
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/1_1.10.453778d878cbfbd89c88fe5185056358.3806398_3837829.webp"
+            },
+            {
+              "id": "med_4c58b33ff775604e494271b3dd66",
+              "position": 2,
+              "timestampSeconds": 4.43,
+              "onScreenTextRegions": [
+                {
+                  "text": "Wild Roman Nights...",
+                  "polygon": [
+                    {
+                      "x": 0.1736111,
+                      "y": 0.66548043
+                    },
+                    {
+                      "x": 0.8194444,
+                      "y": 0.6708185
+                    },
+                    {
+                      "x": 0.8194444,
+                      "y": 0.7188612
+                    },
+                    {
+                      "x": 0.17222223,
+                      "y": 0.71352315
+                    }
+                  ]
+                },
+                {
+                  "text": "Anyone?",
+                  "polygon": [
+                    {
+                      "x": 0.27638888,
+                      "y": 0.72064054
+                    },
+                    {
+                      "x": 0.71805555,
+                      "y": 0.71530247
+                    },
+                    {
+                      "x": 0.71944445,
+                      "y": 0.76512456
+                    },
+                    {
+                      "x": 0.2777778,
+                      "y": 0.77046263
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/2_4.43.453778d878cbfbd89c88fe5185056358.3837830_3867901.webp"
+            },
+            {
+              "id": "med_b86ccaf59881949846b162192c56",
+              "position": 3,
+              "timestampSeconds": 6.2,
+              "onScreenTextRegions": [
+                {
+                  "text": "CCCO",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.25355873
+                    },
+                    {
+                      "x": 0.38055557,
+                      "y": 0.25
+                    },
+                    {
+                      "x": 0.38333333,
+                      "y": 0.33540925
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.33985764
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/3_6.20.453778d878cbfbd89c88fe5185056358.3867902_3892035.webp"
+            },
+            {
+              "id": "med_9b4309196eba4b11983fb91180a3",
+              "position": 4,
+              "timestampSeconds": 6.6,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/4_6.60.453778d878cbfbd89c88fe5185056358.3892036_3916531.webp"
+            },
+            {
+              "id": "med_66292a383008ec863fc4d13dbbea",
+              "position": 5,
+              "timestampSeconds": 6.8,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/5_6.80.453778d878cbfbd89c88fe5185056358.3916532_3938503.webp"
+            },
+            {
+              "id": "med_72db7d79fcf742428b99058cf162",
+              "position": 6,
+              "timestampSeconds": 7,
+              "onScreenTextRegions": [
+                {
+                  "text": "...",
+                  "polygon": [
+                    {
+                      "x": 0.13611111,
+                      "y": 0.26067615
+                    },
+                    {
+                      "x": 0.98333335,
+                      "y": 0.26067615
+                    },
+                    {
+                      "x": 0.98333335,
+                      "y": 0.4483986
+                    },
+                    {
+                      "x": 0.13611111,
+                      "y": 0.4483986
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/6_7.00.453778d878cbfbd89c88fe5185056358.3938504_3962795.webp"
+            },
+            {
+              "id": "med_ed0355ddf332935a3b623f45d47a",
+              "position": 7,
+              "timestampSeconds": 7.23,
+              "onScreenTextRegions": [
+                {
+                  "text": "Rome",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.26067615
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.26067615
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.4466192
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.4466192
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/7_7.23.453778d878cbfbd89c88fe5185056358.3962796_3988819.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cnt_4265f19e49719f000c652b7960bb",
+      "platform": "youtube",
+      "platformId": "-8yb3azqSQo",
+      "platformType": "short",
+      "profileHandle": "explorerschoice",
+      "title": "Rome, Venice or Florence? Choose Your Italy Trip 🇮🇹 Best Cities to Visit #Shorts",
+      "caption": "Which Italian city would you choose for your next trip? 🇮🇹 Comment your pick below 👇\n\nRome • Venice • Florence • Milan • Naples • Cinque Terre • Positano • Syracuse • Portofino • Bellagio\n\nFrom the Colosseum in Rome to the canals of Venice, the Duomo of Florence and the colorful harbor of Portofino, these are the best cities and towns to visit in Italy.\n\nPlan your perfect Italy itinerary in seconds with NavorAI 👉 navorai.com\n\n#Italy #ItalyTravel #VisitItaly #Rome #Venice #Florence #Shorts",
+      "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/-8yb3azqSQo/thumbnail.webp",
+      "publishedAt": "2026-11-19T11:29:21.000Z",
+      "viewsCount": 2712,
+      "format": "video",
+      "media": [
+        {
+          "type": "video",
+          "duration": 40,
+          "caption": null,
+          "frames": [
+            {
+              "id": "med_7bd2524c1e9a74a325ba14f8a7f3",
+              "position": 1,
+              "timestampSeconds": 2.7,
+              "onScreenTextRegions": [
+                {
+                  "text": "Rome",
+                  "polygon": [
+                    {
+                      "x": 0.40833333,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.5888889,
+                      "y": 0.08125
+                    },
+                    {
+                      "x": 0.5861111,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.40555555,
+                      "y": 0.1140625
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.375,
+                      "y": 0.75703126
+                    },
+                    {
+                      "x": 0.52916664,
+                      "y": 0.76171875
+                    },
+                    {
+                      "x": 0.525,
+                      "y": 0.80390626
+                    },
+                    {
+                      "x": 0.37083334,
+                      "y": 0.7992188
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/1_2.70.636d5fb0069431b9658eef0d7c8d58aa.3545928_3713571.webp"
+            },
+            {
+              "id": "med_4af968a87e322a6b60e7176ae9dc",
+              "position": 2,
+              "timestampSeconds": 7.23,
+              "onScreenTextRegions": [
+                {
+                  "text": "Venice",
+                  "polygon": [
+                    {
+                      "x": 0.39166668,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.60555553,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.60555553,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.39166668,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.35,
+                      "y": 0.796875
+                    },
+                    {
+                      "x": 0.4861111,
+                      "y": 0.796875
+                    },
+                    {
+                      "x": 0.4861111,
+                      "y": 0.840625
+                    },
+                    {
+                      "x": 0.35,
+                      "y": 0.840625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/2_7.23.636d5fb0069431b9658eef0d7c8d58aa.3713572_3828979.webp"
+            },
+            {
+              "id": "med_cb5ec68c9a80eaecab2c88986584",
+              "position": 3,
+              "timestampSeconds": 8,
+              "onScreenTextRegions": [
+                {
+                  "text": "Florence",
+                  "polygon": [
+                    {
+                      "x": 0.3638889,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.63611114,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.63611114,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.3638889,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.36666667,
+                      "y": 0.8265625
+                    },
+                    {
+                      "x": 0.6166667,
+                      "y": 0.8265625
+                    },
+                    {
+                      "x": 0.6166667,
+                      "y": 0.8609375
+                    },
+                    {
+                      "x": 0.36666667,
+                      "y": 0.8609375
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/3_8.00.636d5fb0069431b9658eef0d7c8d58aa.3828980_3926305.webp"
+            },
+            {
+              "id": "med_f9b2a8bd852bac2e3dfc80915d91",
+              "position": 4,
+              "timestampSeconds": 12.87,
+              "onScreenTextRegions": [
+                {
+                  "text": "Milan",
+                  "polygon": [
+                    {
+                      "x": 0.40555555,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.5875,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.5875,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.40555555,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.3611111,
+                      "y": 0.73828125
+                    },
+                    {
+                      "x": 0.52916664,
+                      "y": 0.74296874
+                    },
+                    {
+                      "x": 0.525,
+                      "y": 0.7914063
+                    },
+                    {
+                      "x": 0.35694444,
+                      "y": 0.7867187
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/4_12.87.636d5fb0069431b9658eef0d7c8d58aa.3926306_4005893.webp"
+            },
+            {
+              "id": "med_4aaacecf417cd0d2e0035102ab87",
+              "position": 5,
+              "timestampSeconds": 16,
+              "onScreenTextRegions": [
+                {
+                  "text": "Naples",
+                  "polygon": [
+                    {
+                      "x": 0.3888889,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.60833335,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.60833335,
+                      "y": 0.11875
+                    },
+                    {
+                      "x": 0.3888889,
+                      "y": 0.11875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.37638888,
+                      "y": 0.74140626
+                    },
+                    {
+                      "x": 0.5388889,
+                      "y": 0.7476562
+                    },
+                    {
+                      "x": 0.53194445,
+                      "y": 0.79609376
+                    },
+                    {
+                      "x": 0.36944443,
+                      "y": 0.78984374
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/5_16.00.636d5fb0069431b9658eef0d7c8d58aa.4005894_4124701.webp"
+            },
+            {
+              "id": "med_dc16dcc421db0feb9553ce2bd628",
+              "position": 6,
+              "timestampSeconds": 18.8,
+              "onScreenTextRegions": [
+                {
+                  "text": "Cinque Terre",
+                  "polygon": [
+                    {
+                      "x": 0.30416667,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.6958333,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.6958333,
+                      "y": 0.121875
+                    },
+                    {
+                      "x": 0.30416667,
+                      "y": 0.121875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/6_18.80.1044c789f6b6861fe4b736a0366a1384.0_91433.webp"
+            },
+            {
+              "id": "med_64bd5c6516065d913966e76202ee",
+              "position": 7,
+              "timestampSeconds": 24,
+              "onScreenTextRegions": [
+                {
+                  "text": "Positano",
+                  "polygon": [
+                    {
+                      "x": 0.3611111,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.6333333,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.6333333,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.3611111,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.36527777,
+                      "y": 0.8304688
+                    },
+                    {
+                      "x": 0.51805556,
+                      "y": 0.83671874
+                    },
+                    {
+                      "x": 0.5125,
+                      "y": 0.87890625
+                    },
+                    {
+                      "x": 0.35972223,
+                      "y": 0.8726562
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/7_24.00.1044c789f6b6861fe4b736a0366a1384.91434_176517.webp"
+            },
+            {
+              "id": "med_cbd2f03d1021285fe5efc20f4f5a",
+              "position": 8,
+              "timestampSeconds": 29,
+              "onScreenTextRegions": [
+                {
+                  "text": "Syracuse",
+                  "polygon": [
+                    {
+                      "x": 0.35416666,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.6458333,
+                      "y": 0.0796875
+                    },
+                    {
+                      "x": 0.64305556,
+                      "y": 0.125
+                    },
+                    {
+                      "x": 0.3513889,
+                      "y": 0.121875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.35555556,
+                      "y": 0.8109375
+                    },
+                    {
+                      "x": 0.6166667,
+                      "y": 0.8109375
+                    },
+                    {
+                      "x": 0.6166667,
+                      "y": 0.8640625
+                    },
+                    {
+                      "x": 0.35555556,
+                      "y": 0.8640625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/8_29.00.1044c789f6b6861fe4b736a0366a1384.176518_213881.webp"
+            },
+            {
+              "id": "med_9f3719601bf6939d1f0eb1f07494",
+              "position": 9,
+              "timestampSeconds": 32,
+              "onScreenTextRegions": [
+                {
+                  "text": "Portofino",
+                  "polygon": [
+                    {
+                      "x": 0.35277778,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.64444447,
+                      "y": 0.078125
+                    },
+                    {
+                      "x": 0.64444447,
+                      "y": 0.1171875
+                    },
+                    {
+                      "x": 0.35277778,
+                      "y": 0.1171875
+                    }
+                  ]
+                },
+                {
+                  "text": "Italy",
+                  "polygon": [
+                    {
+                      "x": 0.37638888,
+                      "y": 0.7757813
+                    },
+                    {
+                      "x": 0.50416666,
+                      "y": 0.78203124
+                    },
+                    {
+                      "x": 0.49861112,
+                      "y": 0.81953126
+                    },
+                    {
+                      "x": 0.37083334,
+                      "y": 0.81328124
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/9_32.00.1044c789f6b6861fe4b736a0366a1384.213882_373969.webp"
+            },
+            {
+              "id": "med_09eb391a34ffa72f61d6206e7064",
+              "position": 10,
+              "timestampSeconds": 34.23,
+              "onScreenTextRegions": [
+                {
+                  "text": "Bellagio",
+                  "polygon": [
+                    {
+                      "x": 0.36805555,
+                      "y": 0.0765625
+                    },
+                    {
+                      "x": 0.62222224,
+                      "y": 0.0796875
+                    },
+                    {
+                      "x": 0.62083334,
+                      "y": 0.121875
+                    },
+                    {
+                      "x": 0.36527777,
+                      "y": 0.11875
+                    }
+                  ]
+                },
+                {
+                  "text": "WiNe BJR",
+                  "polygon": [
+                    {
+                      "x": 0.0055555557,
+                      "y": 0.665625
+                    },
+                    {
+                      "x": 0.14166667,
+                      "y": 0.665625
+                    },
+                    {
+                      "x": 0.14166667,
+                      "y": 0.69375
+                    },
+                    {
+                      "x": 0.0055555557,
+                      "y": 0.69375
+                    }
+                  ]
+                },
+                {
+                  "text": "WINe SHOP",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.746875
+                    },
+                    {
+                      "x": 0.13333334,
+                      "y": 0.746875
+                    },
+                    {
+                      "x": 0.13333334,
+                      "y": 0.7703125
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.7703125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/10_34.23.1044c789f6b6861fe4b736a0366a1384.373970_480689.webp"
+            },
+            {
+              "id": "med_b995f270cfc945d20a378bc6400f",
+              "position": 11,
+              "timestampSeconds": 37.47,
+              "onScreenTextRegions": [
+                {
+                  "text": "NavorAl",
+                  "polygon": [
+                    {
+                      "x": 0.21805556,
+                      "y": 0.4703125
+                    },
+                    {
+                      "x": 0.775,
+                      "y": 0.4671875
+                    },
+                    {
+                      "x": 0.7763889,
+                      "y": 0.546875
+                    },
+                    {
+                      "x": 0.21944444,
+                      "y": 0.55
+                    }
+                  ]
+                },
+                {
+                  "text": "navorai.com",
+                  "polygon": [
+                    {
+                      "x": 0.275,
+                      "y": 0.6421875
+                    },
+                    {
+                      "x": 0.7222222,
+                      "y": 0.6421875
+                    },
+                    {
+                      "x": 0.7222222,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.275,
+                      "y": 0.675
+                    }
+                  ]
+                },
+                {
+                  "text": "Your Al travel planner",
+                  "polygon": [
+                    {
+                      "x": 0.2847222,
+                      "y": 0.6984375
+                    },
+                    {
+                      "x": 0.7097222,
+                      "y": 0.7
+                    },
+                    {
+                      "x": 0.7097222,
+                      "y": 0.7234375
+                    },
+                    {
+                      "x": 0.28333333,
+                      "y": 0.721875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-8yb3azqSQo/11_37.47.1044c789f6b6861fe4b736a0366a1384.480690_490983.webp"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

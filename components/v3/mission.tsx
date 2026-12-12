@@ -12,7 +12,7 @@ import { TheoryFeedback } from "./theory-feedback";
 
 const errorHeadings: Record<LensError["kind"], string> = {
   quota: "Search allowance reached", timeout: "The request timed out",
-  upstream: "Service unavailable", invalid: "Check this request",
+  upstream: "Service unavailable", invalid: "Check this request", offline: "Lead not cached",
 };
 
 export function MissionLesson({ id, skill, awards, discoveryTarget, onResult, onStep, onComplete }: {
@@ -153,11 +153,12 @@ function Investigation({ mission, skill, awards, discoveryTarget, onResult, onSt
         <div><input id="lens-query" value={query} maxLength={queryLimit} onChange={(event) => setQuery(event.target.value)} />
           <Press type="submit" className="v2-button" disabled={!query.trim() || busy || submitting}><MagnifyingGlass size={19} aria-hidden /> Search</Press></div>
       </form>
-      {searchState?.kind === "pending" && <p role="status" className="academy-search-status"><strong>Searching with Oriane:</strong> {searchState.label}</p>}
+      {searchState?.kind === "pending" && <p role="status" className="academy-search-status"><strong>Checking lead:</strong> {searchState.label}</p>}
       {searchState?.kind === "error" && <Failure error={searchState.error} onRetry={
-        searchState.error.kind === "invalid" ? undefined : () => void search(searchState.input, searchState.label)} />}
+        searchState.error.kind === "invalid" || searchState.error.kind === "offline"
+          ? undefined : () => void search(searchState.input, searchState.label)} />}
       {searchState?.kind === "success" && <div className="academy-search-summary" role="status">
-        <span className="academy-source">{searchState.data.source === "live" ? "Live Oriane" : "Oriane cache"}</span>
+        <span className="academy-source">{searchState.data.source === "live" ? "Live Oriane" : searchState.data.replay ? "Replay" : "Oriane cache"}</span>
         <p><strong>Query:</strong> {searchState.data.query} · {searchState.data.mode} search</p>
         {searchState.data.source === "cache" && <p>Cached <time dateTime={searchState.data.cachedAt}>{searchState.data.cachedAt.replace("T", " ").replace(/\.\d{3}Z$|Z$/, " UTC")}</time></p>}
         <p>{searchState.data.results.length} returned · {searchState.data.creditsCharged} credits {searchState.data.source === "live" && searchState.data.creditsEstimated ? "estimated" : "charged"} · {searchState.data.remainingQuota} credits left</p>

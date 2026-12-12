@@ -1,0 +1,1764 @@
+{
+  "requestId": "req_PDSR9gZ68oy4upIURkuwDbNjj5sx",
+  "results": [
+    {
+      "id": "cnt_f85011408a89b857b0f371f0f292",
+      "platform": "youtube",
+      "platformId": "Ty8QcMKjdEs",
+      "platformType": "short",
+      "profileHandle": "paramountpicturesuk",
+      "title": "Ebenezer | Snowball Fight at Tower Bridge ❄️ | Paramount Pictures UK",
+      "caption": "It was a White Christmas during our Ebenezer Snowball Fight at Tower Bridge. ❄️  #EbenezerMovie is in cinemas November 13",
+      "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/Ty8QcMKjdEs/thumbnail.webp",
+      "publishedAt": "2026-11-10T18:00:22.000Z",
+      "viewsCount": 6234,
+      "format": "video",
+      "media": [
+        {
+          "type": "video",
+          "duration": 41,
+          "caption": null,
+          "frames": [
+            {
+              "id": "med_b8f0a829d3209de722a36e9224da",
+              "position": 1,
+              "timestampSeconds": 0,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/1_0.00.b7b78aae0718d2aefd6c2d6d7aa7453c.2866866_2868569.webp"
+            },
+            {
+              "id": "med_ebd29d2b76b9761e0ab3075eccf9",
+              "position": 2,
+              "timestampSeconds": 0.64,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/2_0.64.b7b78aae0718d2aefd6c2d6d7aa7453c.2868570_2920911.webp"
+            },
+            {
+              "id": "med_922a4fc6891f272c43846fe0f745",
+              "position": 3,
+              "timestampSeconds": 2.04,
+              "onScreenTextRegions": [
+                {
+                  "text": "A",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.025
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.025
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.9984375
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.9984375
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/3_2.04.b7b78aae0718d2aefd6c2d6d7aa7453c.2920912_2982277.webp"
+            },
+            {
+              "id": "med_55f1cc04759f19a6070aeb393b77",
+              "position": 4,
+              "timestampSeconds": 2.28,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/4_2.28.b7b78aae0718d2aefd6c2d6d7aa7453c.2982278_3022019.webp"
+            },
+            {
+              "id": "med_4f671024771a8a25b3e1da2e0898",
+              "position": 5,
+              "timestampSeconds": 3.04,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/5_3.04.b7b78aae0718d2aefd6c2d6d7aa7453c.3022020_3086107.webp"
+            },
+            {
+              "id": "med_7697189e91bc102fec0098abfcfa",
+              "position": 6,
+              "timestampSeconds": 4,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/6_4.00.b7b78aae0718d2aefd6c2d6d7aa7453c.3086108_3184447.webp"
+            },
+            {
+              "id": "med_81f15f22d1299217ccea0e9d98b6",
+              "position": 7,
+              "timestampSeconds": 4.44,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/7_4.44.b7b78aae0718d2aefd6c2d6d7aa7453c.3184448_3251551.webp"
+            },
+            {
+              "id": "med_88b05ee6a3e30b8498e675d33edd",
+              "position": 8,
+              "timestampSeconds": 6.44,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/8_6.44.b7b78aae0718d2aefd6c2d6d7aa7453c.3251552_3287103.webp"
+            },
+            {
+              "id": "med_1ae7fb50c384a9023e0e79ceed2b",
+              "position": 9,
+              "timestampSeconds": 6.84,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/9_6.84.b7b78aae0718d2aefd6c2d6d7aa7453c.3287104_3316195.webp"
+            },
+            {
+              "id": "med_55f584e64115c7d87e4934974fdd",
+              "position": 10,
+              "timestampSeconds": 7.88,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/10_7.88.b7b78aae0718d2aefd6c2d6d7aa7453c.3316196_3377195.webp"
+            },
+            {
+              "id": "med_ce4ac164e293ad1a288296870daa",
+              "position": 11,
+              "timestampSeconds": 9.6,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/11_9.60.b7b78aae0718d2aefd6c2d6d7aa7453c.3377196_3391345.webp"
+            },
+            {
+              "id": "med_1c795026b45f9f753edd52248463",
+              "position": 12,
+              "timestampSeconds": 10.24,
+              "onScreenTextRegions": [
+                {
+                  "text": "HarGy Vorces",
+                  "polygon": [
+                    {
+                      "x": 0.33472222,
+                      "y": 0.525
+                    },
+                    {
+                      "x": 0.5277778,
+                      "y": 0.4484375
+                    },
+                    {
+                      "x": 0.57916665,
+                      "y": 0.4875
+                    },
+                    {
+                      "x": 0.3861111,
+                      "y": 0.5640625
+                    }
+                  ]
+                },
+                {
+                  "text": "Saint Thomas",
+                  "polygon": [
+                    {
+                      "x": 0.73055553,
+                      "y": 0.5765625
+                    },
+                    {
+                      "x": 0.82916665,
+                      "y": 0.5765625
+                    },
+                    {
+                      "x": 0.82916665,
+                      "y": 0.6125
+                    },
+                    {
+                      "x": 0.73055553,
+                      "y": 0.6125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/12_10.24.b7b78aae0718d2aefd6c2d6d7aa7453c.3391346_3449095.webp"
+            },
+            {
+              "id": "med_0f73db177dc9205c83e6e55701bd",
+              "position": 13,
+              "timestampSeconds": 11.4,
+              "onScreenTextRegions": [
+                {
+                  "text": "JOHNNY DEPP",
+                  "polygon": [
+                    {
+                      "x": 0.3625,
+                      "y": 0.39140624
+                    },
+                    {
+                      "x": 0.5972222,
+                      "y": 0.37421876
+                    },
+                    {
+                      "x": 0.6013889,
+                      "y": 0.39140624
+                    },
+                    {
+                      "x": 0.36666667,
+                      "y": 0.40859374
+                    }
+                  ]
+                },
+                {
+                  "text": "EBENEZER",
+                  "polygon": [
+                    {
+                      "x": 0.2875,
+                      "y": 0.41796875
+                    },
+                    {
+                      "x": 0.68472224,
+                      "y": 0.4
+                    },
+                    {
+                      "x": 0.69305557,
+                      "y": 0.4515625
+                    },
+                    {
+                      "x": 0.29444444,
+                      "y": 0.4703125
+                    }
+                  ]
+                },
+                {
+                  "text": "IN CINEMAS",
+                  "polygon": [
+                    {
+                      "x": 0.4138889,
+                      "y": 0.46953124
+                    },
+                    {
+                      "x": 0.5625,
+                      "y": 0.46015626
+                    },
+                    {
+                      "x": 0.56666666,
+                      "y": 0.47734374
+                    },
+                    {
+                      "x": 0.41666666,
+                      "y": 0.48671874
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMBER 13",
+                  "polygon": [
+                    {
+                      "x": 0.3513889,
+                      "y": 0.48515624
+                    },
+                    {
+                      "x": 0.625,
+                      "y": 0.46953124
+                    },
+                    {
+                      "x": 0.62916666,
+                      "y": 0.49296874
+                    },
+                    {
+                      "x": 0.35555556,
+                      "y": 0.50859374
+                    }
+                  ]
+                },
+                {
+                  "text": "NNY",
+                  "polygon": [
+                    {
+                      "x": 0.15972222,
+                      "y": 0.78515625
+                    },
+                    {
+                      "x": 0.24027778,
+                      "y": 0.778125
+                    },
+                    {
+                      "x": 0.24583334,
+                      "y": 0.796875
+                    },
+                    {
+                      "x": 0.16666667,
+                      "y": 0.80390626
+                    }
+                  ]
+                },
+                {
+                  "text": "EB NE ER",
+                  "polygon": [
+                    {
+                      "x": 0.013888889,
+                      "y": 0.8296875
+                    },
+                    {
+                      "x": 0.39444444,
+                      "y": 0.7953125
+                    },
+                    {
+                      "x": 0.41527778,
+                      "y": 0.8625
+                    },
+                    {
+                      "x": 0.033333335,
+                      "y": 0.896875
+                    }
+                  ]
+                },
+                {
+                  "text": "Is",
+                  "polygon": [
+                    {
+                      "x": 0.20694445,
+                      "y": 0.8
+                    },
+                    {
+                      "x": 0.2361111,
+                      "y": 0.8
+                    },
+                    {
+                      "x": 0.2361111,
+                      "y": 0.8125
+                    },
+                    {
+                      "x": 0.20694445,
+                      "y": 0.8125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/13_11.40.b7b78aae0718d2aefd6c2d6d7aa7453c.3449096_3551047.webp"
+            },
+            {
+              "id": "med_676bfc4dd89e2428e3b00305571e",
+              "position": 14,
+              "timestampSeconds": 12.68,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/14_12.68.b7b78aae0718d2aefd6c2d6d7aa7453c.3551048_3567031.webp"
+            },
+            {
+              "id": "med_c674e0ea7bf3fcb32ca3dfb23e6e",
+              "position": 15,
+              "timestampSeconds": 13.44,
+              "onScreenTextRegions": [
+                {
+                  "text": "JOHNNY DEPP",
+                  "polygon": [
+                    {
+                      "x": 0.34444445,
+                      "y": 0.38671875
+                    },
+                    {
+                      "x": 0.63055557,
+                      "y": 0.36640626
+                    },
+                    {
+                      "x": 0.63472223,
+                      "y": 0.38828126
+                    },
+                    {
+                      "x": 0.35,
+                      "y": 0.40859374
+                    }
+                  ]
+                },
+                {
+                  "text": "EBENEZER",
+                  "polygon": [
+                    {
+                      "x": 0.25555557,
+                      "y": 0.4234375
+                    },
+                    {
+                      "x": 0.73055553,
+                      "y": 0.3984375
+                    },
+                    {
+                      "x": 0.7416667,
+                      "y": 0.4609375
+                    },
+                    {
+                      "x": 0.26666668,
+                      "y": 0.4859375
+                    }
+                  ]
+                },
+                {
+                  "text": "IN CINEMAS",
+                  "polygon": [
+                    {
+                      "x": 0.4097222,
+                      "y": 0.48359376
+                    },
+                    {
+                      "x": 0.5902778,
+                      "y": 0.47109374
+                    },
+                    {
+                      "x": 0.59583336,
+                      "y": 0.49296874
+                    },
+                    {
+                      "x": 0.41527778,
+                      "y": 0.5054687
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMBER 13",
+                  "polygon": [
+                    {
+                      "x": 0.3361111,
+                      "y": 0.50390625
+                    },
+                    {
+                      "x": 0.6625,
+                      "y": 0.48203126
+                    },
+                    {
+                      "x": 0.66944444,
+                      "y": 0.5101563
+                    },
+                    {
+                      "x": 0.34305555,
+                      "y": 0.53203124
+                    }
+                  ]
+                },
+                {
+                  "text": "JEZ R",
+                  "polygon": [
+                    {
+                      "x": 0.06388889,
+                      "y": 0.8773438
+                    },
+                    {
+                      "x": 0.32916668,
+                      "y": 0.8570312
+                    },
+                    {
+                      "x": 0.34583333,
+                      "y": 0.92109376
+                    },
+                    {
+                      "x": 0.08055556,
+                      "y": 0.94140625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/15_13.44.b7b78aae0718d2aefd6c2d6d7aa7453c.3567032_3638129.webp"
+            },
+            {
+              "id": "med_3ba036b053a26f703e0b089fd816",
+              "position": 16,
+              "timestampSeconds": 13.88,
+              "onScreenTextRegions": [
+                {
+                  "text": "om:oima",
+                  "polygon": [
+                    {
+                      "x": 0.69722223,
+                      "y": 0.665625
+                    },
+                    {
+                      "x": 0.8125,
+                      "y": 0.78203124
+                    },
+                    {
+                      "x": 0.78055555,
+                      "y": 0.7921875
+                    },
+                    {
+                      "x": 0.6652778,
+                      "y": 0.67578125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/16_13.88.b7b78aae0718d2aefd6c2d6d7aa7453c.3638130_3658081.webp"
+            },
+            {
+              "id": "med_367d706430f0c59bffe407b42100",
+              "position": 17,
+              "timestampSeconds": 15,
+              "onScreenTextRegions": [
+                {
+                  "text": "JOHNNY WILSON\nEBENEZ\nIN CINEMA\nNOVEMBER",
+                  "polygon": [
+                    {
+                      "x": 0.2888889,
+                      "y": 0.3375
+                    },
+                    {
+                      "x": 0.40694445,
+                      "y": 0.3375
+                    },
+                    {
+                      "x": 0.40694445,
+                      "y": 0.40078124
+                    },
+                    {
+                      "x": 0.2888889,
+                      "y": 0.40078124
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/17_15.00.b7b78aae0718d2aefd6c2d6d7aa7453c.3658082_3728525.webp"
+            },
+            {
+              "id": "med_ac981bbe813ad4d5a83f40be0aab",
+              "position": 18,
+              "timestampSeconds": 15.4,
+              "onScreenTextRegions": [
+                {
+                  "text": "JOBNR T B29",
+                  "polygon": [
+                    {
+                      "x": 0.31805557,
+                      "y": 0.3640625
+                    },
+                    {
+                      "x": 0.4138889,
+                      "y": 0.3625
+                    },
+                    {
+                      "x": 0.41527778,
+                      "y": 0.375
+                    },
+                    {
+                      "x": 0.31805557,
+                      "y": 0.3765625
+                    }
+                  ]
+                },
+                {
+                  "text": "FRENEZER",
+                  "polygon": [
+                    {
+                      "x": 0.2888889,
+                      "y": 0.38125
+                    },
+                    {
+                      "x": 0.44166666,
+                      "y": 0.378125
+                    },
+                    {
+                      "x": 0.44444445,
+                      "y": 0.4
+                    },
+                    {
+                      "x": 0.29027778,
+                      "y": 0.403125
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMRC",
+                  "polygon": [
+                    {
+                      "x": 0.30555555,
+                      "y": 0.40546876
+                    },
+                    {
+                      "x": 0.3986111,
+                      "y": 0.39921874
+                    },
+                    {
+                      "x": 0.40138888,
+                      "y": 0.41640624
+                    },
+                    {
+                      "x": 0.30972221,
+                      "y": 0.42265624
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/18_15.40.b7b78aae0718d2aefd6c2d6d7aa7453c.3728526_3770255.webp"
+            },
+            {
+              "id": "med_dd971d333c5e983121a647085bbc",
+              "position": 19,
+              "timestampSeconds": 16.04,
+              "onScreenTextRegions": [
+                {
+                  "text": "DEPP",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.128125
+                    },
+                    {
+                      "x": 0.0875,
+                      "y": 0.128125
+                    },
+                    {
+                      "x": 0.0875,
+                      "y": 0.146875
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.146875
+                    }
+                  ]
+                },
+                {
+                  "text": "ZER",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.16640624
+                    },
+                    {
+                      "x": 0.18611111,
+                      "y": 0.17265625
+                    },
+                    {
+                      "x": 0.18055555,
+                      "y": 0.22734375
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.22109374
+                    }
+                  ]
+                },
+                {
+                  "text": "AS",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.2296875
+                    },
+                    {
+                      "x": 0.034722224,
+                      "y": 0.2296875
+                    },
+                    {
+                      "x": 0.034722224,
+                      "y": 0.2453125
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.2453125
+                    }
+                  ]
+                },
+                {
+                  "text": "ER 13",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.24375
+                    },
+                    {
+                      "x": 0.108333334,
+                      "y": 0.24375
+                    },
+                    {
+                      "x": 0.108333334,
+                      "y": 0.26875
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.26875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/19_16.04.b7b78aae0718d2aefd6c2d6d7aa7453c.3770256_3856773.webp"
+            },
+            {
+              "id": "med_1116d30df804f4d4d7be0b7e08a0",
+              "position": 20,
+              "timestampSeconds": 16.4,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/20_16.40.b7b78aae0718d2aefd6c2d6d7aa7453c.3856774_3967215.webp"
+            },
+            {
+              "id": "med_86c4f83a045b354d15f68b17f644",
+              "position": 21,
+              "timestampSeconds": 17.4,
+              "onScreenTextRegions": [
+                {
+                  "text": "0",
+                  "polygon": [
+                    {
+                      "x": 0.7708333,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.8055556,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.8055556,
+                      "y": 0.7015625
+                    },
+                    {
+                      "x": 0.7708333,
+                      "y": 0.7015625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/21_17.40.b7b78aae0718d2aefd6c2d6d7aa7453c.3967216_3991603.webp"
+            },
+            {
+              "id": "med_7ab39112e29f8ede4c429f93f89c",
+              "position": 22,
+              "timestampSeconds": 17.64,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/22_17.64.b7b78aae0718d2aefd6c2d6d7aa7453c.3991604_4015661.webp"
+            },
+            {
+              "id": "med_80acbc4f6df8164a5bd8eaf3eb00",
+              "position": 23,
+              "timestampSeconds": 18.24,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/23_18.24.b7b78aae0718d2aefd6c2d6d7aa7453c.4015662_4037657.webp"
+            },
+            {
+              "id": "med_6f7e2c3b43d4cb532744338c423e",
+              "position": 24,
+              "timestampSeconds": 18.44,
+              "onScreenTextRegions": [
+                {
+                  "text": "MARGHERITA\nUK 77047\nMAKUM TEAC\nINDIA LTD\nPO. MARGHERITA",
+                  "polygon": [
+                    {
+                      "x": 0.030555556,
+                      "y": 0.66875
+                    },
+                    {
+                      "x": 0.43194443,
+                      "y": 0.66875
+                    },
+                    {
+                      "x": 0.43194443,
+                      "y": 0.80625
+                    },
+                    {
+                      "x": 0.030555556,
+                      "y": 0.80625
+                    }
+                  ]
+                },
+                {
+                  "text": "INDIA LTD\nPO. MAGHERITA\nTINSUKIA\nCASSARD\nR13",
+                  "polygon": [
+                    {
+                      "x": 0.013888889,
+                      "y": 0.7703125
+                    },
+                    {
+                      "x": 0.42083332,
+                      "y": 0.7703125
+                    },
+                    {
+                      "x": 0.42083332,
+                      "y": 0.8421875
+                    },
+                    {
+                      "x": 0.013888889,
+                      "y": 0.8421875
+                    }
+                  ]
+                },
+                {
+                  "text": "(ASSAN",
+                  "polygon": [
+                    {
+                      "x": 0.23888889,
+                      "y": 0.8359375
+                    },
+                    {
+                      "x": 0.3888889,
+                      "y": 0.8359375
+                    },
+                    {
+                      "x": 0.3888889,
+                      "y": 0.859375
+                    },
+                    {
+                      "x": 0.23888889,
+                      "y": 0.859375
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/24_18.44.b7b78aae0718d2aefd6c2d6d7aa7453c.4037658_4096389.webp"
+            },
+            {
+              "id": "med_f91684eadd03d871dd8b7127c9a0",
+              "position": 25,
+              "timestampSeconds": 19.28,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/25_19.28.b7b78aae0718d2aefd6c2d6d7aa7453c.4096390_4187171.webp"
+            },
+            {
+              "id": "med_8e5101a90e6f39eaea62847a5c96",
+              "position": 26,
+              "timestampSeconds": 20.28,
+              "onScreenTextRegions": [
+                {
+                  "text": "JOHNNY DEP",
+                  "polygon": [
+                    {
+                      "x": 0.43472221,
+                      "y": 0.30625
+                    },
+                    {
+                      "x": 0.7291667,
+                      "y": 0.303125
+                    },
+                    {
+                      "x": 0.73055553,
+                      "y": 0.33125
+                    },
+                    {
+                      "x": 0.43472221,
+                      "y": 0.334375
+                    }
+                  ]
+                },
+                {
+                  "text": "EBENE",
+                  "polygon": [
+                    {
+                      "x": 0.2986111,
+                      "y": 0.34765625
+                    },
+                    {
+                      "x": 0.67777777,
+                      "y": 0.33984375
+                    },
+                    {
+                      "x": 0.68472224,
+                      "y": 0.43515626
+                    },
+                    {
+                      "x": 0.30555555,
+                      "y": 0.44296876
+                    }
+                  ]
+                },
+                {
+                  "text": "is",
+                  "polygon": [
+                    {
+                      "x": 0.5875,
+                      "y": 0.3328125
+                    },
+                    {
+                      "x": 0.61388886,
+                      "y": 0.3328125
+                    },
+                    {
+                      "x": 0.61388886,
+                      "y": 0.346875
+                    },
+                    {
+                      "x": 0.5875,
+                      "y": 0.346875
+                    }
+                  ]
+                },
+                {
+                  "text": "IN CINEMAS",
+                  "polygon": [
+                    {
+                      "x": 0.45555556,
+                      "y": 0.44921875
+                    },
+                    {
+                      "x": 0.67777777,
+                      "y": 0.43671876
+                    },
+                    {
+                      "x": 0.68333334,
+                      "y": 0.46484375
+                    },
+                    {
+                      "x": 0.4611111,
+                      "y": 0.47734374
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMBER",
+                  "polygon": [
+                    {
+                      "x": 0.3888889,
+                      "y": 0.471875
+                    },
+                    {
+                      "x": 0.69722223,
+                      "y": 0.453125
+                    },
+                    {
+                      "x": 0.70416665,
+                      "y": 0.49296874
+                    },
+                    {
+                      "x": 0.39722222,
+                      "y": 0.5109375
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/26_20.28.1faecd97bd451d3f5f9256dd49b19233.0_83971.webp"
+            },
+            {
+              "id": "med_2bd74b22df2d3447b5a8a02de351",
+              "position": 27,
+              "timestampSeconds": 20.6,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/27_20.60.1faecd97bd451d3f5f9256dd49b19233.83972_139957.webp"
+            },
+            {
+              "id": "med_e5d9abb48d67b5e239b2399bed7a",
+              "position": 28,
+              "timestampSeconds": 21.28,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/28_21.28.1faecd97bd451d3f5f9256dd49b19233.139958_195301.webp"
+            },
+            {
+              "id": "med_65c6410056bb6f8c4aef54bca8cc",
+              "position": 29,
+              "timestampSeconds": 22,
+              "onScreenTextRegions": [
+                {
+                  "text": "ER",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.359375
+                    },
+                    {
+                      "x": 0.043055557,
+                      "y": 0.359375
+                    },
+                    {
+                      "x": 0.043055557,
+                      "y": 0.38125
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.38125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/29_22.00.1faecd97bd451d3f5f9256dd49b19233.195302_266433.webp"
+            },
+            {
+              "id": "med_db6046c30a82f5641c83423b223d",
+              "position": 30,
+              "timestampSeconds": 22.2,
+              "onScreenTextRegions": [
+                {
+                  "text": "MET",
+                  "polygon": [
+                    {
+                      "x": 0.8125,
+                      "y": 0.64453125
+                    },
+                    {
+                      "x": 0.8486111,
+                      "y": 0.64921874
+                    },
+                    {
+                      "x": 0.84305555,
+                      "y": 0.66015625
+                    },
+                    {
+                      "x": 0.80833334,
+                      "y": 0.65546876
+                    }
+                  ]
+                },
+                {
+                  "text": "1089",
+                  "polygon": [
+                    {
+                      "x": 0.7736111,
+                      "y": 0.65546876
+                    },
+                    {
+                      "x": 0.8680556,
+                      "y": 0.6617187
+                    },
+                    {
+                      "x": 0.86388886,
+                      "y": 0.68359375
+                    },
+                    {
+                      "x": 0.76805556,
+                      "y": 0.6773437
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/30_22.20.1faecd97bd451d3f5f9256dd49b19233.266434_346033.webp"
+            },
+            {
+              "id": "med_8eb5580dc320e18cc393f1182b1e",
+              "position": 31,
+              "timestampSeconds": 23.44,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/31_23.44.1faecd97bd451d3f5f9256dd49b19233.346034_447079.webp"
+            },
+            {
+              "id": "med_54749cf6ab58c02cc3ba38a2f778",
+              "position": 32,
+              "timestampSeconds": 23.84,
+              "onScreenTextRegions": [
+                {
+                  "text": "HI\"",
+                  "polygon": [
+                    {
+                      "x": 0.1625,
+                      "y": 0.42109376
+                    },
+                    {
+                      "x": 0.40694445,
+                      "y": 0.41328126
+                    },
+                    {
+                      "x": 0.4138889,
+                      "y": 0.47265625
+                    },
+                    {
+                      "x": 0.16944444,
+                      "y": 0.48046875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/32_23.84.1faecd97bd451d3f5f9256dd49b19233.447080_487111.webp"
+            },
+            {
+              "id": "med_54413faae97f419b50465f232b51",
+              "position": 33,
+              "timestampSeconds": 24.28,
+              "onScreenTextRegions": [
+                {
+                  "text": "DEPP",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.2375
+                    },
+                    {
+                      "x": 0.07361111,
+                      "y": 0.2375
+                    },
+                    {
+                      "x": 0.07361111,
+                      "y": 0.2609375
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.2609375
+                    }
+                  ]
+                },
+                {
+                  "text": "ZER",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.2765625
+                    },
+                    {
+                      "x": 0.14722222,
+                      "y": 0.2765625
+                    },
+                    {
+                      "x": 0.14722222,
+                      "y": 0.325
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.325
+                    }
+                  ]
+                },
+                {
+                  "text": "R 13",
+                  "polygon": [
+                    {
+                      "x": 0,
+                      "y": 0.3375
+                    },
+                    {
+                      "x": 0.079166666,
+                      "y": 0.3375
+                    },
+                    {
+                      "x": 0.079166666,
+                      "y": 0.3625
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.3625
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/33_24.28.1faecd97bd451d3f5f9256dd49b19233.487112_522429.webp"
+            },
+            {
+              "id": "med_9096afc8428374f4b8e07faf60fe",
+              "position": 34,
+              "timestampSeconds": 24.64,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/34_24.64.1faecd97bd451d3f5f9256dd49b19233.522430_567219.webp"
+            },
+            {
+              "id": "med_02f0b03c94621faeb7b7a11e5090",
+              "position": 35,
+              "timestampSeconds": 25.2,
+              "onScreenTextRegions": [
+                {
+                  "text": "89",
+                  "polygon": [
+                    {
+                      "x": 0.80138886,
+                      "y": 0.6484375
+                    },
+                    {
+                      "x": 0.8611111,
+                      "y": 0.6484375
+                    },
+                    {
+                      "x": 0.8611111,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.80138886,
+                      "y": 0.675
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMB",
+                  "polygon": [
+                    {
+                      "x": 0.60555553,
+                      "y": 0.6609375
+                    },
+                    {
+                      "x": 0.6736111,
+                      "y": 0.6609375
+                    },
+                    {
+                      "x": 0.6736111,
+                      "y": 0.678125
+                    },
+                    {
+                      "x": 0.60555553,
+                      "y": 0.678125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/35_25.20.1faecd97bd451d3f5f9256dd49b19233.567220_658135.webp"
+            },
+            {
+              "id": "med_7340f5d057a453887ec7c0200c07",
+              "position": 36,
+              "timestampSeconds": 25.88,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/36_25.88.1faecd97bd451d3f5f9256dd49b19233.658136_726239.webp"
+            },
+            {
+              "id": "med_a9733a2047ced4630ffce46a23ac",
+              "position": 37,
+              "timestampSeconds": 26.2,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/37_26.20.1faecd97bd451d3f5f9256dd49b19233.726240_828519.webp"
+            },
+            {
+              "id": "med_481c70abf43e403d12d83932baa2",
+              "position": 38,
+              "timestampSeconds": 26.84,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/38_26.84.1faecd97bd451d3f5f9256dd49b19233.828520_882201.webp"
+            },
+            {
+              "id": "med_3879b8de5a0c19085913eb921259",
+              "position": 39,
+              "timestampSeconds": 27.84,
+              "onScreenTextRegions": [
+                {
+                  "text": "JOHNNY DEPP",
+                  "polygon": [
+                    {
+                      "x": 0.50416666,
+                      "y": 0.603125
+                    },
+                    {
+                      "x": 0.7902778,
+                      "y": 0.60625
+                    },
+                    {
+                      "x": 0.7888889,
+                      "y": 0.634375
+                    },
+                    {
+                      "x": 0.50277776,
+                      "y": 0.63125
+                    }
+                  ]
+                },
+                {
+                  "text": "IS",
+                  "polygon": [
+                    {
+                      "x": 0.6388889,
+                      "y": 0.634375
+                    },
+                    {
+                      "x": 0.66805553,
+                      "y": 0.634375
+                    },
+                    {
+                      "x": 0.66805553,
+                      "y": 0.65
+                    },
+                    {
+                      "x": 0.6388889,
+                      "y": 0.65
+                    }
+                  ]
+                },
+                {
+                  "text": "EBENEZER",
+                  "polygon": [
+                    {
+                      "x": 0.4,
+                      "y": 0.64765626
+                    },
+                    {
+                      "x": 0.8902778,
+                      "y": 0.6539062
+                    },
+                    {
+                      "x": 0.88611114,
+                      "y": 0.74609375
+                    },
+                    {
+                      "x": 0.39722222,
+                      "y": 0.7398437
+                    }
+                  ]
+                },
+                {
+                  "text": "IN CINEMAS",
+                  "polygon": [
+                    {
+                      "x": 0.5555556,
+                      "y": 0.7546875
+                    },
+                    {
+                      "x": 0.73333335,
+                      "y": 0.75
+                    },
+                    {
+                      "x": 0.7361111,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.55833334,
+                      "y": 0.7796875
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMBER 13",
+                  "polygon": [
+                    {
+                      "x": 0.48194444,
+                      "y": 0.7765625
+                    },
+                    {
+                      "x": 0.80277777,
+                      "y": 0.7734375
+                    },
+                    {
+                      "x": 0.8041667,
+                      "y": 0.809375
+                    },
+                    {
+                      "x": 0.48333332,
+                      "y": 0.8125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/39_27.84.1faecd97bd451d3f5f9256dd49b19233.882202_911647.webp"
+            },
+            {
+              "id": "med_6b285a80126e0314a2363525415c",
+              "position": 40,
+              "timestampSeconds": 28.04,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/40_28.04.1faecd97bd451d3f5f9256dd49b19233.911648_1005675.webp"
+            },
+            {
+              "id": "med_00f3879e379fa59d82ce9142b043",
+              "position": 41,
+              "timestampSeconds": 28.64,
+              "onScreenTextRegions": [
+                {
+                  "text": "SONY",
+                  "polygon": [
+                    {
+                      "x": 0.7888889,
+                      "y": 0.42421874
+                    },
+                    {
+                      "x": 0.8277778,
+                      "y": 0.42421874
+                    },
+                    {
+                      "x": 0.8277778,
+                      "y": 0.48046875
+                    },
+                    {
+                      "x": 0.7888889,
+                      "y": 0.48046875
+                    }
+                  ]
+                },
+                {
+                  "text": "NO",
+                  "polygon": [
+                    {
+                      "x": 0.23333333,
+                      "y": 0.565625
+                    },
+                    {
+                      "x": 0.26666668,
+                      "y": 0.565625
+                    },
+                    {
+                      "x": 0.26666668,
+                      "y": 0.578125
+                    },
+                    {
+                      "x": 0.23333333,
+                      "y": 0.578125
+                    }
+                  ]
+                },
+                {
+                  "text": "700",
+                  "polygon": [
+                    {
+                      "x": 0.22638889,
+                      "y": 0.86640626
+                    },
+                    {
+                      "x": 0.25138888,
+                      "y": 0.88984376
+                    },
+                    {
+                      "x": 0.23194444,
+                      "y": 0.8960937
+                    },
+                    {
+                      "x": 0.20694445,
+                      "y": 0.871875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/41_28.64.1faecd97bd451d3f5f9256dd49b19233.1005676_1050645.webp"
+            },
+            {
+              "id": "med_117f9aec3fc986493c3f8f6785a3",
+              "position": 42,
+              "timestampSeconds": 29.48,
+              "onScreenTextRegions": [
+                {
+                  "text": "国啤牌",
+                  "polygon": [
+                    {
+                      "x": 0.3861111,
+                      "y": 0.2265625
+                    },
+                    {
+                      "x": 0.4652778,
+                      "y": 0.2265625
+                    },
+                    {
+                      "x": 0.4652778,
+                      "y": 0.4203125
+                    },
+                    {
+                      "x": 0.3861111,
+                      "y": 0.4203125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/42_29.48.1faecd97bd451d3f5f9256dd49b19233.1050646_1101069.webp"
+            },
+            {
+              "id": "med_4ba8f5a83a9ae62bce45ac1ee891",
+              "position": 43,
+              "timestampSeconds": 29.8,
+              "onScreenTextRegions": [
+                {
+                  "text": "OHNNY DEP",
+                  "polygon": [
+                    {
+                      "x": 0.35555556,
+                      "y": 0.4203125
+                    },
+                    {
+                      "x": 0.6375,
+                      "y": 0.425
+                    },
+                    {
+                      "x": 0.63611114,
+                      "y": 0.446875
+                    },
+                    {
+                      "x": 0.35416666,
+                      "y": 0.4421875
+                    }
+                  ]
+                },
+                {
+                  "text": "EBENE2",
+                  "polygon": [
+                    {
+                      "x": 0.21527778,
+                      "y": 0.44765624
+                    },
+                    {
+                      "x": 0.6180556,
+                      "y": 0.4578125
+                    },
+                    {
+                      "x": 0.6125,
+                      "y": 0.5328125
+                    },
+                    {
+                      "x": 0.20833333,
+                      "y": 0.52265626
+                    }
+                  ]
+                },
+                {
+                  "text": "T CINEMA",
+                  "polygon": [
+                    {
+                      "x": 0.37083334,
+                      "y": 0.53046876
+                    },
+                    {
+                      "x": 0.56666666,
+                      "y": 0.53828126
+                    },
+                    {
+                      "x": 0.5638889,
+                      "y": 0.56171876
+                    },
+                    {
+                      "x": 0.36805555,
+                      "y": 0.55390626
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMBF",
+                  "polygon": [
+                    {
+                      "x": 0.29444444,
+                      "y": 0.5515625
+                    },
+                    {
+                      "x": 0.5694444,
+                      "y": 0.55625
+                    },
+                    {
+                      "x": 0.56666666,
+                      "y": 0.584375
+                    },
+                    {
+                      "x": 0.29166666,
+                      "y": 0.5796875
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/43_29.80.1faecd97bd451d3f5f9256dd49b19233.1101070_1196453.webp"
+            },
+            {
+              "id": "med_cfb0db39eeee4418519eb5054fbf",
+              "position": 44,
+              "timestampSeconds": 30.68,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/44_30.68.1faecd97bd451d3f5f9256dd49b19233.1196454_1225991.webp"
+            },
+            {
+              "id": "med_b9f6a81812359578f98154cec76c",
+              "position": 45,
+              "timestampSeconds": 31.04,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/45_31.04.1faecd97bd451d3f5f9256dd49b19233.1225992_1262385.webp"
+            },
+            {
+              "id": "med_9757d66d73c1ed776ed1766f3592",
+              "position": 46,
+              "timestampSeconds": 31.88,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/46_31.88.1faecd97bd451d3f5f9256dd49b19233.1262386_1296451.webp"
+            },
+            {
+              "id": "med_2836a69360ffee914d222033d4bf",
+              "position": 47,
+              "timestampSeconds": 32.2,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/47_32.20.1faecd97bd451d3f5f9256dd49b19233.1296452_1343157.webp"
+            },
+            {
+              "id": "med_2761a5ecfce6e0e98f725c708a22",
+              "position": 48,
+              "timestampSeconds": 32.68,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/48_32.68.1faecd97bd451d3f5f9256dd49b19233.1343158_1367177.webp"
+            },
+            {
+              "id": "med_f61b64bf7fd7f7374d53996cc87b",
+              "position": 49,
+              "timestampSeconds": 33.6,
+              "onScreenTextRegions": [
+                {
+                  "text": "JOHNNY DEPP",
+                  "polygon": [
+                    {
+                      "x": 0.43194443,
+                      "y": 0.496875
+                    },
+                    {
+                      "x": 0.73194444,
+                      "y": 0.490625
+                    },
+                    {
+                      "x": 0.73333335,
+                      "y": 0.5125
+                    },
+                    {
+                      "x": 0.43333334,
+                      "y": 0.51875
+                    }
+                  ]
+                },
+                {
+                  "text": "EBENEZER",
+                  "polygon": [
+                    {
+                      "x": 0.32916668,
+                      "y": 0.53125
+                    },
+                    {
+                      "x": 0.8333333,
+                      "y": 0.5265625
+                    },
+                    {
+                      "x": 0.8361111,
+                      "y": 0.5953125
+                    },
+                    {
+                      "x": 0.33194444,
+                      "y": 0.6
+                    }
+                  ]
+                },
+                {
+                  "text": "IN CINEMAS",
+                  "polygon": [
+                    {
+                      "x": 0.4861111,
+                      "y": 0.6046875
+                    },
+                    {
+                      "x": 0.6722222,
+                      "y": 0.6015625
+                    },
+                    {
+                      "x": 0.6736111,
+                      "y": 0.6203125
+                    },
+                    {
+                      "x": 0.4861111,
+                      "y": 0.6234375
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMBER 13",
+                  "polygon": [
+                    {
+                      "x": 0.40833333,
+                      "y": 0.621875
+                    },
+                    {
+                      "x": 0.7486111,
+                      "y": 0.615625
+                    },
+                    {
+                      "x": 0.7513889,
+                      "y": 0.64375
+                    },
+                    {
+                      "x": 0.4097222,
+                      "y": 0.65
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/49_33.60.1faecd97bd451d3f5f9256dd49b19233.1367178_1411779.webp"
+            },
+            {
+              "id": "med_b85f84e5d1be4467c50faf4f8740",
+              "position": 50,
+              "timestampSeconds": 34,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/50_34.00.1faecd97bd451d3f5f9256dd49b19233.1411780_1427867.webp"
+            },
+            {
+              "id": "med_5e726dafe3120a99dde8f04d68f9",
+              "position": 51,
+              "timestampSeconds": 35.2,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/51_35.20.1faecd97bd451d3f5f9256dd49b19233.1427868_1450749.webp"
+            },
+            {
+              "id": "med_2765c22de521304d60ff6fc57459",
+              "position": 52,
+              "timestampSeconds": 39.84,
+              "onScreenTextRegions": [
+                {
+                  "text": "EBENEZER",
+                  "polygon": [
+                    {
+                      "x": 0.14166667,
+                      "y": 0.42734376
+                    },
+                    {
+                      "x": 0.8680556,
+                      "y": 0.43515626
+                    },
+                    {
+                      "x": 0.86388886,
+                      "y": 0.5367187
+                    },
+                    {
+                      "x": 0.1388889,
+                      "y": 0.5289062
+                    }
+                  ]
+                },
+                {
+                  "text": "ONLY IN CINEMAS",
+                  "polygon": [
+                    {
+                      "x": 0.24444444,
+                      "y": 0.5421875
+                    },
+                    {
+                      "x": 0.75555557,
+                      "y": 0.5421875
+                    },
+                    {
+                      "x": 0.75555557,
+                      "y": 0.56875
+                    },
+                    {
+                      "x": 0.24444444,
+                      "y": 0.56875
+                    }
+                  ]
+                },
+                {
+                  "text": "NOVEMBER I3",
+                  "polygon": [
+                    {
+                      "x": 0.22222222,
+                      "y": 0.5703125
+                    },
+                    {
+                      "x": 0.7777778,
+                      "y": 0.5703125
+                    },
+                    {
+                      "x": 0.7777778,
+                      "y": 0.6078125
+                    },
+                    {
+                      "x": 0.22222222,
+                      "y": 0.6078125
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/Ty8QcMKjdEs/52_39.84.1faecd97bd451d3f5f9256dd49b19233.1450750_1458345.webp"
+            }
+          ],
+          "transcript": "*Dramatic music* Where's Christmas? I'm back!",
+          "onScreenText": [
+            "A",
+            "HarGy Vorces",
+            "Saint Thomas",
+            "JOHNNY DEPP",
+            "EBENEZER",
+            "IN CINEMAS",
+            "NOVEMBER 13",
+            "NNY",
+            "EB NE ER",
+            "Is",
+            "JEZ R",
+            "om:oima",
+            "JOHNNY WILSON\nEBENEZ\nIN CINEMA\nNOVEMBER",
+            "JOBNR T B29",
+            "FRENEZER",
+            "NOVEMRC",
+            "DEPP",
+            "ZER",
+            "AS",
+            "ER 13",
+            "0",
+            "MARGHERITA\nUK 77047\nMAKUM TEAC\nINDIA LTD\nPO. MARGHERITA",
+            "INDIA LTD\nPO. MAGHERITA\nTINSUKIA\nCASSARD\nR13",
+            "(ASSAN",
+            "JOHNNY DEP",
+            "EBENE",
+            "is",
+            "NOVEMBER",
+            "ER",
+            "MET",
+            "1089",
+            "HI\"",
+            "R 13",
+            "89",
+            "NOVEMB",
+            "IS",
+            "SONY",
+            "NO",
+            "700",
+            "国啤牌",
+            "OHNNY DEP",
+            "EBENE2",
+            "T CINEMA",
+            "NOVEMBF",
+            "ONLY IN CINEMAS",
+            "NOVEMBER I3"
+          ]
+        }
+      ]
+    }
+  ]
+}

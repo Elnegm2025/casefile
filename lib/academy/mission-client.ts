@@ -6,7 +6,7 @@ export const theoryLimit = 160;
 export const observationLimit = 500;
 
 type RequestResult<T> = { ok: true; data: T } | { ok: false; error: LensError };
-const kinds: readonly LensError["kind"][] = ["quota", "timeout", "upstream", "invalid"];
+const kinds: readonly LensError["kind"][] = ["quota", "timeout", "upstream", "invalid", "offline"];
 const outcomes: readonly DeductionResult["outcome"][] = ["full", "partial-no-evidence", "wrong-with-relevant-evidence", "wrong"];
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -35,7 +35,7 @@ function isBrief(value: unknown): value is MissionBrief {
 function isSearch(value: unknown): value is LensSearchResponse {
   return object(value) && typeof value.query === "string" && (value.mode === "text" || value.mode === "visual") &&
     ((value.source === "live" && (value.creditsEstimated === undefined || typeof value.creditsEstimated === "boolean")) ||
-      (value.source === "cache" && typeof value.cachedAt === "string")) &&
+      (value.source === "cache" && typeof value.cachedAt === "string" && (value.replay === undefined || value.replay === true))) &&
     typeof value.creditsCharged === "number" && typeof value.remainingQuota === "number" &&
     Array.isArray(value.results) && value.results.every(isEvidence);
 }

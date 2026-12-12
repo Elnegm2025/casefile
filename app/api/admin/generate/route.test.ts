@@ -12,6 +12,7 @@ vi.mock("../../../../lib/oriane/client", () => ({ Oriane: class {
   searchUsage = { reportedCredits: 164, reservedCredits: 164, requestIds: ["request-id"] };
 } }));
 vi.mock("../../../../lib/store/blob", () => ({ BlobCaseStore: class {
+  list = mocks.list;
   listForGeneration = mocks.list;
   reserveGenerationCredits = mocks.reserve;
   putIfNew = mocks.put;
@@ -30,6 +31,7 @@ describe("admin generation", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     vi.stubEnv("CASEFILE_ADMIN_TOKEN", "test-admin");
+    vi.stubEnv("CASEFILE_ORIANE_MODE", "live");
     mocks.list.mockResolvedValue([]);
   });
   afterEach(() => vi.unstubAllEnvs());
@@ -65,5 +67,14 @@ describe("admin generation", () => {
       usage: { reportedCredits: 164, reservedCredits: 164, requestIds: ["request-id"] },
     }]);
     expect(mocks.put).toHaveBeenCalledWith({ id: "validated", answer: "server-only answer" });
+  });
+
+  it("dry-runs recorded generation without mutating Blob or its quota ledger", async () => {
+    vi.stubEnv("CASEFILE_ORIANE_MODE", "replay");
+    mocks.generate.mockResolvedValue({ id: "reviewed" });
+    const response = await POST(request("Bearer test-admin"));
+    expect(await response.json()).toMatchObject({ state: "ready", caseId: "reviewed", replay: true });
+    expect(mocks.reserve).not.toHaveBeenCalled();
+    expect(mocks.put).not.toHaveBeenCalled();
   });
 });

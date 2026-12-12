@@ -1,0 +1,989 @@
+{
+  "requestId": "req_svn0R2pvJC2M7GR4jXajekrbdvu7",
+  "results": [
+    {
+      "id": "cnt_70e8a97e670a69e31fabf292aacf",
+      "platform": "youtube",
+      "platformId": "WciyouB1n6o",
+      "platformType": "video",
+      "profileHandle": "weckmethod",
+      "title": "Rope Flow | Flow Rope Dragon Roll® Tutorial | David Weck's Athletic Timing | WeckMethod",
+      "caption": "Learn the Dragon Roll® with David Weck in this rope flow tutorial focused on athletic timing, ground loading and full-body coordination. Start with the RMT® Rope drag-and-flip pattern, then explore how the ProPulse® Power Vest adds sound and physical feedback to the movement.\n\nDavid breaks down on-beat timing, contrasts it with jumping rope, and demonstrates the athletic switch. Watch how his hands, body and feet work together, then see how he combines the rope and vest to practice the rhythm of landing, loading and launching.\n\nYou’ll also hear how David uses low-effort rope training as productive recovery between strength and power sets, plus his coaching example of timing-gate sprint work with the vest.\n\nTRAIN WITH THE TOOLS\n\nRMT® Rope:\nhttps://www.weckmethod.com/products/rmt-rope-rope-training-rope-workout\n\nProPulse® Power Vest:\nhttps://www.weckmethod.com/products/weighted-vest-for-everyone-plyometric-weighted-vest-propulse\n\nCHAPTERS\n\n00:00 Dragon Roll® rope flow tutorial\n00:10 Learn the drag-and-flip pattern\n00:35 On-beat timing and ground loading\n01:00 Dragon Roll® vs. jump rope timing\n01:20 Add the athletic switch\n01:49 Rope training between strength sets\n02:19 Coordinate your hands, body and feet\n02:44 ProPulse® Power Vest feedback\n03:02 How the spring-loaded cartridges work\n03:23 Landing, loading and launching\n03:49 David’s timing-gate sprint example\n04:31 Combine the RMT® Rope and Power Vest\n05:11 Productive recovery with rope flow\n05:34 Why the Dragon Roll® looks like jumping rope\n\nWhich cue helps you connect the timing: the rope, foot contact or Power Vest feedback? Tell us in the comments, and subscribe to WeckMethod for more movement tutorials.\n\nDavid’s force-plate and sprint examples describe his coaching observations; individual responses vary.\n\n#RopeFlow #DragonRoll #WeckMethod\n\nDiscover more about WeckMethod:\nhttps://www.weckmethod.com?utm_source=youtube&utm_medium=description&utm_campaign=rmt_core\n\nSubscribe to WeckMethod: \nhttp://www.youtube.com/subscription_center?add_user=WeckMethod \n\nConnect with us on:\nInstagram - https://www.instagram.com/weckmethod/\nFacebook - http://www.facebook.com/WeckMethod\nTwitter - http://www.twitter.com/WeckMethod",
+      "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/WciyouB1n6o/thumbnail.webp",
+      "publishedAt": "2026-10-09T07:00:04.000Z",
+      "viewsCount": 6713,
+      "format": "video",
+      "media": [
+        {
+          "type": "video",
+          "duration": 366,
+          "caption": null,
+          "frames": [
+            {
+              "id": "med_6815625979ae3d92c24c777d5305",
+              "position": 1,
+              "timestampSeconds": 1.29,
+              "onScreenTextRegions": [
+                {
+                  "text": "DRAGON ROLL® GROUND LOADING • ATHLETIC TIMING",
+                  "polygon": [
+                    {
+                      "x": 0.0453125,
+                      "y": 0.7152778
+                    },
+                    {
+                      "x": 0.4171875,
+                      "y": 0.7152778
+                    },
+                    {
+                      "x": 0.4171875,
+                      "y": 0.82916665
+                    },
+                    {
+                      "x": 0.0453125,
+                      "y": 0.82916665
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/1_1.29.0da3c7f128521610db1cb8fff7cef2ea.3220378_3288979.webp"
+            },
+            {
+              "id": "med_a1eabf4d0f00f39e37490d3cf88f",
+              "position": 2,
+              "timestampSeconds": 7.51,
+              "onScreenTextRegions": [
+                {
+                  "text": "@",
+                  "polygon": [
+                    {
+                      "x": 0.58984375,
+                      "y": 0.2777778
+                    },
+                    {
+                      "x": 0.6125,
+                      "y": 0.2777778
+                    },
+                    {
+                      "x": 0.6125,
+                      "y": 0.32083333
+                    },
+                    {
+                      "x": 0.58984375,
+                      "y": 0.32083333
+                    }
+                  ]
+                },
+                {
+                  "text": "DAVID WECK\nWECKMETHOD FOUNDER",
+                  "polygon": [
+                    {
+                      "x": 0.0390625,
+                      "y": 0.76666665
+                    },
+                    {
+                      "x": 0.228125,
+                      "y": 0.76666665
+                    },
+                    {
+                      "x": 0.228125,
+                      "y": 0.85833335
+                    },
+                    {
+                      "x": 0.0390625,
+                      "y": 0.85833335
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/2_7.51.0da3c7f128521610db1cb8fff7cef2ea.3288980_3360115.webp"
+            },
+            {
+              "id": "med_84d4a2869beabab852c9b3bb47de",
+              "position": 3,
+              "timestampSeconds": 13.89,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKMETHOD",
+                  "polygon": [
+                    {
+                      "x": 0.2078125,
+                      "y": 0.25555557
+                    },
+                    {
+                      "x": 0.565625,
+                      "y": 0.25555557
+                    },
+                    {
+                      "x": 0.565625,
+                      "y": 0.4375
+                    },
+                    {
+                      "x": 0.2078125,
+                      "y": 0.4375
+                    }
+                  ]
+                },
+                {
+                  "text": "$",
+                  "polygon": [
+                    {
+                      "x": 0.484375,
+                      "y": 0.4027778
+                    },
+                    {
+                      "x": 0.496875,
+                      "y": 0.4027778
+                    },
+                    {
+                      "x": 0.496875,
+                      "y": 0.43472221
+                    },
+                    {
+                      "x": 0.484375,
+                      "y": 0.43472221
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/3_13.89.0da3c7f128521610db1cb8fff7cef2ea.3360116_3412021.webp"
+            },
+            {
+              "id": "med_a7ce436225af0bbff6bfa59f0765",
+              "position": 4,
+              "timestampSeconds": 21.27,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/4_21.27.0da3c7f128521610db1cb8fff7cef2ea.3412022_3444523.webp"
+            },
+            {
+              "id": "med_3950b19aa6e7fcbb33ce7aedcfa5",
+              "position": 5,
+              "timestampSeconds": 29.82,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/5_29.82.0da3c7f128521610db1cb8fff7cef2ea.3444524_3476053.webp"
+            },
+            {
+              "id": "med_06a9bd4e4bf2de4a74c19d73d48a",
+              "position": 6,
+              "timestampSeconds": 50.13,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKM",
+                  "polygon": [
+                    {
+                      "x": 0.228125,
+                      "y": 0.24861111
+                    },
+                    {
+                      "x": 0.3671875,
+                      "y": 0.35277778
+                    },
+                    {
+                      "x": 0.3484375,
+                      "y": 0.4375
+                    },
+                    {
+                      "x": 0.20859376,
+                      "y": 0.33333334
+                    }
+                  ]
+                },
+                {
+                  "text": "HOD",
+                  "polygon": [
+                    {
+                      "x": 0.390625,
+                      "y": 0.3472222
+                    },
+                    {
+                      "x": 0.4703125,
+                      "y": 0.28055555
+                    },
+                    {
+                      "x": 0.4828125,
+                      "y": 0.33194444
+                    },
+                    {
+                      "x": 0.403125,
+                      "y": 0.3986111
+                    }
+                  ]
+                },
+                {
+                  "text": "+",
+                  "polygon": [
+                    {
+                      "x": 0.6,
+                      "y": 0.3402778
+                    },
+                    {
+                      "x": 0.6140625,
+                      "y": 0.3402778
+                    },
+                    {
+                      "x": 0.6140625,
+                      "y": 0.37222221
+                    },
+                    {
+                      "x": 0.6,
+                      "y": 0.37222221
+                    }
+                  ]
+                },
+                {
+                  "text": "ON-BEAT HANDS • BODY • FEET LAND TOGETHER",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.3203125,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.3203125,
+                      "y": 0.86388886
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.86388886
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/6_50.13.0da3c7f128521610db1cb8fff7cef2ea.3476054_3527033.webp"
+            },
+            {
+              "id": "med_10da15f14d198d911233d40f98e0",
+              "position": 7,
+              "timestampSeconds": 76.2,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKM",
+                  "polygon": [
+                    {
+                      "x": 0.2265625,
+                      "y": 0.25833333
+                    },
+                    {
+                      "x": 0.3640625,
+                      "y": 0.3638889
+                    },
+                    {
+                      "x": 0.346875,
+                      "y": 0.4375
+                    },
+                    {
+                      "x": 0.209375,
+                      "y": 0.33194444
+                    }
+                  ]
+                },
+                {
+                  "text": "SYNCOPATED HANDS DOWN • FEET UP",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.2140625,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.2140625,
+                      "y": 0.86388886
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.86388886
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/7_76.20.0da3c7f128521610db1cb8fff7cef2ea.3527034_3576285.webp"
+            },
+            {
+              "id": "med_488e106c124abfbe45d325c1aa8a",
+              "position": 8,
+              "timestampSeconds": 86.29,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKMETHOD",
+                  "polygon": [
+                    {
+                      "x": 0.8625,
+                      "y": 0
+                    },
+                    {
+                      "x": 1,
+                      "y": 0
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.2638889
+                    },
+                    {
+                      "x": 0.8625,
+                      "y": 0.2638889
+                    }
+                  ]
+                },
+                {
+                  "text": "21",
+                  "polygon": [
+                    {
+                      "x": 0.5828125,
+                      "y": 0.12222222
+                    },
+                    {
+                      "x": 0.596875,
+                      "y": 0.12222222
+                    },
+                    {
+                      "x": 0.596875,
+                      "y": 0.13611111
+                    },
+                    {
+                      "x": 0.5828125,
+                      "y": 0.13611111
+                    }
+                  ]
+                },
+                {
+                  "text": "$",
+                  "polygon": [
+                    {
+                      "x": 0.509375,
+                      "y": 0.40833333
+                    },
+                    {
+                      "x": 0.53828126,
+                      "y": 0.40833333
+                    },
+                    {
+                      "x": 0.53828126,
+                      "y": 0.475
+                    },
+                    {
+                      "x": 0.509375,
+                      "y": 0.475
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/8_86.29.0da3c7f128521610db1cb8fff7cef2ea.3576286_3605287.webp"
+            },
+            {
+              "id": "med_cdc00b55f54dffa3e58ee8916054",
+              "position": 9,
+              "timestampSeconds": 89.09,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/9_89.09.0da3c7f128521610db1cb8fff7cef2ea.3605288_3634939.webp"
+            },
+            {
+              "id": "med_62d52b108e725aa263689bed0281",
+              "position": 10,
+              "timestampSeconds": 94.59,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKM",
+                  "polygon": [
+                    {
+                      "x": 0.225,
+                      "y": 0.25555557
+                    },
+                    {
+                      "x": 0.3671875,
+                      "y": 0.35555556
+                    },
+                    {
+                      "x": 0.34921876,
+                      "y": 0.44027779
+                    },
+                    {
+                      "x": 0.20703125,
+                      "y": 0.3402778
+                    }
+                  ]
+                },
+                {
+                  "text": "HOD",
+                  "polygon": [
+                    {
+                      "x": 0.40390626,
+                      "y": 0.3402778
+                    },
+                    {
+                      "x": 0.4828125,
+                      "y": 0.26805556
+                    },
+                    {
+                      "x": 0.4984375,
+                      "y": 0.32222223
+                    },
+                    {
+                      "x": 0.41875,
+                      "y": 0.39444444
+                    }
+                  ]
+                },
+                {
+                  "text": "2",
+                  "polygon": [
+                    {
+                      "x": 0.5828125,
+                      "y": 0.27222222
+                    },
+                    {
+                      "x": 0.603125,
+                      "y": 0.29305556
+                    },
+                    {
+                      "x": 0.596875,
+                      "y": 0.31527779
+                    },
+                    {
+                      "x": 0.5765625,
+                      "y": 0.29444444
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/10_94.59.0da3c7f128521610db1cb8fff7cef2ea.3634940_3684183.webp"
+            },
+            {
+              "id": "med_1672a1672a448e09746ee4713ab8",
+              "position": 11,
+              "timestampSeconds": 124.46,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/11_124.46.0da3c7f128521610db1cb8fff7cef2ea.3684184_3741017.webp"
+            },
+            {
+              "id": "med_c0be15e0c44afe89864fe64e9be8",
+              "position": 12,
+              "timestampSeconds": 127.96,
+              "onScreenTextRegions": [],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/12_127.96.0da3c7f128521610db1cb8fff7cef2ea.3741018_3798173.webp"
+            },
+            {
+              "id": "med_0ed68e9348c7cd98741f1f0c6644",
+              "position": 13,
+              "timestampSeconds": 192.65,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECK",
+                  "polygon": [
+                    {
+                      "x": 0.7203125,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.90703124,
+                      "y": 0.12222222
+                    },
+                    {
+                      "x": 0.88359374,
+                      "y": 0.23055555
+                    },
+                    {
+                      "x": 0.696875,
+                      "y": 0.097222224
+                    }
+                  ]
+                },
+                {
+                  "text": "5",
+                  "polygon": [
+                    {
+                      "x": 0.5296875,
+                      "y": 0.1625
+                    },
+                    {
+                      "x": 0.5453125,
+                      "y": 0.1625
+                    },
+                    {
+                      "x": 0.5453125,
+                      "y": 0.19027779
+                    },
+                    {
+                      "x": 0.5296875,
+                      "y": 0.19027779
+                    }
+                  ]
+                },
+                {
+                  "text": "WECKMETH",
+                  "polygon": [
+                    {
+                      "x": 0.86328125,
+                      "y": 0.19583334
+                    },
+                    {
+                      "x": 0.94609374,
+                      "y": 0.22083333
+                    },
+                    {
+                      "x": 0.940625,
+                      "y": 0.275
+                    },
+                    {
+                      "x": 0.8578125,
+                      "y": 0.25
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/13_192.65.0da3c7f128521610db1cb8fff7cef2ea.3798174_3831167.webp"
+            },
+            {
+              "id": "med_7e95826d2ea085e7d0dff9e3f0f4",
+              "position": 14,
+              "timestampSeconds": 196.36,
+              "onScreenTextRegions": [
+                {
+                  "text": "EC",
+                  "polygon": [
+                    {
+                      "x": 0.93125,
+                      "y": 0
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.047222223
+                    },
+                    {
+                      "x": 0.990625,
+                      "y": 0.14166667
+                    },
+                    {
+                      "x": 0.9125,
+                      "y": 0.09166667
+                    }
+                  ]
+                },
+                {
+                  "text": "PROPULSE",
+                  "polygon": [
+                    {
+                      "x": 0.50625,
+                      "y": 0.41944444
+                    },
+                    {
+                      "x": 0.5492188,
+                      "y": 0.43055555
+                    },
+                    {
+                      "x": 0.54609376,
+                      "y": 0.46388888
+                    },
+                    {
+                      "x": 0.50390625,
+                      "y": 0.45277777
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/14_196.36.0da3c7f128521610db1cb8fff7cef2ea.3831168_3861911.webp"
+            },
+            {
+              "id": "med_73029dd848d09464d2fe4fd9319b",
+              "position": 15,
+              "timestampSeconds": 272.81,
+              "onScreenTextRegions": [
+                {
+                  "text": "ROPE + VEST",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.203125,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.203125,
+                      "y": 0.81527776
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.81527776
+                    }
+                  ]
+                },
+                {
+                  "text": "INTEGRATE TIMING UNDER LOAD",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.8347222
+                    },
+                    {
+                      "x": 0.2734375,
+                      "y": 0.8347222
+                    },
+                    {
+                      "x": 0.2734375,
+                      "y": 0.86388886
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.86388886
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/15_272.81.0da3c7f128521610db1cb8fff7cef2ea.3861912_3894293.webp"
+            },
+            {
+              "id": "med_f29d9e0dd34b7fc8c066d8904a29",
+              "position": 16,
+              "timestampSeconds": 273.23,
+              "onScreenTextRegions": [
+                {
+                  "text": "GSI",
+                  "polygon": [
+                    {
+                      "x": 0.52421874,
+                      "y": 0.34166667
+                    },
+                    {
+                      "x": 0.540625,
+                      "y": 0.34861112
+                    },
+                    {
+                      "x": 0.52734375,
+                      "y": 0.4513889
+                    },
+                    {
+                      "x": 0.5109375,
+                      "y": 0.44444445
+                    }
+                  ]
+                },
+                {
+                  "text": "ROPE + VEST",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.203125,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.203125,
+                      "y": 0.81527776
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.81527776
+                    }
+                  ]
+                },
+                {
+                  "text": "INTEGRATE TIMING UNDER LOAD",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.8347222
+                    },
+                    {
+                      "x": 0.2734375,
+                      "y": 0.8347222
+                    },
+                    {
+                      "x": 0.2734375,
+                      "y": 0.86388886
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.86388886
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/16_273.23.0da3c7f128521610db1cb8fff7cef2ea.3894294_3927177.webp"
+            },
+            {
+              "id": "med_92399a0f80155dec20f27ceccbd6",
+              "position": 17,
+              "timestampSeconds": 315.23,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKM",
+                  "polygon": [
+                    {
+                      "x": 0.2265625,
+                      "y": 0.25277779
+                    },
+                    {
+                      "x": 0.3671875,
+                      "y": 0.35555556
+                    },
+                    {
+                      "x": 0.3484375,
+                      "y": 0.44166666
+                    },
+                    {
+                      "x": 0.2078125,
+                      "y": 0.3375
+                    }
+                  ]
+                },
+                {
+                  "text": "HO",
+                  "polygon": [
+                    {
+                      "x": 0.3890625,
+                      "y": 0.3472222
+                    },
+                    {
+                      "x": 0.44765624,
+                      "y": 0.3
+                    },
+                    {
+                      "x": 0.4609375,
+                      "y": 0.35277778
+                    },
+                    {
+                      "x": 0.40234375,
+                      "y": 0.40138888
+                    }
+                  ]
+                },
+                {
+                  "text": "PRODUCTIVE RECOVERY KEEP THE TIMING • LIMIT FATIGUE",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.34375,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.34375,
+                      "y": 0.86388886
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.86388886
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/17_315.23.0da3c7f128521610db1cb8fff7cef2ea.3927178_3975659.webp"
+            },
+            {
+              "id": "med_87a50439cd0be676f80b0a40cf51",
+              "position": 18,
+              "timestampSeconds": 318.69,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKMETHOL",
+                  "polygon": [
+                    {
+                      "x": 0.203125,
+                      "y": 0.24444444
+                    },
+                    {
+                      "x": 0.559375,
+                      "y": 0.24444444
+                    },
+                    {
+                      "x": 0.559375,
+                      "y": 0.4486111
+                    },
+                    {
+                      "x": 0.203125,
+                      "y": 0.4486111
+                    }
+                  ]
+                },
+                {
+                  "text": "PRODUCTIVE RECOVERY KEEP THE TIMING • LIMIT FATIGUE",
+                  "polygon": [
+                    {
+                      "x": 0.040625,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.34375,
+                      "y": 0.775
+                    },
+                    {
+                      "x": 0.34375,
+                      "y": 0.86388886
+                    },
+                    {
+                      "x": 0.040625,
+                      "y": 0.86388886
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/18_318.69.0da3c7f128521610db1cb8fff7cef2ea.3975660_4025177.webp"
+            },
+            {
+              "id": "med_6b278e7b5b2653c86019b795dc94",
+              "position": 19,
+              "timestampSeconds": 337.84,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECKMY",
+                  "polygon": [
+                    {
+                      "x": 0.8640625,
+                      "y": 0.2013889
+                    },
+                    {
+                      "x": 0.9242188,
+                      "y": 0.24583334
+                    },
+                    {
+                      "x": 0.91796875,
+                      "y": 0.2736111
+                    },
+                    {
+                      "x": 0.8578125,
+                      "y": 0.22916667
+                    }
+                  ]
+                },
+                {
+                  "text": "⬅",
+                  "polygon": [
+                    {
+                      "x": 0.4296875,
+                      "y": 0.31527779
+                    },
+                    {
+                      "x": 0.4484375,
+                      "y": 0.31527779
+                    },
+                    {
+                      "x": 0.4484375,
+                      "y": 0.37222221
+                    },
+                    {
+                      "x": 0.4296875,
+                      "y": 0.37222221
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/19_337.84.0da3c7f128521610db1cb8fff7cef2ea.4025178_4056627.webp"
+            },
+            {
+              "id": "med_eb25d78d1fc8bea3c27f6b79369d",
+              "position": 20,
+              "timestampSeconds": 340.3,
+              "onScreenTextRegions": [
+                {
+                  "text": "WECK",
+                  "polygon": [
+                    {
+                      "x": 0.6703125,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.8296875,
+                      "y": 0.12083333
+                    },
+                    {
+                      "x": 0.8015625,
+                      "y": 0.23055555
+                    },
+                    {
+                      "x": 0.6421875,
+                      "y": 0.094444446
+                    }
+                  ]
+                },
+                {
+                  "text": "ETHOD",
+                  "polygon": [
+                    {
+                      "x": 0.91484374,
+                      "y": 0.23472223
+                    },
+                    {
+                      "x": 0.95390624,
+                      "y": 0.20833333
+                    },
+                    {
+                      "x": 0.9585937,
+                      "y": 0.23194444
+                    },
+                    {
+                      "x": 0.9195312,
+                      "y": 0.25833333
+                    }
+                  ]
+                },
+                {
+                  "text": "18\"",
+                  "polygon": [
+                    {
+                      "x": 0.95,
+                      "y": 0.9125
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.9125
+                    },
+                    {
+                      "x": 1,
+                      "y": 0.96944445
+                    },
+                    {
+                      "x": 0.95,
+                      "y": 0.96944445
+                    }
+                  ]
+                }
+              ],
+              "url": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/WciyouB1n6o/20_340.30.0da3c7f128521610db1cb8fff7cef2ea.4056628_4087541.webp"
+            }
+          ],
+          "transcript": "I'm going to teach you the dragon roll. That's what I'm doing right here. Looks like I'm jumping the rope, but I'm not. I'm going to teach you how to do it and why it is so beneficial. It's very simple when you break it down into this drag. So, you're basically here facing 45°. You drag the rope over and then you flip the rope. Now, you turn back to where you started and you flip. And you drag and you flip. You drag and you flip. Go piece by piece, paint by numbers, and I trust me, you will figure it out. And here's why it's so useful for athletics. Because on this here, that hit, boom, you're getting what we call on the beat. Everything in your body going down, everything coming up together. For the athletic priority of moving your mass somewhere in space, beat is what you need to accomplish. It's what you need to harness to move your fastest. Now, if we talk about jumping a rope, wonderful activity. Jumping a rope is what we call syncopated. Syncopated means that the hands go down, the feet come up. Incredibly valuable for a boxer who really doesn't have to move the mass as far, but they can change their feet. So, they're both good. Here's how you can make the dragon roll a little bit more dynamic to include a jump if you want. So, you get it going on one side and on this beat you're going to come and you're going to switch. Come and you're going to switch. Come and you switch. Come and you switch. Boom. Boom. Boom. And the feeling of power that you get from the timing will help you in all sports. And you can do it without a lot of effort if you want. So, it just becomes the mortar that is in between all the bricks of your power training, your strength training, and rather than getting on Instagram in between sets, you can perfect your timing. And your timing. And your timing. Because timing is everything. That is the dragon roll. It is worth your time to learn it and to do it. All right. So, you get that switch and the switch and the switch and the switch and the switch. You get the timing that is athletic and like I said before, your body learns that beat and the power that you feel because everything is synchronized, your hands, your body, your feet, it'll help you in any sport that you do. Now, I bet you've been wondering what you've been hearing the whole time I'm doing it. This is called the Propel Power Vest which has spring-loaded weights in it that gives me more power off the ground. Inside the Propel Power Vest, we have patented spring-loaded cartridges that pop up like that. And the physics when we discover what the physics were on this thing for force plates, you're actually experiencing less peak impact force adding this weight. How the hell is that possible? Well, turns out that when you delay, micro delay, that hit, the second hit, it dampens the force, but then it accelerates that concentric off the ground. So, you land, it hasn't hit yet, microsecond, bang bang, and in between your landing, the loading, and the launch, boom, you get that effect. Now, if you're an athlete, here's is you can do. You can set a fly ten sprint where you have timing gates. You run as fast as you can with just body weight. You get your best time, full rest between reps. Put on the power vest, full rest, and now boom, boom, boom, hit your reps. Some athletes actually go faster with the vest, some go the same, some go a little slower. Doesn't seem to matter because when you take off the vest, boom, boom, boom, you clock a faster time. I'm talking session one. Some athletes come back in session two and they run faster in their body weight baseline a second than they do the vest. They run a third lifetime PR. Now, let's come back to this dragon roll and let's see how we can use the vest in conjunction. All right? So now, if I think of that's the timing. That's the load. Boom. Boom. Boom. Boom. I want to boom. Get off the ground. I want to get off the ground faster. I don't want to do it with less effort. So that my whole body becomes this athletic machine and doing the rope with less effort. So it's the mortar that suspends all the bricks. Let's say you're doing super intense strength, super intense power. You can take the rope and literally just get that timing. Don't get tired. Use this as what we call a productive recovery. You can get it right here. I like the switch right there. Right there. Right there. Right there. Boom. And it's going to look like you're jumping a rope. So people, if you're if you're shy, you're going to be doing this here and people are going to go like this. They're going to go Huh? Cuz it doesn't quite register. Because it looks like you're jumping a rope, but you're not jumping the rope. And it's giving you that on beat boom power timing rope flow. It's one of the best things you can do and the dragon roll. It's worth your time to learn it and to do.",
+          "onScreenText": [
+            "DRAGON ROLL® GROUND LOADING • ATHLETIC TIMING",
+            "@",
+            "DAVID WECK\nWECKMETHOD FOUNDER",
+            "WECKMETHOD",
+            "$",
+            "WECKM",
+            "HOD",
+            "+",
+            "ON-BEAT HANDS • BODY • FEET LAND TOGETHER",
+            "SYNCOPATED HANDS DOWN • FEET UP",
+            "21",
+            "2",
+            "WECK",
+            "5",
+            "WECKMETH",
+            "EC",
+            "PROPULSE",
+            "ROPE + VEST",
+            "INTEGRATE TIMING UNDER LOAD",
+            "GSI",
+            "HO",
+            "PRODUCTIVE RECOVERY KEEP THE TIMING • LIMIT FATIGUE",
+            "WECKMETHOL",
+            "WECKMY",
+            "⬅",
+            "ETHOD",
+            "18\""
+          ]
+        }
+      ]
+    }
+  ]
+}

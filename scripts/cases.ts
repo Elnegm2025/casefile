@@ -18,7 +18,11 @@ async function main() {
   if (action === "publish") {
     if (!input) throw new Error("Provide a reviewed draft file.");
     const draft = JSON.parse(await readFile(input, "utf8")) as CaseDraft;
-    const snapshots: Snapshot[] = await Promise.all(names.map(async (name) => JSON.parse(await readFile(`${dir}/${name}.json`, "utf8")) as Snapshot));
+    const snapshots: Snapshot[] = await Promise.all(names.map(async (name) => {
+      const local = `${dir}/${name}.json`;
+      const path = existsSync(local) ? local : `data/oriane-cache/archive/${name}.json`;
+      return JSON.parse(await readFile(path, "utf8")) as Snapshot;
+    }));
     if (snapshots.some((snapshot) => !snapshot.requestId || !Array.isArray(snapshot.results))) throw new Error("Missing Oriane discovery snapshot.");
     const item = compileCase(draft, snapshots.flatMap((snapshot) => snapshot.results));
     const cases = (JSON.parse(await readFile(cache, "utf8")) as Case[]).filter((entry) => entry.id !== draft.id);
@@ -62,7 +66,7 @@ async function main() {
   const snapshot: Snapshot = { requestId: result.metadata?.requestId, results: rows };
   await mkdir(dir, { recursive: true });
   await writeFile(snapshotPath, JSON.stringify(snapshot, null, 2) + "\n", { flag: "wx" });
-  console.log(`Saved ${rows.length} candidates to ${snapshotPath}. Reported credits: ${result.metadata?.creditsConsumed ?? "not reported"}.`);
+  console.log(`Saved ${rows.length} candidates to ${snapshotPath}. Reported credits this run: ${client.searchUsage.reportedCredits ?? "not reported"}.`);
 }
 
 main().catch((error: unknown) => {

@@ -30,7 +30,18 @@ Open [localhost:3000](http://localhost:3000). Play the latest case, pick a mode,
 
 On the [V3 preview](https://casefile-git-v2-elnegm2025s-projects.vercel.app/play), Field Training opens with reviewed Oriane case evidence, teaches investigative search with **A Match Is Not Proof**, and culminates in **The Miniature Alibi**. Academy progress, badges, and mastery persist in the browser. The Lens API returns genuine Oriane cards from bounded live or explicitly marked cached search. The server checks the theory, cited verified sources and observation; the Academy applies eligible awards without paying again for replays. See the [V3 screenshots](docs/screenshots/v3/README.md).
 
-The linked production game is the fallback; the V3 preview requires Vercel access. Reviewed Lens actions work without a key. For deployed live search, configure server-only `ORIANE_API_KEY` and private `BLOB_READ_WRITE_TOKEN`; set `CASEFILE_LENS_LIVE=0` to disable paid calls. See the [Lens integration](ORIANE_INTEGRATION.md#v3-detective-lens) for quota details and the [demo runbook](HACKATHON_DEMO.md#v3-academy-and-lens-preview-checklist) for the judge journey.
+The linked production game is the fallback; the V3 preview requires Vercel access and defaults to replay. For deployed live search, configure server-only `ORIANE_API_KEY` and private `BLOB_READ_WRITE_TOKEN`; Preview also requires explicit `CASEFILE_ORIANE_MODE=live`. Set `CASEFILE_LENS_LIVE=0` to disable paid Lens calls. See the [Lens integration](ORIANE_INTEGRATION.md#v3-detective-lens) for quota details and the [demo runbook](HACKATHON_DEMO.md#v3-academy-and-lens-preview-checklist) for the judge journey.
+
+### Develop without spending Oriane credits
+
+Run `npm run dev` without an Oriane key and open `/play`. All five Academy lessons, the curated Lens actions, and the free query `miniatures` work from genuine saved responses. A **Replay** result shows its original cache time and charges zero credits. A missing query says it isn't cached; it never falls back to a live call.
+
+```sh
+npm run oriane:cache:list
+npm run oriane:record -- "miniatures"  # already saved: 0 credits
+```
+
+Only use `oriane:record` to add a needed query. A miss requires a server-side key and the helper can reserve up to 50 credits. It writes under `data/oriane-cache/`; review new recordings before committing. See [Oriane record/replay](ORIANE_INTEGRATION.md#oriane-recordreplay) for modes, pipeline behavior, and the Blob export workflow.
 
 ## Checks
 

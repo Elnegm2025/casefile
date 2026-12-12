@@ -2,7 +2,7 @@ import type { LensEvidenceCard, Mission, VerifiedAttribute } from "../../lib/con
 import type { CachedSearch } from "../../lib/lens/store";
 import { flagshipMissionId, lensLessonMissionId } from "./ids";
 import initialEvidence from "./initial-evidence.json";
-import searchesJson from "./oriane-searches.json";
+import searchesJson from "../oriane-cache/warm.json";
 
 export const sourceIds = {
   taxi: "cnt_7dca9c3f6e5e1bc64b9199aedf96",
