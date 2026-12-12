@@ -9,6 +9,8 @@ import { moveExhibit, type InvestigationCase, type Resolution } from "@/lib/game
 import { recordCompletion, saveDraft, usePlayer, usePlayerReady, type Draft } from "@/lib/player/local";
 import { earnedXp } from "@/lib/player/progress";
 import { Mark, names, Poster, readable } from "./pieces";
+import { caseLight } from "./art";
+import { Press } from "./press";
 import { Result } from "./result";
 
 const exhibitLabel = (index: number) => `Exhibit ${String(index + 1).padStart(2, "0")}`;
@@ -74,7 +76,7 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
     finally { setBusy(false); }
   };
   const guessing = !!draft?.guessing;
-  return <main className="v2 v2-investigation" data-mechanic={entry.mechanic}>
+  return <main className="v2 v2-investigation" style={caseLight(entry)}>
     <header className="v2-top"><Mark /><Link className="v2-text" href="/play"><ArrowLeft size={16} /> Case desk</Link></header>
     {!ready ? <div className="v2-play-body"><p role="status">Opening investigation…</p></div> : result ?
       <Result entry={entry} result={result.data} xp={result.xp} heading={stepHeading} /> : !draft ?
@@ -125,9 +127,9 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
             })}
           </ol><p className="v2-sr" role="status">{notice}</p>
         </> : <div className="v2-options v2-theories" role="group" aria-label="Theories">{entry.options.map((option) =>
-          <button type="button" key={option} aria-pressed={state.choice === option} onClick={() => change({ choice: option })}>
+          <Press key={option} aria-pressed={state.choice === option} onClick={() => change({ choice: option })}>
             <span><strong>{option}</strong></span>{state.choice === option && <Check size={21} />}
-          </button>)}</div> : item ? <div className="v2-evidence-layout">
+          </Press>)}</div> : item ? <div className="v2-evidence-layout">
           <div className="v2-media" onTouchStart={(event) => { touchStart.current = event.touches[0].clientX; }}
             onTouchEnd={(event) => {
               const delta = event.changedTouches[0].clientX - (touchStart.current ?? event.changedTouches[0].clientX);
@@ -139,20 +141,23 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
                 width={700} height={440} unoptimized onError={() => setImageFailed(true)} /> :
               <p>Still unavailable. Use the field note.</p>}
           </div>
+          <div className="v2-filmstrip" role="group" aria-label="Evidence navigation">
+            {entry.evidence.map(({ key, thumbnailUrl }, index) => <Press key={key} aria-pressed={active === index} onClick={() => pick(index)}>
+              {thumbnailUrl && index !== active ? <Image className="v2-film-image" src={thumbnailUrl} alt="" width={132} height={84} unoptimized /> :
+                <span aria-hidden className="v2-film-current">{String(index + 1).padStart(2, "0")}</span>}
+              <span>{state.pins.includes(key) && <PushPin size={14} weight="fill" aria-label="Pinned" />}{exhibitLabel(index)}</span>
+            </Press>)}
+          </div>
           <section className="v2-fieldnote">
+            <span className="v2-evidence-label">Evidence field notes</span>
             <h2>{exhibitLabel(active)}</h2><p>{item.clue ?? "This clue is sealed until the reveal."}</p>
             {item.platform && <p>{readable(item.platform)}{item.cueSeconds !== undefined && ` · Cue ${Math.floor(item.cueSeconds / 60)}:${String(item.cueSeconds % 60).padStart(2, "0")}`}</p>}
             {item.playbackUrl ? <button className="v2-text" onClick={() => setPlaying(!playing)}><Play size={16} /> {playing ? "Return to still" : "Play video"}</button> :
               <p>Original playback and source details unlock after your deduction.</p>}
-            <button className="v2-button subtle" type="button" aria-pressed={state.pins.includes(item.key)}
+            <Press className="v2-button subtle" aria-pressed={state.pins.includes(item.key)}
               onClick={() => change({ pins: state.pins.includes(item.key) ? state.pins.filter((key) => key !== item.key) : [...state.pins, item.key] })}>
               <PushPin size={18} weight={state.pins.includes(item.key) ? "fill" : "regular"} /> {state.pins.includes(item.key) ? "Unpin clue" : "Pin clue"}
-            </button>
-            <div className="v2-chips" role="group" aria-label="Evidence navigation">
-              {entry.evidence.map(({ key }, index) => <button key={key} type="button" aria-pressed={active === index} onClick={() => pick(index)}>
-                {state.pins.includes(key) && <PushPin size={14} weight="fill" aria-label="Pinned" />}{exhibitLabel(index)}
-              </button>)}
-            </div>
+            </Press>
             <p>{active + 1} of {entry.evidence.length} exhibits · {state.pins.length} pinned</p>
           </section>
         </div> : <p>No evidence is available for this case.</p>}
@@ -163,7 +168,7 @@ export function Investigation({ entry }: { entry: InvestigationCase }) {
         <div className="v2-case-actions">
           {guessing && <button className="v2-button subtle" disabled={busy} onClick={() => { change({ guessing: false }); focusStep(); }}><ArrowLeft size={18} /> Evidence</button>}
           {state.hints.length < entry.hintCount && <button className="v2-button subtle" type="button" onClick={hint} disabled={busy}><Lightbulb size={18} /> Hint <small>−20 XP</small></button>}
-          {guessing ? <button className="v2-button" type="button" disabled={busy || (!timeWarp && !state.choice)} onClick={submit}>Lock in <Check size={20} /></button> :
+          {guessing ? <Press className="v2-button" disabled={busy || (!timeWarp && !state.choice)} onClick={submit}>Lock in <Check size={20} /></Press> :
             <button className="v2-button" type="button" disabled={busy || !item} onClick={() => { change({ guessing: true }); focusStep(); }}>
               {timeWarp ? "Order clips" : "Make a guess"} <ArrowRight size={20} /></button>}
         </div>

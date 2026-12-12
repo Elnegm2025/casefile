@@ -1,7 +1,36 @@
-# CASEFILE V2 — The field edition
+# Design System: CASEFILE — The field edition
 
-CASEFILE is a video-puzzle club, not a police dashboard. Use a warm ink backdrop, cream type, and a peach action color. Give case mechanics collectible editorial covers with halftone linework and a distinctive symbol. Palette and illustration can suggest a format but must never reveal a subject or answer.
+## 1. Visual theme & atmosphere
 
-Use big, compact display type, tight groups of controls and generous space between decisions. Put one clear action under each onboarding prompt. An avatar belongs to the player; evidence and results belong to the case. Keep navigation and lock-in actions within thumb reach, backed by labeled 44px controls, visible focus, and reduced-motion support.
+CASEFILE is a social-video puzzle club. Starting a case should feel like picking up a small-run poster at a party: bold up close, unmistakable across the room, and a little different every time. Take the poster-first hierarchy of Partiful's home, the authored color and effects of its theme editor, and the abrupt change of scene in its RSVP confirmation. See [the original flows and adaptations](DESIGN_REFERENCES.md). Do not reproduce the app's artwork, icons, screens, or language.
 
-Partiful is the interaction reference, not an asset library. Use its steady pacing, immersive transitions, poster-first rails and compact floating controls. Use only original artwork and real reviewed video evidence.
+Use strong visual variance in the case art, medium density in the desk, and quiet framing around evidence. The image and question lead the investigation. Achievement and feedback do not compete with them.
+
+## 2. Color palette & roles
+
+| Token | Color | Purpose |
+| --- | --- | --- |
+| Ink | `#211c28` | Text, primary action fills, and artwork registration marks. Never pure black. |
+| Chalk | `#fff9f0` | Neutral reading surface and ink-button text. |
+| Faded Ink | `#584d5c` | Supporting copy; legible on chalk and case-lit surfaces. |
+| Cherry | `#ad2855` | The sole interface accent: progress, focus, and selection edges. |
+| Registration Line | `#d4c5cf` | Fine dividers and quiet control boundaries. |
+
+Case colors are art direction, not competing button accents. Blue Hour uses periwinkle and cobalt halftone; Light Above the Roofs uses butter and apricot cut paper; Arches uses oxblood and cream block print; Loop uses guava, blush and electric-blue overprint; Thames uses spearmint, acid citron and ink registration lines. Let a pale version light up the investigation canvas. Only the confirmation uses a full-viewport gradient: citron into teal for solved, apricot into rose for closed. Never use purple/lime neon gradients, decorative glows, or answer imagery.
+
+## 3. Typography
+
+Bricolage Grotesque, self-hosted, carries expressive, compact headlines (700–800, tracking around −0.04em). Make the daily case and verdict larger than ordinary section titles; use system sans for readable 16px body and 14px controls. Keep explanation lines within 65 characters where possible. Bodoni Moda is a print-art voice, not a UI font. Each poster uses its own hierarchy—oversized stacked sans, slender serif, narrow marquee, slanted overprint, or tabular registration. Long actual titles sit outside the art in normal text.
+
+## 4. Components and states
+
+- **Posters:** Treat each seed case as a separate composition with a specific silhouette, type scale, texture and palette. Art is decorative and absent from the accessible name. For expanding inventory, use a mechanically appropriate graphic with the case palette and case-edition mark. Never fetch a raw evidence image into a poster.
+- **Controls:** Make actions ink pills and secondary actions chalk. Show selection with a contrast change plus a visible check where appropriate, and press in before springing back. A floating rail earns translucent material by moving over real content. Keep tap targets at least 44px, keyboard focus visible, and native form semantics.
+- **Cards and fields:** Lift the featured poster; keep secondary rails and evidence notes quieter. Use one outlined input with a persistent label, inline errors, and a useful empty or unavailable state.
+- **Verdict:** Lock-in exits the evidence palette and opens an entire confirmation scene, not a toast or a report banner. State the result and earned XP, then let the player open the report. Do not dismiss it on a timer.
+
+## 5. Layout and motion
+
+Use an asymmetric editorial split on desktop, with a wide art column and a substantial media stage. Scale the recommendation rail instead of cloning three equal utility tiles. On phones, stack reading regions, condense the art, and preserve bottom clearance from the action rail. Avoid horizontal document scroll. Use a damped spring for press and release; reserve the widest transformation for the verdict. Keep moving effects finite, compositor-friendly and nonessential. Reduced motion removes transforms and artwork drift rather than merely speeding them up. The screen must still communicate selection, outcome, and focus without movement.
+
+No interchangeable gradient-icon covers, dashboard metric hero, decorative glass everywhere, fabricated activity, stock detective props, illustrated globe, or evidence frame outside an investigation.

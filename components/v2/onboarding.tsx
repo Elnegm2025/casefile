@@ -8,6 +8,7 @@ import { difficulties, interests, mechanics, type PlayerProfile } from "@/lib/co
 import type { CaseSummary } from "@/lib/game/investigation";
 import { recommend } from "@/lib/recommend/rank";
 import { Mark, names, Poster, readable } from "./pieces";
+import { Press } from "./press";
 
 const avatars = [
   { emoji: "🦊", background: "#ff9d7a", label: "Fox" }, { emoji: "🐈‍⬛", background: "#b6ccff", label: "Black cat" },
@@ -58,18 +59,18 @@ export function Onboarding({ cases, initial, onSave, onSkip }: {
             {step === 1 && <>
               <label className="v2-field">Detective nickname<input maxLength={22} value={profile.nickname} placeholder="e.g. Night Owl" onChange={(e) => setProfile({ ...profile, nickname: e.target.value })} /></label>
               <p>Choose an avatar</p>
-              <div className="v2-avatars">{avatars.map(({ label, emoji, background }) => <button key={label} type="button"
-                aria-label={label} aria-pressed={profile.avatar.emoji === emoji} style={{ background }} onClick={() => setProfile({ ...profile, avatar: { emoji, background } })}>{emoji}</button>)}</div>
+              <div className="v2-avatars">{avatars.map(({ label, emoji, background }) => <Press key={label}
+                aria-label={label} aria-pressed={profile.avatar.emoji === emoji} style={{ background }} onClick={() => setProfile({ ...profile, avatar: { emoji, background } })}>{emoji}</Press>)}</div>
             </>}
             {step === 2 && <><p>Pick as many as you like. We’ll look for cases about them.</p><div className="v2-chips">
-              {interests.map((interest, index) => <button key={interest} type="button" aria-pressed={profile.interests.includes(interest)}
-                onClick={() => setProfile({ ...profile, interests: toggle(profile.interests, interest) })}><span aria-hidden>{interestEmoji[index]}</span>{readable(interest)}</button>)}
+              {interests.map((interest, index) => <Press key={interest} aria-pressed={profile.interests.includes(interest)}
+                onClick={() => setProfile({ ...profile, interests: toggle(profile.interests, interest) })}><span aria-hidden>{interestEmoji[index]}</span>{readable(interest)}</Press>)}
             </div></>}
-            {step === 3 && <div className="v2-options">{difficulties.map((difficulty, index) => <button key={difficulty} type="button" aria-pressed={profile.difficulty === difficulty}
-              onClick={() => setProfile({ ...profile, difficulty })}><span><strong>{readable(difficulty)}</strong><small>{difficultyCopy[index]}</small></span>{profile.difficulty === difficulty && <Check size={20} />}</button>)}</div>}
+            {step === 3 && <div className="v2-options">{difficulties.map((difficulty, index) => <Press key={difficulty} aria-pressed={profile.difficulty === difficulty}
+              onClick={() => setProfile({ ...profile, difficulty })}><span><strong>{readable(difficulty)}</strong><small>{difficultyCopy[index]}</small></span>{profile.difficulty === difficulty && <Check size={20} />}</Press>)}</div>}
             {step === 4 && <><p>Choose your favorites or leave the door open to all five.</p><div className="v2-chips">
-              {mechanics.map((mechanic) => <button key={mechanic} type="button" aria-pressed={profile.preferredMechanics.includes(mechanic)}
-                onClick={() => setProfile({ ...profile, preferredMechanics: toggle(profile.preferredMechanics, mechanic) })}>{names[mechanic]}</button>)}
+              {mechanics.map((mechanic) => <Press key={mechanic} aria-pressed={profile.preferredMechanics.includes(mechanic)}
+                onClick={() => setProfile({ ...profile, preferredMechanics: toggle(profile.preferredMechanics, mechanic) })}>{names[mechanic]}</Press>)}
             </div></>}
             {step === 5 && <div className="v2-assignment">
               <span className="v2-avatar" style={{ background: profile.avatar.background }} aria-hidden>{profile.avatar.emoji}</span>

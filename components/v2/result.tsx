@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle, DownloadSimple, LinkSimple, Play, ShareNetwork, Sparkle } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, CheckCircle, DownloadSimple, LinkSimple, Play, ShareNetwork, Sparkle } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState, type RefObject } from "react";
 import type { InvestigationCase, Resolution } from "@/lib/game/investigation";
 import { readable } from "./pieces";
+import { Press } from "./press";
 
 const stamp = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" });
 
@@ -15,6 +16,7 @@ export function Result({ entry, result, xp, heading }: {
   const [notice, setNotice] = useState("");
   const [copyFallback, setCopyFallback] = useState("");
   const [playing, setPlaying] = useState<string | null>(null);
+  const [showReport, setShowReport] = useState(false);
   const reduce = useReducedMotion();
   const challenge = () => new URL(`/play/cases/${entry.id}`, window.location.origin).href;
   const score = result.correct ? "Solved" : "Closed";
@@ -63,15 +65,24 @@ export function Result({ entry, result, xp, heading }: {
     link.click();
     setNotice("Result card downloaded.");
   };
-  return <div className="v2-play-body v2-result">
-    <motion.header className="v2-result-banner" data-correct={result.correct}
-      initial={reduce ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }}
-      transition={{ type: "spring", duration: .45, bounce: .24 }}>
-      <span aria-hidden>{result.correct ? <Sparkle size={52} weight="duotone" /> : <CheckCircle size={52} weight="duotone" />}</span>
-      <h1 ref={heading} tabIndex={-1}>{result.correct ? "Case cracked." : "Case closed."}</h1>
+  if (!showReport) return <section className="v2-verdict" data-correct={result.correct} aria-labelledby="verdict-title">
+    <span className="v2-verdict-echo" aria-hidden="true" />
+    <motion.div className="v2-verdict-inner"
+      initial={reduce ? false : { scale: .91, y: 24 }} animate={{ scale: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 150, damping: 15 }}>
+      <span aria-hidden>{result.correct ? <Sparkle size={64} weight="duotone" /> : <CheckCircle size={64} weight="duotone" />}</span>
+      <h1 id="verdict-title" ref={heading} tabIndex={-1}>{result.correct ? "Case cracked." : "Case closed."}</h1>
       <p>{result.correct ? "Your deduction was right." : "That deduction didn’t fit. See what the evidence shows."}</p>
-      <strong>{xp ? `+${xp} XP` : "Replay · no extra XP"}</strong>
-    </motion.header>
+      <span className="v2-verdict-xp">{xp ? `+${xp} XP` : "Replay · no extra XP"}</span>
+      <Press className="v2-button" onClick={() => {
+        setShowReport(true);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        requestAnimationFrame(() => heading.current?.focus());
+      }}>Open case report <ArrowRight size={20} /></Press>
+    </motion.div>
+  </section>;
+  return <div className="v2-play-body v2-result">
+    <header className="v2-report-heading"><h1 ref={heading} tabIndex={-1}>Case report.</h1><p>{entry.title} · {score}{xp ? ` · +${xp} XP` : ""}</p></header>
     <section className="v2-section"><h2>{result.answer}</h2><p>{result.summary}</p></section>
     <section className="v2-section">
       <h2>The evidence, unsealed.</h2>
