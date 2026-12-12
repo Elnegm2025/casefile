@@ -45,7 +45,8 @@ function hasAffirmedTerm(clause: string, term: RegExp) {
     const before = clause.slice(0, match.index).trim().split(/\s+/).slice(-4).join(" ");
     if (/\b(?:no|not|never|without|neither|nor|none|lack\w*|\w+n't)\b/.test(before)) continue;
     const after = clause.slice(match.index + match[0].length);
-    if (/^\s+(?:(?:is|are|was|were|has|have|had|did)\s+)?(?:(?:not|never)\s+(?:used|shown|present|there|visible)\b|absent\b)/.test(after)) continue;
+    if (/^\s+(?:(?:(?:is|are|was|were|has|have|had|did)\s+)?(?:not|never)|\w+n't)\s+(?:been\s+)?(?:be\s+)?(?:used?|show(?:n)?|present|there|visible|appear(?:ed)?)\b/.test(after) ||
+        /^\s+(?:(?:is|are|was|were)\s+)?absent\b/.test(after)) continue;
     return true;
   }
   return false;

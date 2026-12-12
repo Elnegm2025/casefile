@@ -108,6 +108,13 @@ describe("mission verification", () => {
     "The model had kit parts? No.",
     "No kit parts were used, but the clip was popular.",
     "Kit parts were not used.",
+    "The model spacecraft wasn't shown.",
+    "The model spacecraft isn’t visible.",
+    "The kit parts weren't present.",
+    "The kit parts aren’t shown.",
+    "The kit parts didn't appear.",
+    "The kit parts never appeared.",
+    "They didn’t show the model spacecraft.",
   ])("does not treat a denied or questioned clue as proof: %s", (observation) => {
     expect(validateDeduction(lensLessonMissionId, {
       theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation,
