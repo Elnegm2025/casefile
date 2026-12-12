@@ -1,0 +1,185 @@
+[
+  {
+    "id": "arches-after-dark",
+    "mode": "where-in-the-world",
+    "title": "Arches After Dark",
+    "releaseDate": "2026-12-10",
+    "briefing": "A night-time dance clip, a viewpoint and a tour all show parts of an old arena. Work out which building the three cameras found.",
+    "choices": [
+      "Arena of Nîmes",
+      "Verona Arena",
+      "Pula Arena",
+      "Colosseum"
+    ],
+    "answerIndex": 3,
+    "hints": [
+      "Look for a broad oval shaped for spectators to watch the same central floor.",
+      "The monument dates to the Flavian emperors."
+    ],
+    "reveal": "The Colosseum is Rome’s Flavian Amphitheatre. Its oval plan, stacked arcades and interior arena structure match all three views.",
+    "verificationUrl": "https://colosseo.it/en/area/the-colosseum/",
+    "evidence": [
+      {
+        "orianeId": "cnt_93779b6ac62fded5ce49da366cf0",
+        "cueSeconds": 1,
+        "clue": "Behind the dancer, the stone arches repeat in illuminated rows.",
+        "relevance": "The night clip shows the exterior arcades of the Colosseum illuminated from inside.",
+        "platform": "youtube",
+        "creator": "natemainsdance",
+        "views": 2896,
+        "url": "https://www.youtube.com/watch?v=-JMRWmW9MVM",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/-JMRWmW9MVM?start=1",
+        "publishedAt": "2026-11-13T21:00:36.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/-JMRWmW9MVM/1_1.10.453778d878cbfbd89c88fe5185056358.3806398_3837829.webp"
+      },
+      {
+        "orianeId": "cnt_558b7c23ec1b2f7563ac7aae977c",
+        "cueSeconds": 10,
+        "clue": "The outer wall curves away from the camera, and the upper edge breaks unevenly.",
+        "relevance": "The street-level view shows both the curve of the Colosseum’s outer ring and the broken silhouette of its surviving walls.",
+        "platform": "tiktok",
+        "creator": "juliatraveltips",
+        "views": 2600000,
+        "url": "https://www.tiktok.com/@juliatraveltips/video/7650596463126334742",
+        "playbackUrl": "https://www.tiktok.com/player/v1/7650596463126334742?description=0&music_info=0&autoplay=0",
+        "publishedAt": "2026-06-12T19:41:44.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7650596463126334742/4_10.60.37d111c6d38da323453ecf71bc5ae4b4.563052_602493.webp"
+      },
+      {
+        "orianeId": "cnt_9d72a2d9ab961d4f4be1018d67f5",
+        "cueSeconds": 5,
+        "clue": "From inside, the low walls reveal a maze underneath the former arena floor.",
+        "relevance": "The interior tour looks down on the Colosseum’s hypogeum, the network of passages beneath the arena.",
+        "platform": "tiktok",
+        "creator": "lizeandtom",
+        "views": 2500000,
+        "url": "https://www.tiktok.com/@lizeandtom/video/7658623328025939222",
+        "playbackUrl": "https://www.tiktok.com/player/v1/7658623328025939222?description=0&music_info=0&autoplay=0",
+        "publishedAt": "2026-07-04T10:50:09.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7658623328025939222/1_5.50.a17f69f4edf87b56a43af84868c3e092.2338726_2438591.webp"
+      }
+    ]
+  },
+  {
+    "id": "light-above-the-roofs",
+    "mode": "where-in-the-world",
+    "title": "A Light Above the Roofs",
+    "releaseDate": "2026-12-11",
+    "briefing": "A filmmaker, an athlete and a traveller each point a camera at the same skyline. Read the structure, not the skyline around it.",
+    "choices": [
+      "Blackpool Tower",
+      "Tokyo Tower",
+      "Eiffel Tower",
+      "Fernsehturm Berlin"
+    ],
+    "answerIndex": 2,
+    "hints": [
+      "The tower narrows as it rises and has no enclosed observation sphere.",
+      "Think of a structure built for a world’s fair at the end of the nineteenth century."
+    ],
+    "reveal": "The Eiffel Tower’s tapering iron lattice and broad, splayed base identify the landmark built for the 1889 Exposition Universelle.",
+    "verificationUrl": "https://www.paris.fr/pages/sur-les-traces-des-expositions-universelles-de-paris-18705",
+    "evidence": [
+      {
+        "orianeId": "cnt_899e3a2d9d36c1caa6bfda8e46f8",
+        "cueSeconds": 2,
+        "clue": "In the opening montage, four legs converge into a single iron silhouette.",
+        "relevance": "The symmetrical wide view shows the Eiffel Tower’s tapering lattice silhouette and wide-set base.",
+        "platform": "youtube",
+        "creator": "jaydonguiler",
+        "views": 6549,
+        "url": "https://www.youtube.com/watch?v=w9_4hTzJf0U",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/w9_4hTzJf0U?start=2",
+        "publishedAt": "2026-10-11T21:32:21.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/w9_4hTzJf0U/1_2.60.82e6254228d9c99c197947977e2df4e3.3027548_3107303.webp"
+      },
+      {
+        "orianeId": "cnt_56bb08f4c1b620747082c6fcc798",
+        "cueSeconds": 747,
+        "clue": "After dark, watch for a beam of light sweeping above the gold-lit lattice.",
+        "relevance": "The athlete’s evening footage catches the Eiffel Tower’s illuminated ironwork and rotating beacon.",
+        "platform": "youtube",
+        "creator": "nickylyan",
+        "views": 23895,
+        "url": "https://www.youtube.com/watch?v=HOLlTTgpVvU",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/HOLlTTgpVvU?start=747",
+        "publishedAt": "2026-11-13T14:30:09.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/HOLlTTgpVvU/280_747.62.942dc45d309ec1e529a08765643d71a4.948042_970039.webp"
+      },
+      {
+        "orianeId": "cnt_27a3d2a5486a88969a25353f48e2",
+        "cueSeconds": 36,
+        "clue": "At the end of the day, a gold silhouette rises far above the lights near its base.",
+        "relevance": "The closing shot isolates the Eiffel Tower’s three main sections in the night skyline.",
+        "platform": "youtube",
+        "creator": "monalishamahapatra",
+        "views": 12665,
+        "url": "https://www.youtube.com/watch?v=rTmjk6P-PVo",
+        "playbackUrl": "https://www.youtube-nocookie.com/embed/rTmjk6P-PVo?start=36",
+        "publishedAt": "2026-10-11T14:26:31.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/youtube/rTmjk6P-PVo/23_36.60.ead3748ef85180aa8257733b9ce4c75c.1054842_1093933.webp"
+      }
+    ]
+  },
+  {
+    "id": "blue-hour-crossing",
+    "mode": "where-in-the-world",
+    "title": "The Blue Hour Crossing",
+    "releaseDate": "2026-12-12",
+    "briefing": "Three cameras caught a river crossing from different banks. Piece together the view behind the crowds, the coffee and the performers.",
+    "choices": [
+      "Royal Albert Bridge",
+      "Tower Bridge",
+      "Hammersmith Bridge",
+      "Westminster Bridge"
+    ],
+    "answerIndex": 1,
+    "hints": [
+      "Look for a pair of towers, not just a single span.",
+      "The middle of this crossing can split and lift for river traffic."
+    ],
+    "reveal": "Tower Bridge in London pairs two stone-clad towers and high-level walkways with a lifting roadway over the Thames.",
+    "verificationUrl": "https://www.towerbridge.org.uk/",
+    "evidence": [
+      {
+        "orianeId": "cnt_79314b62c7c9bf5aaa14aad1b65e",
+        "cueSeconds": 17,
+        "clue": "The open sky between two stone towers is framed by two straight elevated walkways.",
+        "relevance": "The tourists’ waterfront view shows the paired towers and high walkways that distinguish Tower Bridge from other crossings.",
+        "platform": "tiktok",
+        "creator": "allthatspretty",
+        "views": 16200000,
+        "url": "https://www.tiktok.com/@allthatspretty/video/7636711886041517334",
+        "playbackUrl": "https://www.tiktok.com/player/v1/7636711886041517334?description=0&music_info=0&autoplay=0",
+        "publishedAt": "2026-05-06T09:42:34.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7636711886041517334/21_17.03.8e3e29f49da604dcfac2e3d6dc72a91b.3413588_3464649.webp"
+      },
+      {
+        "orianeId": "cnt_2ef0659e304ae9f5c34907770ad7",
+        "cueSeconds": 1,
+        "clue": "Look across the water, beyond the hot chocolate. Blue steel and pale stone share the same crossing.",
+        "relevance": "The waterfront café view catches Tower Bridge’s blue suspension structure and stone tower from another angle.",
+        "platform": "tiktok",
+        "creator": "the2halalfoodies",
+        "views": 1300000,
+        "url": "https://www.tiktok.com/@the2halalfoodies/video/7702183386021924129",
+        "playbackUrl": "https://www.tiktok.com/player/v1/7702183386021924129?description=0&music_info=0&autoplay=0",
+        "publishedAt": "2026-10-29T20:05:20.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7702183386021924129/1_1.20.0d4ac67442ccd325519ed51cde356cda.668638_710269.webp"
+      },
+      {
+        "orianeId": "cnt_ab88814738592201a6a940ee272a",
+        "cueSeconds": 13,
+        "clue": "Above the crowd, the painted suspension members sweep down toward the roadway.",
+        "relevance": "The outdoor performance footage shows the sweep of Tower Bridge’s blue suspension members next to the river.",
+        "platform": "tiktok",
+        "creator": "alicespixels",
+        "views": 3500000,
+        "url": "https://www.tiktok.com/@alicespixels/video/7657159461638769942",
+        "playbackUrl": "https://www.tiktok.com/player/v1/7657159461638769942?description=0&music_info=0&autoplay=0",
+        "publishedAt": "2026-06-30T12:09:31.000Z",
+        "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-frames/tiktok/7657159461638769942/9_13.03.9dffbc109535d296e215c191ea534d90.3373488_3426169.webp"
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "id": "blue-hour-crossing",
+  "releaseDate": "2026-12-12",
+  "title": "The Blue Hour Crossing",
+  "briefing": "Three cameras caught a river crossing from different banks. Piece together the view behind the crowds, the coffee and the performers.",
+  "choices": [
+    "Royal Albert Bridge",
+    "Tower Bridge",
+    "Hammersmith Bridge",
+    "Westminster Bridge"
+  ],
+  "answerIndex": 1,
+  "hints": [
+    "Look for a pair of towers, not just a single span.",
+    "The middle of this crossing can split and lift for river traffic."
+  ],
+  "reveal": "Tower Bridge in London pairs two stone-clad towers and high-level walkways with a lifting roadway over the Thames.",
+  "verificationUrl": "https://www.towerbridge.org.uk/",
+  "answerAliases": [
+    "TowerBridge"
+  ],
+  "evidence": [
+    {
+      "orianeId": "cnt_79314b62c7c9bf5aaa14aad1b65e",
+      "cueSeconds": 17,
+      "previewAt": 17.03,
+      "clue": "The open sky between two stone towers is framed by two straight elevated walkways.",
+      "relevance": "The tourists’ waterfront view shows the paired towers and high walkways that distinguish Tower Bridge from other crossings."
+    },
+    {
+      "orianeId": "cnt_2ef0659e304ae9f5c34907770ad7",
+      "cueSeconds": 1,
+      "previewAt": 1.2,
+      "clue": "Look across the water, beyond the hot chocolate. Blue steel and pale stone share the same crossing.",
+      "relevance": "The waterfront café view catches Tower Bridge’s blue suspension structure and stone tower from another angle."
+    },
+    {
+      "orianeId": "cnt_ab88814738592201a6a940ee272a",
+      "cueSeconds": 13,
+      "previewAt": 13.03,
+      "clue": "Above the crowd, the painted suspension members sweep down toward the roadway.",
+      "relevance": "The outdoor performance footage shows the sweep of Tower Bridge’s blue suspension members next to the river."
+    }
+  ]
+}

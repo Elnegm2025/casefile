@@ -1,0 +1,46 @@
+{
+  "id": "light-above-the-roofs",
+  "releaseDate": "2026-12-11",
+  "title": "A Light Above the Roofs",
+  "briefing": "A filmmaker, an athlete and a traveller each point a camera at the same skyline. Read the structure, not the skyline around it.",
+  "choices": [
+    "Blackpool Tower",
+    "Tokyo Tower",
+    "Eiffel Tower",
+    "Fernsehturm Berlin"
+  ],
+  "answerIndex": 2,
+  "hints": [
+    "The tower narrows as it rises and has no enclosed observation sphere.",
+    "Think of a structure built for a world’s fair at the end of the nineteenth century."
+  ],
+  "reveal": "The Eiffel Tower’s tapering iron lattice and broad, splayed base identify the landmark built for the 1889 Exposition Universelle.",
+  "verificationUrl": "https://www.paris.fr/pages/sur-les-traces-des-expositions-universelles-de-paris-18705",
+  "answerAliases": [
+    "Tour Eiffel",
+    "Eiffeltower"
+  ],
+  "evidence": [
+    {
+      "orianeId": "cnt_899e3a2d9d36c1caa6bfda8e46f8",
+      "cueSeconds": 2,
+      "previewAt": 2.6,
+      "clue": "In the opening montage, four legs converge into a single iron silhouette.",
+      "relevance": "The symmetrical wide view shows the Eiffel Tower’s tapering lattice silhouette and wide-set base."
+    },
+    {
+      "orianeId": "cnt_56bb08f4c1b620747082c6fcc798",
+      "cueSeconds": 747,
+      "previewAt": 747.62,
+      "clue": "After dark, watch for a beam of light sweeping above the gold-lit lattice.",
+      "relevance": "The athlete’s evening footage catches the Eiffel Tower’s illuminated ironwork and rotating beacon."
+    },
+    {
+      "orianeId": "cnt_27a3d2a5486a88969a25353f48e2",
+      "cueSeconds": 36,
+      "previewAt": 36.6,
+      "clue": "At the end of the day, a gold silhouette rises far above the lights near its base.",
+      "relevance": "The closing shot isolates the Eiffel Tower’s three main sections in the night skyline."
+    }
+  ]
+}

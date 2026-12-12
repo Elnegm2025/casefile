@@ -1,0 +1,46 @@
+{
+  "id": "arches-after-dark",
+  "releaseDate": "2026-12-10",
+  "title": "Arches After Dark",
+  "briefing": "A night-time dance clip, a viewpoint and a tour all show parts of an old arena. Work out which building the three cameras found.",
+  "choices": [
+    "Arena of Nîmes",
+    "Verona Arena",
+    "Pula Arena",
+    "Colosseum"
+  ],
+  "answerIndex": 3,
+  "hints": [
+    "Look for a broad oval shaped for spectators to watch the same central floor.",
+    "The monument dates to the Flavian emperors."
+  ],
+  "reveal": "The Colosseum is Rome’s Flavian Amphitheatre. Its oval plan, stacked arcades and interior arena structure match all three views.",
+  "verificationUrl": "https://colosseo.it/en/area/the-colosseum/",
+  "answerAliases": [
+    "Colosseo",
+    "Flavian Amphitheatre"
+  ],
+  "evidence": [
+    {
+      "orianeId": "cnt_93779b6ac62fded5ce49da366cf0",
+      "cueSeconds": 1,
+      "previewAt": 1.1,
+      "clue": "Behind the dancer, the stone arches repeat in illuminated rows.",
+      "relevance": "The night clip shows the exterior arcades of the Colosseum illuminated from inside."
+    },
+    {
+      "orianeId": "cnt_558b7c23ec1b2f7563ac7aae977c",
+      "cueSeconds": 10,
+      "previewAt": 10.6,
+      "clue": "The outer wall curves away from the camera, and the upper edge breaks unevenly.",
+      "relevance": "The street-level view shows both the curve of the Colosseum’s outer ring and the broken silhouette of its surviving walls."
+    },
+    {
+      "orianeId": "cnt_9d72a2d9ab961d4f4be1018d67f5",
+      "cueSeconds": 5,
+      "previewAt": 5.5,
+      "clue": "From inside, the low walls reveal a maze underneath the former arena floor.",
+      "relevance": "The interior tour looks down on the Colosseum’s hypogeum, the network of passages beneath the arena."
+    }
+  ]
+}

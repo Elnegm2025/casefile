@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CASEFILE
 
-## Getting Started
+**Real videos. Hidden clues. Infinite mysteries.** CASEFILE is a daily detective game. Inspect three real social videos, use clues to identify a public landmark, and share a spoiler-free result. No account required.
 
-First, run the development server:
+## Run locally
 
-```bash
+Node.js 22+ and npm. Gameplay needs no API key or database.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The latest case is featured; the other two are in the archive. Points start at 1,000, each revealed hint costs 200 points, and an incorrect guess earns zero. A streak counts consecutive UTC days with a finished case. Results are stored in this browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Discovery:** the server-only Oriane CLI verifies workspace pricing, bounds search spend, and saves genuine candidate rows to an untracked snapshot.
+2. **Review:** inspect footage/frames, write grounded clues and four plausible options, and cite an authoritative landmark source. The case compiler rejects missing metadata, duplicate posts and common spoiler paths before publishing.
+3. **Gameplay:** Next.js renders the home page and case routes from the committed JSON cache. Visits never call Oriane. Supported platform players are loaded on demand; curated previews and textual observations keep the investigation useful even if a third-party video fails. Scoring and optional browser persistence run locally.
+4. **Publication:** add dated editions to the cache and rebuild. The homepage leads with the latest committed edition; no automatic publishing job or global leaderboard runs.
 
-## Learn More
+The full gameplay loop is **Where in the World?**. The other two modes are reserved in the shared contract but are not presented as playable.
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The production build prerenders all three playable cases. The eight automated tests cover clue validation, scoring, hint limits, results persistence, and UTC streaks. The production build was also exercised in Chromium on desktop and at a 390px mobile viewport, including a correct 800-point result with one hint, an incorrect zero-point result, a blocked-player fallback, and a downloaded result card.
 
-## Deploy on Vercel
+**Screenshots:** [Case desk](docs/screenshots/01-case-desk.png) · [Evidence](docs/screenshots/02-evidence.png) · [Case report](docs/screenshots/03-report.png) · [Mobile evidence](docs/screenshots/04-mobile-evidence.png) · [Downloadable card](docs/screenshots/05-shared-card.png)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [ORIANE_INTEGRATION.md](ORIANE_INTEGRATION.md) for verified API fields, discovery and publishing; [DESIGN_REFERENCES.md](DESIGN_REFERENCES.md) for design decisions; and [HACKATHON_DEMO.md](HACKATHON_DEMO.md) for the demo path.
