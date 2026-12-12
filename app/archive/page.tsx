@@ -7,7 +7,7 @@ import { catalog } from "../catalog";
 
 export default function Archive() {
   return <main className="site-width archive section">
-    <Link href="/" className="back-link"><ArrowLeft size={16} /> Back to case desk</Link>
+    <Link href="/classic" className="back-link"><ArrowLeft size={16} /> Back to case desk</Link>
     <h1>Case archive</h1>
     <p className="muted">Every verified case, newest first.</p>
     {catalog.length > 0 ? <ul className="mode-list">{catalog.map((entry) => <li key={entry.id}>

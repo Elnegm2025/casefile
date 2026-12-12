@@ -168,7 +168,7 @@ export function Investigation({ dossier, poster }: { dossier: Case; poster: Reac
   }
 
   return <main className={`site-width game-shell${active ? " has-action-bar" : ""}`}>
-    <Link className="back-link" href="/"><ArrowLeft size={16} /> Back to case desk</Link>
+    <Link className="back-link" href="/classic"><ArrowLeft size={16} /> Back to case desk</Link>
     <ol className="progress" aria-label="Investigation progress">{phases.map((name, index) =>
       <li key={name} aria-current={step === index ? "step" : undefined} className={index <= step ? "active" : ""}><span>0{index + 1}</span> {name}</li>)}</ol>
     <motion.section key={state.stage} initial={reduced ? false : { opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }}

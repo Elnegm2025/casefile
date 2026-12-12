@@ -4,7 +4,7 @@ import { Crosshair, Fingerprint } from "@phosphor-icons/react/ssr";
 export function Header() {
   return <header className="site-header">
     <div className="site-width bar">
-      <Link className="wordmark" href="/" aria-label="CASEFILE home"><Fingerprint size={25} weight="bold" /> CASEFILE<span>.</span></Link>
+      <Link className="wordmark" href="/classic" aria-label="Classic CASEFILE home"><Fingerprint size={25} weight="bold" /> CASEFILE<span>.</span></Link>
       <Link className="nav-link" href="/archive">Case archive <span aria-hidden="true">↗</span></Link>
     </div>
   </header>;

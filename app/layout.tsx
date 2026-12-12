@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "./brand";
 import "./globals.css";
+import "./v2.css";
 
 export const metadata: Metadata = {
   title: "CASEFILE — The daily video detective game",
