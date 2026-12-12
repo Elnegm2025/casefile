@@ -42,7 +42,7 @@ export type LensSearchResponse = {
   creditsCharged: number;
   remainingQuota: number;
 } & (
-  | { source: "live"; cachedAt?: never }
+  | { source: "live"; cachedAt?: never; creditsEstimated?: boolean }
   | { source: "cache"; cachedAt: string }
 );
 

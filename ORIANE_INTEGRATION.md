@@ -110,6 +110,8 @@ The commit contains the actual normalized queries, discovery timestamp, reviewed
 
 ### V3 credit ledger (December 12, 2026)
 
+If usage metadata is missing, the Lens preserves the genuine live results and sends a conservative reservation estimate in `creditsCharged` with `creditsEstimated: true`. The hard daily ledger still retains the full per-request reservation.
+
 | Operation | Credits |
 | --- | ---: |
 | Starting wallet allowance; no extra credits | 21,114 |

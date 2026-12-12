@@ -11,7 +11,7 @@ export class LensFailure extends Error {
 type Dependencies = {
   store: LensStore;
   warm: (input: LensQuery) => CachedSearch | undefined;
-  upstream: (input: LensQuery) => Promise<{ results: readonly LensEvidenceCard[]; creditsCharged: number }>;
+  upstream: (input: LensQuery) => Promise<{ results: readonly LensEvidenceCard[]; creditsCharged: number; creditsEstimated?: boolean }>;
   reservation: number;
   liveEnabled: boolean;
   now?: () => Date;
@@ -54,12 +54,13 @@ export function createLensService({ store, warm, upstream, reservation, liveEnab
         if (finished) { complete(finished); return cached(finished, visitor); }
         const remainingQuota = await store.reserve(now(), visitor, reservation);
         if (remainingQuota === undefined) throw new LensFailure("quota", "The daily Lens credit limit has been reached.");
-        const { results, creditsCharged } = await upstream(input);
+        const result = await upstream(input);
+        const { results } = result;
         const entry = { ...input, cachedAt: now().toISOString(), results };
         const saved = await store.save(key, entry).then(() => true, () => false);
         if (saved) complete(entry);
         else fail(new LensFailure("upstream", "Lens couldn't save these results. Try a curated action."));
-        return { ...input, results, creditsCharged, remainingQuota, source: "live" };
+        return { ...input, ...result, remainingQuota, source: "live" };
       } catch (error) {
         fail(error);
         throw error;

@@ -15,13 +15,17 @@ const maxRows = 20;
 
 export class OrianeTimeoutError extends Error {}
 
+function addUsage(total: number | null, credits: number | undefined) {
+  return total !== null && typeof credits === "number" && Number.isSafeInteger(credits) && credits >= 0 ? total + credits : null;
+}
+
 export class Oriane {
   private readonly key: string;
   private prices?: Price[];
   private reserved = 0;
   private requests = 0;
-  private reported = 0;
-  private assetsReported = 0;
+  private reported: number | null = 0;
+  private assetsReported: number | null = 0;
   private requestIds: string[] = [];
 
   constructor(private readonly budget = 60, private readonly signal?: AbortSignal) {
@@ -85,10 +89,8 @@ export class Oriane {
     if (!text.trim() || text.length > 300) throw new Error("Provide a visual description up to 300 characters.");
     await this.reserve("create_asset", "call", 1);
     const result = await this.request<AssetResponse>("/rest/assets", { type: "text", text });
-    const { creditsConsumed, requestId } = result.metadata;
-    if (!Number.isSafeInteger(creditsConsumed) || creditsConsumed! < 0) throw new Error("Missing Oriane asset usage.");
-    this.assetsReported += creditsConsumed!;
-    this.requestIds.push(requestId);
+    this.assetsReported = addUsage(this.assetsReported, result.metadata?.creditsConsumed);
+    if (result.metadata?.requestId) this.requestIds.push(result.metadata.requestId);
     return result.data.id;
   }
 
@@ -100,10 +102,8 @@ export class Oriane {
     if (!Array.isArray(result.data?.results) || result.data.results.length > limit) {
       throw new Error("Unexpected Oriane search response.");
     }
-    const { creditsConsumed, requestId } = result.metadata;
-    if (!Number.isSafeInteger(creditsConsumed) || creditsConsumed! < 0) throw new Error("Missing Oriane search usage.");
-    this.reported += creditsConsumed!;
-    this.requestIds.push(requestId);
+    this.reported = addUsage(this.reported, result.metadata?.creditsConsumed);
+    if (result.metadata?.requestId) this.requestIds.push(result.metadata.requestId);
     return result;
   }
 
@@ -112,6 +112,6 @@ export class Oriane {
   }
 
   get totalUsage() {
-    return { ...this.searchUsage, reportedCredits: this.reported + this.assetsReported };
+    return { ...this.searchUsage, reportedCredits: addUsage(this.reported, this.assetsReported ?? undefined) };
   }
 }

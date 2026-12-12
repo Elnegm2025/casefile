@@ -4,7 +4,7 @@ import { compileCase, dedupe, type Candidate, type CaseDraft } from "../lib/comp
 import { Oriane, type SearchBody, type Projection } from "../lib/oriane/client";
 import type { Case } from "../lib/contracts";
 
-type Snapshot = { requestId: string; results: Candidate[] };
+type Snapshot = { requestId?: string; results: Candidate[] };
 const dir = ".oriane";
 const cache = "data/cases/index.json";
 const [action, name, input, rawLimit, rawBudget] = process.argv.slice(2);
@@ -59,10 +59,10 @@ async function main() {
         ...("transcript" in row ? { transcript: row.transcript, onScreenText: row.onScreenText } : {}),
         ...("transcriptChunks" in row ? { transcriptChunks: row.transcriptChunks } : {}) };
     }) })));
-  const snapshot: Snapshot = { requestId: result.metadata.requestId, results: rows };
+  const snapshot: Snapshot = { requestId: result.metadata?.requestId, results: rows };
   await mkdir(dir, { recursive: true });
   await writeFile(snapshotPath, JSON.stringify(snapshot, null, 2) + "\n", { flag: "wx" });
-  console.log(`Saved ${rows.length} candidates to ${snapshotPath}. Reported credits: ${result.metadata.creditsConsumed ?? "not reported"}.`);
+  console.log(`Saved ${rows.length} candidates to ${snapshotPath}. Reported credits: ${result.metadata?.creditsConsumed ?? "not reported"}.`);
 }
 
 main().catch((error: unknown) => {

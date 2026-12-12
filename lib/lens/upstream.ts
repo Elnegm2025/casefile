@@ -37,5 +37,8 @@ export async function searchOriane({ query, mode }: LensQuery) {
     const enriched = row && toEvidenceCard(row as FullContent);
     if (enriched?.platform === cards[0].platform && enriched.platformId === cards[0].platformId) cards[0] = enriched;
   }
-  return { results: cards, creditsCharged: client.totalUsage.reportedCredits };
+  const { reportedCredits, reservedCredits } = client.totalUsage;
+  return reportedCredits === null
+    ? { results: cards, creditsCharged: reservedCredits, creditsEstimated: true }
+    : { results: cards, creditsCharged: reportedCredits };
 }
