@@ -36,8 +36,18 @@ function observationClauses(text: string) {
   return text.normalize("NFKC").toLowerCase().replace(/’/g, "'")
     .match(/[^.!?;\n]+[.!?;]?/g)?.filter((clause) => !clause.endsWith("?"))
     .flatMap((clause) => clause.split(/\b(?:but|however)\b/))
-    .filter((clause) => !/\b(?:no|not|never|without|neither|nor|none|absent|lack\w*|\w+n't)\b/.test(clause))
-    .map((clause) => clause.replace(/[^\p{L}\p{N}/:-]+/gu, " ")) ?? [];
+    .map((clause) => clause.replace(/[^\p{L}\p{N}'/:-]+/gu, " ")) ?? [];
+}
+
+function hasAffirmedTerm(clause: string, term: RegExp) {
+  for (const match of clause.matchAll(new RegExp(term.source, term.flags + "g"))) {
+    const before = clause.slice(0, match.index).trim().split(/\s+/).slice(-4).join(" ");
+    if (/\b(?:no|not|never|without|neither|nor|none|lack\w*|\w+n't)\b/.test(before)) continue;
+    const after = clause.slice(match.index + match[0].length);
+    if (/^\s+(?:(?:is|are|was|were|has|have|had|did)\s+)?(?:(?:not|never)\s+(?:used|shown|present|there|visible)\b|absent\b)/.test(after)) continue;
+    return true;
+  }
+  return false;
 }
 
 function evaluate(mission: Mission, submission: TheorySubmission): DeductionResult {
@@ -56,7 +66,7 @@ function evaluate(mission: Mission, submission: TheorySubmission): DeductionResu
   const supporting = evidenceVerdicts.filter(({ status }) => status === "supporting");
   const observations = observationClauses(submission.observation);
   const namesClue = supporting.some(({ orianeId }) => observationTerms[orianeId]?.some((term) =>
-    observations.some((observation) => term.test(observation))));
+    observations.some((observation) => hasAffirmedTerm(observation, term))));
   if (correct && supporting.length >= mission.minimumSupportingSources && namesClue) {
     const rejected = evidenceVerdicts.filter(({ status }) => status !== "supporting").map(({ feedback }) => feedback);
     if (!rejected.length) {

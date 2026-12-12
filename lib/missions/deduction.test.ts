@@ -75,11 +75,18 @@ describe("mission verification", () => {
     })?.outcome).toBe("full");
   });
 
+  it("keeps a positive clue when a different detail is negated", () => {
+    expect(validateDeduction(lensLessonMissionId, {
+      theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation: "The model spacecraft is not a full-size set.",
+    })?.outcome).toBe("full");
+  });
+
   it.each([
     "There were no kit parts.",
     "The model didn't use kit parts.",
     "The model had kit parts? No.",
     "No kit parts were used, but the clip was popular.",
+    "Kit parts were not used.",
   ])("does not treat a denied or questioned clue as proof: %s", (observation) => {
     expect(validateDeduction(lensLessonMissionId, {
       theory: "BBC Archive", evidenceIds: [sourceIds.bbc], observation,
