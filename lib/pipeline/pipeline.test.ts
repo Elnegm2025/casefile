@@ -80,6 +80,22 @@ describe("context and evidence generation", () => {
     expect(result?.evidence.map(({ orianeId }) => orianeId)).toEqual(fresh.map(({ id }) => id));
   });
 
+  it("tries another requested interest when discovery falls short, with one bounded full review", async () => {
+    const sources = makeSources();
+    const mock = vi.fn()
+      .mockResolvedValueOnce({ data: { results: [] } })
+      .mockResolvedValueOnce({ data: { results: [] } })
+      .mockResolvedValueOnce({ data: { results: sources } })
+      .mockResolvedValueOnce({ data: { results: sources } });
+    const result = await generateCase({ search: mock as unknown as Oriane["search"] },
+      { interests: ["food", "travel", "technology"], difficulty: "curious" }, []);
+    expect(mock.mock.calls.slice(0, 3).map(([body]) => body.filters.caption.includesExactly.values[0]))
+      .toEqual(["Latte art", "Funicular", "3D printing"]);
+    expect(mock.mock.calls.map(([, count, projection]) => [count, projection]))
+      .toEqual([[4, "basic"], [4, "basic"], [4, "basic"], [3, "full"]]);
+    expect(result?.interests).toEqual(["technology"]);
+  });
+
   it.each(["This is not 3D printing.", "We didn't use 3D printing."])("rejects explicit denial in full speech: %s", async (text) => {
     const sources = makeSources();
     sources[0].media[0].transcriptChunks![0].text = text;

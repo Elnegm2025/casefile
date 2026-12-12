@@ -8,6 +8,7 @@ export type GenerationInput = { interests: readonly Interest[]; difficulty: Diff
 type Search = Pick<Oriane, "search">;
 const candidateLimit = 4;
 const exhibitCount = 3;
+const maxTopicAttempts = 3;
 export const requestCreditQuota = 200;
 export const dailyCreditQuota = 1_000;
 
@@ -104,14 +105,7 @@ function propose(rows: readonly Source[], annotations: readonly Annotation[], to
   };
 }
 
-export type GenerationPhase = "loading" | "validating";
-
-export async function generateCase(client: Search, input: GenerationInput, existing: readonly CaseV2[], now = new Date(),
-  progress: (phase: GenerationPhase) => void = () => {}) {
-  const matching = input.interests.flatMap((interest) => topics.filter((topic) => topic.interest === interest));
-  if (!matching.length) return;
-  const topic = matching[existing.filter((entry) => entry.interests.some((interest) => input.interests.includes(interest))).length % matching.length];
-  const used = new Set(existing.flatMap((entry) => entry.evidence.map(({ orianeId }) => orianeId)));
+async function discover(client: Search, topic: Topic, difficulty: Difficulty, used: ReadonlySet<string>) {
   const match = { includesExactly: { values: [topic.answer, ...topic.aliases], operator: "or" as const }, operator: "and" as const };
   const filters: SearchBody["filters"] = {
     ...(used.size && { id: { excludes: [...used], operator: "and" } }),
@@ -120,11 +114,10 @@ export async function generateCase(client: Search, input: GenerationInput, exist
     caption: match,
     transcript: match,
   };
-  progress("loading");
   const basic = await client.search({ operator: "and", filters }, candidateLimit, "basic",
-    input.difficulty === "curious" ? "viewsCount:desc" : "publishedAt:desc");
+    difficulty === "curious" ? "viewsCount:desc" : "publishedAt:desc");
   const creators = new Set<string>(), posts = new Set<string>();
-  const shortlist = [...basic.data.results].filter((row) => usable(row) && mention(row, topic) > 0 && !used.has(row.id))
+  return [...basic.data.results].filter((row) => usable(row) && mention(row, topic) > 0 && !used.has(row.id))
     .sort((a, b) => mention(b, topic) - mention(a, topic)).filter((row) => {
       const post = `${row.platform}:${row.platformId}`;
       const creator = row.profileHandle.toLowerCase();
@@ -133,8 +126,31 @@ export async function generateCase(client: Search, input: GenerationInput, exist
       creators.add(creator);
       return true;
     }).slice(0, candidateLimit);
-  if (shortlist.length < exhibitCount) return;
-  const ids = shortlist.map(({ id }) => id);
+}
+
+export type GenerationPhase = "loading" | "validating";
+
+export async function generateCase(client: Search, input: GenerationInput, existing: readonly CaseV2[], now = new Date(),
+  progress: (phase: GenerationPhase) => void = () => {}) {
+  const matching = topics.filter((topic) => input.interests.includes(topic.interest))
+    .sort((a, b) => input.interests.indexOf(a.interest) - input.interests.indexOf(b.interest));
+  if (!matching.length) return;
+  const offset = existing.filter((entry) => entry.interests.some((interest) => input.interests.includes(interest))).length;
+  const used = new Set(existing.flatMap((entry) => entry.evidence.map(({ orianeId }) => orianeId)));
+  progress("loading");
+  for (let attempt = 0; attempt < Math.min(matching.length, maxTopicAttempts); attempt++) {
+    const topic = matching[(offset + attempt) % matching.length];
+    const shortlist = await discover(client, topic, input.difficulty, used);
+    if (shortlist.length >= exhibitCount) {
+      // Once a fallback has used more discovery credits, reserve full review for the three required clips.
+      const ids = shortlist.slice(0, attempt === 0 ? candidateLimit : exhibitCount).map(({ id }) => id);
+      return review(client, topic, ids, input.difficulty, existing, now, progress);
+    }
+  }
+}
+
+async function review(client: Search, topic: Topic, ids: string[], difficulty: Difficulty, existing: readonly CaseV2[],
+  now: Date, progress: (phase: GenerationPhase) => void) {
   const full = await client.search({ operator: "and", filters: { id: { includes: ids, operator: "and" } } },
     ids.length, "full", "publishedAt:desc");
   progress("validating");
@@ -149,7 +165,7 @@ export async function generateCase(client: Search, input: GenerationInput, exist
   for (let omit = exhibitCount; omit >= (reviewed.length > exhibitCount ? 0 : exhibitCount); omit--) {
     const group = reviewed.filter((_, i) => i !== omit);
     const rows = group.map(({ row }) => row);
-    const proposal = propose(rows, group.map(({ annotation }) => annotation), topic, input.difficulty, now);
+    const proposal = propose(rows, group.map(({ annotation }) => annotation), topic, difficulty, now);
     if (!proposal) continue;
     try {
       const entry = validateProposal(proposal, rows);
