@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { lessonState, starterChapter } from "../academy/chapter";
-import { applyLessonAttempt, initialAcademy, masteryFrom } from "./progress";
+import { academyBadges, applyLessonAttempt, initialAcademy, masteryFrom } from "./progress";
 
 const now = "2026-12-12T12:00:00.000Z";
 
 describe("Academy progress", () => {
+  it("unlocks collectible badges at lesson and chapter milestones", () => {
+    expect(academyBadges([])).toEqual([]);
+    expect(academyBadges(["observation", "connections"])).toEqual(["First Field Note"]);
+    expect(academyBadges(starterChapter.lessons.map(({ id }) => id))).toEqual([
+      "First Field Note", "Trail Finder", "Field Training Graduate",
+    ]);
+  });
   it("locks out attempts on later nodes and unlocks the next node only after completion", () => {
     expect(applyLessonAttempt(initialAcademy, "final", true, "Done", "full", now)).toBe(initialAcademy);
     const failure = applyLessonAttempt(initialAcademy, "observation", false, "Observe the bag", "exercise", now);

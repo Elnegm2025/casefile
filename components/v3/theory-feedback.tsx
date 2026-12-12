@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowRight, Check, FileText, MagnifyingGlass, Sparkle } from "@phosphor-icons/react";
+import { ArrowRight, Check, FileText } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import type { RefObject } from "react";
 import type { DeductionResult, Skill, SkillAward } from "@/lib/contracts/index";
 import { skillNames } from "@/lib/mastery/progress";
 import { Press } from "../v2/press";
+import { LessonActions } from "./lesson-chrome";
 
 const verdicts = {
   full: "Theory proven.",
@@ -19,9 +20,9 @@ export function TheoryFeedback({ result, complete, discovery, skill, awards, tit
   titleFor: (id: string) => string; heading: RefObject<HTMLHeadingElement | null>; onRetry: () => void; onComplete: () => void;
 }) {
   const reduce = useReducedMotion();
-  return <motion.section className="academy-feedback academy-verdict" data-correct={complete}
+  return <>
+  <motion.section className="academy-feedback academy-verdict"
     initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-    <span className="academy-token">{complete ? <Sparkle size={31} aria-hidden /> : <MagnifyingGlass size={29} aria-hidden />}</span>
     <span className="academy-kicker">Deduction report</span>
     <h2 ref={heading} tabIndex={-1}>{verdicts[result.outcome]}</h2>
     <p>{result.feedback}</p>
@@ -37,8 +38,13 @@ export function TheoryFeedback({ result, complete, discovery, skill, awards, tit
       <p><strong>{complete ? "Skill demonstrated" : "Skill to practice"}:</strong> {skillNames[skill]}.</p>
       {awards.length > 0 && <p><strong>Mastery earned:</strong> {awards.map(({ skill, points }) => `+${points} ${skillNames[skill]}`).join(" · ")}</p>}
     </div>
-    <Press className="v2-button" onClick={complete ? onComplete : onRetry}>
-      {complete ? discovery ? "Next mission" : "Back to Academy" : "Revise theory"} <ArrowRight size={20} />
-    </Press>
-  </motion.section>;
+  </motion.section>
+    <LessonActions tone={complete ? "correct" : "incorrect"}
+      title={complete ? "Lesson goal met" : "Theory needs work"}
+      detail={complete ? "Your evidence earned a place in the report." : "Use the evidence review above to revise your submission."}>
+      <Press className="v2-button" onClick={complete ? onComplete : onRetry}>
+        {complete ? "See reward" : "Revise theory"} <ArrowRight size={20} aria-hidden />
+      </Press>
+    </LessonActions>
+  </>;
 }

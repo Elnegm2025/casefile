@@ -36,7 +36,9 @@ The second visual pass makes each case a different print edition, following the 
 | Mobbin flow | CASEFILE adaptation |
 | --- | --- |
 | [Home and path](https://mobbin.com/flows/08dc9b37-c078-458f-98ae-9c71fe8fd85f) | An offset, connected path with an illustrated chapter masthead and explicit locked, next and completed states. |
+| [Home, active lesson](https://mobbin.com/flows/e9d5c83f-4d26-4466-bb31-d38d39770933) | Raised circular stamps wind through a dotted trail. A current-node flag, compact field record and sticky registration banner keep the next action visible. |
 | [Completing a lesson](https://mobbin.com/flows/40841c36-1296-4b96-95a1-1e1c60c64b83) | Separate checking an answer from claiming the moment: immediate explanation, a clearly named skill reward and one next action. |
+| [Feedback sheet and reward](https://mobbin.com/flows/706ba483-579e-4628-9903-ba0809870d18) | A top progress line and a bottom check rail give way to a green or rose explanation, then a separate full-screen medal and skill award. |
 | [Mistakes](https://mobbin.com/flows/59fc4768-ccbb-450f-a8b0-f660c9c6fcaf) and [Practice](https://mobbin.com/flows/b71fd80e-4317-4c42-9d38-e402183d77e2) | Give unfinished learning a named place in the field record and let the player reopen the matching lesson from its explanation. |
 
 Partiful remains the primary art direction. The Academy uses original fingerprint print art and skill stamps; no reference artwork or characters are used in the product.

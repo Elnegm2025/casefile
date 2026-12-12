@@ -25,6 +25,14 @@ export const initialAcademy: AcademyProgress = {
   completed: [], attempts: {}, awards: {}, mistakes: [], dailyTarget: 40, activeLessonId: null,
 };
 
+export function academyBadges(completed: readonly string[]) {
+  return [
+    ...(completed.includes("observation") ? ["First Field Note"] : []),
+    ...(completed.includes("lens") ? ["Trail Finder"] : []),
+    ...(starterChapter.lessons.every(({ id }) => completed.includes(id)) ? ["Field Training Graduate"] : []),
+  ];
+}
+
 export function applyLessonAttempt(state: AcademyProgress, id: string, completed: boolean,
   feedback: string, outcome: Mistake["outcome"], now: string, serverAwards: readonly SkillAward[] = []): AcademyProgress {
   const lesson = starterChapter.lessons.find((entry) => entry.id === id);

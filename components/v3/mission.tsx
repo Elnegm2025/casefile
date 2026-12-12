@@ -6,6 +6,7 @@ import { fetchMission, observationLimit, queryLimit, searchLens, submitTheory, t
 import type { DeductionResult, LensError, LensEvidenceCard, LensSearchRequest, LensSearchResponse, MissionBrief, Skill, SkillAward } from "@/lib/contracts/index";
 import { skillNames } from "@/lib/mastery/progress";
 import { Press } from "../v2/press";
+import { LessonActions, type RewardStatistics } from "./lesson-chrome";
 import { EvidenceCard, EvidenceInspector } from "./mission-evidence";
 import { TheoryFeedback } from "./theory-feedback";
 
@@ -14,10 +15,11 @@ const errorHeadings: Record<LensError["kind"], string> = {
   upstream: "Service unavailable", invalid: "Check this request",
 };
 
-export function MissionLesson({ id, skill, awards, discoveryTarget, onResult, onComplete }: {
+export function MissionLesson({ id, skill, awards, discoveryTarget, onResult, onStep, onComplete }: {
   id: string; skill: Skill; awards: readonly SkillAward[]; discoveryTarget?: number;
   onResult: (result: DeductionResult, complete: boolean) => void;
-  onComplete: () => void;
+  onStep: (step: number) => void;
+  onComplete: (stats: RewardStatistics) => void;
 }) {
   const [state, setState] = useState<{ mission: MissionBrief } | { error: LensError } | null>(null);
   const [retries, retry] = useState(0);
@@ -30,7 +32,8 @@ export function MissionLesson({ id, skill, awards, discoveryTarget, onResult, on
   }, [id, retries]);
   if (!state) return <div className="academy-panel" role="status"><p>Opening the mission brief…</p></div>;
   if ("error" in state) return <Failure error={state.error} onRetry={() => { setState(null); retry(retries + 1); }} />;
-  return <Investigation mission={state.mission} skill={skill} awards={awards} discoveryTarget={discoveryTarget} onResult={onResult} onComplete={onComplete} />;
+  return <Investigation mission={state.mission} skill={skill} awards={awards} discoveryTarget={discoveryTarget}
+    onResult={onResult} onStep={onStep} onComplete={onComplete} />;
 }
 
 function Failure({ error, onRetry }: { error: LensError; onRetry?: () => void }) {
@@ -40,9 +43,10 @@ function Failure({ error, onRetry }: { error: LensError; onRetry?: () => void })
   </div>;
 }
 
-function Investigation({ mission, skill, awards, discoveryTarget, onResult, onComplete }: {
+function Investigation({ mission, skill, awards, discoveryTarget, onResult, onStep, onComplete }: {
   mission: MissionBrief; skill: Skill; awards: readonly SkillAward[]; discoveryTarget?: number;
-  onResult: (result: DeductionResult, complete: boolean) => void; onComplete: () => void;
+  onResult: (result: DeductionResult, complete: boolean) => void;
+  onStep: (step: number) => void; onComplete: (stats: RewardStatistics) => void;
 }) {
   const initial = mission.initialEvidence;
   const [cards, setCards] = useState<readonly LensEvidenceCard[]>([]);
@@ -56,7 +60,7 @@ function Investigation({ mission, skill, awards, discoveryTarget, onResult, onCo
   const [searchState, setSearchState] = useState<
     { kind: "pending"; label: string } | { kind: "success"; data: LensSearchResponse } |
     { kind: "error"; error: LensError; input: LensSearchRequest; label: string } | null>(null);
-  const [deduction, setDeduction] = useState<{ result: DeductionResult; complete: boolean } | null>(null);
+  const [deduction, setDeduction] = useState<{ result: DeductionResult; complete: boolean; evidenceUsed: number } | null>(null);
   const [submitError, setSubmitError] = useState<LensError | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const searchRequest = useRef<AbortController | null>(null);
@@ -100,6 +104,7 @@ function Investigation({ mission, skill, awards, discoveryTarget, onResult, onCo
     setCards((previous) => [...new Map([...previous, ...result.data.results.filter(({ orianeId }) =>
       orianeId !== initial.orianeId)].map((card) => [card.orianeId, card])).values()]);
     setSearchState({ kind: "success", data: result.data });
+    if (result.data.results.length) onStep(2);
   };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -118,14 +123,15 @@ function Investigation({ mission, skill, awards, discoveryTarget, onResult, onCo
       status === "supporting" && found.has(orianeId) && selected.includes(orianeId)).map(({ orianeId }) => orianeId));
     const complete = discoveryTarget === undefined ? response.data.outcome === "full" : relevant.size >= discoveryTarget;
     onResult(response.data, complete);
-    setDeduction({ result: response.data, complete });
+    onStep(3);
+    setDeduction({ result: response.data, complete, evidenceUsed: selected.length });
     requestAnimationFrame(() => verdictHeading.current?.focus());
   };
 
   if (deduction) return <TheoryFeedback result={deduction.result} complete={deduction.complete} skill={skill} awards={awards}
     discovery={discoveryTarget !== undefined} titleFor={titleFor} heading={verdictHeading}
-    onRetry={() => { setDeduction(null); requestAnimationFrame(() => composeHeading.current?.focus()); }}
-    onComplete={onComplete} />;
+    onRetry={() => { setDeduction(null); onStep(cards.length ? 2 : 1); requestAnimationFrame(() => composeHeading.current?.focus()); }}
+    onComplete={() => onComplete({ accuracy: deduction.result.outcome === "full" ? "100%" : "Not proven", evidenceUsed: deduction.evidenceUsed })} />;
 
   return <div className="academy-mission">
     <section className="academy-panel academy-mission-brief">
@@ -181,10 +187,11 @@ function Investigation({ mission, skill, awards, discoveryTarget, onResult, onCo
       <label>Your theory<input required maxLength={theoryLimit} value={theory} onChange={(event) => setTheory(event.target.value)} /></label>
       <label>What did you observe?<textarea required maxLength={observationLimit} rows={3} value={observation} onChange={(event) => setObservation(event.target.value)} /></label>
       <p>{selected.length ? `${selected.length} supporting source${selected.length === 1 ? "" : "s"} selected` : "No supporting evidence selected."}</p>
-      {submitError && <Failure error={submitError} />}
-      <Press className="v2-button" type="submit" disabled={submitting || busy || !theory.trim() || !observation.trim()}>
-        {submitting ? "Checking deduction…" : submitError ? "Retry deduction" : "Submit theory"} <ArrowRight size={20} />
-      </Press>
+      <LessonActions tone={submitError ? "incorrect" : undefined} title={submitError ? errorHeadings[submitError.kind] : undefined} detail={submitError?.message}>
+        <Press className="v2-button" type="submit" disabled={submitting || busy || !theory.trim() || !observation.trim()}>
+          {submitting ? "Checking deduction…" : submitError ? "Retry deduction" : "Submit theory"} <ArrowRight size={20} aria-hidden />
+        </Press>
+      </LessonActions>
       {submitting && <p className="v2-sr" role="status">Checking your theory and evidence.</p>}
     </form>
     {inspect && <EvidenceInspector key={inspect.orianeId} item={inspect} close={() => setInspect(null)} />}

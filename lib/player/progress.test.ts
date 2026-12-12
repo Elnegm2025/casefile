@@ -1,5 +1,11 @@
 import { expect, it } from "vitest";
-import { earnedXp, progressFrom } from "./progress";
+import { activityStreak, earnedXp, progressFrom } from "./progress";
+
+it("counts distinct consecutive UTC activity days across award and case timestamps", () => {
+  const now = new Date("2026-12-12T12:00:00Z");
+  expect(activityStreak(["2026-12-11T14:00:00Z", "2026-12-11T15:00:00Z", "2026-12-10T15:00:00Z"], now)).toBe(2);
+  expect(activityStreak(["2026-12-10T15:00:00Z"], now)).toBe(0);
+});
 
 it("counts XP, accuracy, achievements and consecutive UTC days", () => {
   const result = progressFrom([

@@ -1,21 +1,21 @@
 "use client";
 
-import { ArrowRight, Check, Lock, SealCheck, Sparkle, X } from "@phosphor-icons/react";
+import { ArrowRight, Check, Crown, Fire, Lock, SealCheck, Sparkle, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { lessonState, starterChapter } from "@/lib/academy/chapter";
-import type { Lesson } from "@/lib/contracts/index";
-import { abilities, masteryFrom, rankFrom, skillNames, type AcademyProgress } from "@/lib/mastery/progress";
+import type { Chapter, Lesson } from "@/lib/contracts/index";
+import { abilities, academyBadges, masteryFrom, rankFrom, skillNames, type AcademyProgress } from "@/lib/mastery/progress";
 import { saveActiveLesson, saveDailyTarget } from "@/lib/player/local";
 import { Press } from "../v2/press";
 import { LessonRunner } from "./lesson-runner";
 import { skillIcons } from "./skill-icons";
+import { ChapterArt, TrailVignettes } from "./trail-art";
 
-export function Academy({ progress, nickname }: { progress: AcademyProgress; nickname?: string }) {
+export function Academy({ active, progress, nickname, streak }: { active?: Lesson; progress: AcademyProgress; nickname?: string; streak: number }) {
   const [selected, setSelected] = useState<Lesson | null>(null);
-  const active = starterChapter.lessons.find(({ id }) => id === progress.activeLessonId &&
-    lessonState(starterChapter, progress.completed, id) !== "locked");
   const complete = starterChapter.lessons.every(({ id }) => progress.completed.includes(id));
   const heading = useRef<HTMLHeadingElement>(null);
+  const fieldRecord = useRef<HTMLDetailsElement>(null);
   const open = (id: string | null) => {
     saveActiveLesson(id);
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -23,39 +23,67 @@ export function Academy({ progress, nickname }: { progress: AcademyProgress; nic
   };
   if (active) return <LessonRunner key={active.id} lesson={active} progress={progress} open={open} />;
 
+  const mastery = masteryFrom(progress, new Date().toISOString().slice(0, 10));
+  const rank = rankFrom(Object.values(mastery.skills).reduce((sum, item) => sum + item.points, 0));
+  const goal = mastery.dailyGoal;
+  const ring = Math.min(goal.earnedPoints / goal.targetPoints, 1) * 100;
   return <div className="academy-layout">
     <section className="academy-route" aria-labelledby="academy-heading">
-      <div className="academy-cover" style={{ backgroundColor: starterChapter.theme.palette.light, color: starterChapter.theme.palette.dark }}>
-        <svg aria-hidden="true" viewBox="0 0 240 170" className="academy-cover-art">
-          <path d="M143 16c-39 10-67 62-46 96s76 44 106 21 34-72 8-100-91-15-111 17 0 69 27 79 60-2 69-26-7-58-37-57-45 25-39 44 33 21 44 11 6-28-6-28" />
-          <path d="M32 146 203 15M62 164 233 33M56 112l-19 18m156 13 22 12" />
-          <circle cx="59" cy="47" r="22" /><path d="M59 37v20m-10-10h20" />
-        </svg>
-        <span className="academy-kicker">Detective Academy · Chapter 01</span>
-        <h1 id="academy-heading" ref={heading} tabIndex={-1}>{starterChapter.title}.</h1>
-        <p>{complete ? "Chapter complete." : `${nickname ? `${nickname}, learn` : "Learn"} to build a case from the evidence up.`}</p>
-        <span className="academy-count"><Check size={16} aria-hidden /> {progress.completed.length} / {starterChapter.lessons.length} complete</span>
+      <div className="academy-field-strip" aria-label="Field record summary">
+        <button type="button" onClick={() => {
+          const details = fieldRecord.current;
+          if (details) { details.open = true; details.querySelector("summary")?.focus(); }
+        }}><SealCheck weight="duotone" size={22} aria-hidden /><span><small>Rank</small><strong>{rank.name}</strong></span></button>
+        <div><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" />
+          <circle cx="15" cy="15" r="11" pathLength="100" strokeDasharray={`${ring} 100`} transform="rotate(-90 15 15)" /></svg>
+          <span><small>Daily goal</small><strong>{goal.earnedPoints}/{goal.targetPoints} pts</strong></span></div>
+        <div><Fire weight="duotone" size={22} aria-hidden /><span><small>Streak</small><strong>{streak} {streak === 1 ? "day" : "days"}</strong></span></div>
       </div>
-      <ol className="academy-path" aria-label="Field training lessons">
+      <ChapterBanner chapter={starterChapter} heading={heading} nickname={nickname} complete={complete} completed={progress.completed.length} />
+      <div className="academy-trail">
+        <svg className="academy-trail-line" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M184 60C184 120 120 120 120 180S236 240 236 300 144 360 144 420 224 480 224 540" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <TrailVignettes />
+        <ol className="academy-path" aria-label="Field training lessons">
         {starterChapter.lessons.map((lesson, index) => {
           const status = lessonState(starterChapter, progress.completed, lesson.id);
           const Icon = skillIcons[lesson.skill];
           return <li key={lesson.id} data-state={status}>
-            <Press onClick={() => setSelected(lesson)} aria-current={status === "current" ? "step" : undefined}>
-              <span className="academy-token"><Icon weight="duotone" size={27} aria-hidden /></span>
-              <span><small>Lesson 0{index + 1}</small><strong>{lesson.title}</strong></span>
-              <span className="academy-node-state">
-                {status === "locked" ? <Lock aria-hidden /> : status === "completed" ? <Check aria-hidden /> : <ArrowRight aria-hidden />}
-                {status === "current" ? "Up next" : status === "locked" ? "Locked" : "Complete"}
+            <button type="button" onClick={() => setSelected(lesson)} aria-current={status === "current" ? "step" : undefined}>
+              {status === "current" && <span className="academy-start" aria-hidden="true">Start</span>}
+              <span className="academy-node"><Icon weight="duotone" size={34} aria-hidden />
+                {status !== "current" && <span className="academy-node-mark" aria-hidden="true">
+                  {status === "locked" ? <Lock weight="fill" /> : lesson.id === "final" ? <Crown weight="fill" /> : <Check weight="bold" />}
+                </span>}
               </span>
-            </Press>
+              <span className="academy-node-label"><small>Lesson 0{index + 1}</small><strong>{lesson.title}</strong>
+                <span className="v2-sr">{status === "current" ? "Up next" : status === "locked" ? "Locked" : "Complete"}</span></span>
+            </button>
           </li>;
         })}
-      </ol>
+        </ol>
+      </div>
     </section>
-    <Mastery progress={progress} onReview={open} />
+    <details className="academy-field-details" ref={fieldRecord} open={progress.mistakes.length > 0 || undefined}>
+      <summary><Sparkle size={19} aria-hidden /> Field record &amp; mistake review</summary>
+      <Mastery progress={progress} onReview={open} />
+    </details>
     {selected && <LessonSheet lesson={selected} status={lessonState(starterChapter, progress.completed, selected.id)}
       onClose={() => setSelected(null)} onStart={() => { setSelected(null); open(selected.id); }} />}
+  </div>;
+}
+
+function ChapterBanner({ chapter, heading, nickname, complete, completed }: {
+  chapter: Chapter; heading: React.RefObject<HTMLHeadingElement | null>; nickname?: string; complete: boolean; completed: number;
+}) {
+  const { light, dark } = chapter.theme.palette;
+  return <div className="academy-cover" style={{ backgroundColor: light, color: dark }}>
+    <ChapterArt chapter={chapter} />
+    <span className="academy-kicker">Detective Academy · Chapter 01</span>
+    <h1 id="academy-heading" ref={heading} tabIndex={-1}>{chapter.title}.</h1>
+    <p>{complete ? "Chapter complete." : `${nickname ? `${nickname}, learn` : "Learn"} to build a case from the evidence up.`}</p>
+    <span className="academy-count"><Check size={16} aria-hidden /> {completed} / {chapter.lessons.length} complete</span>
   </div>;
 }
 
@@ -77,16 +105,12 @@ function LessonSheet({ lesson, status, onClose, onStart }: {
   </dialog>;
 }
 
-export function Mastery({ progress, onReview }: { progress: AcademyProgress; onReview: (id: string) => void }) {
+function Mastery({ progress, onReview }: { progress: AcademyProgress; onReview: (id: string) => void }) {
   const mastery = masteryFrom(progress, new Date().toISOString().slice(0, 10));
   const total = Object.values(mastery.skills).reduce((sum, item) => sum + item.points, 0);
   const rank = rankFrom(total);
   const goal = mastery.dailyGoal;
-  const badges = [
-    ...(progress.completed.includes("observation") ? ["First Field Note"] : []),
-    ...(progress.completed.includes("lens") ? ["Trail Finder"] : []),
-    ...(starterChapter.lessons.every(({ id }) => progress.completed.includes(id)) ? ["Field Training Graduate"] : []),
-  ];
+  const badges = academyBadges(progress.completed);
   return <aside className="academy-log" aria-label="Mastery and practice">
     <section className="academy-panel">
       <span className="academy-kicker"><Sparkle size={17} aria-hidden /> Your field record</span>

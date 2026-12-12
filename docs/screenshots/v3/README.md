@@ -1,6 +1,6 @@
 # V3 Academy and Detective Lens — Step 6
 
-The Academy path and lesson reward are from the local production build without fixtures. Mission, Lens and deduction captures use browser-test interception at the typed API boundary and carry a fixture watermark; they do not show live Oriane traffic or prove that the server validator is integrated.
+The opening Academy path, Observation challenge, answer feedback and lesson reward are from the local production build without fixtures. Mission, Lens, deduction and completed-chapter captures use browser-test interception at the typed API boundary and carry a fixture watermark; they do not show live Oriane traffic or prove that the server validator is integrated.
 
 | State | 390px | 1440px |
 | --- | --- | --- |
@@ -16,3 +16,8 @@ The Academy path and lesson reward are from the local production build without f
 | Incorrect theory with relevant evidence | [Mobile](10-theory-relevant-390.png) | [Desktop](10-theory-relevant-1440.png) |
 | Full deduction and reveal | [Mobile](11-theory-full-390.png) | [Desktop](11-theory-full-1440.png) |
 | Selected evidence and theory composer | [Mobile](12-evidence-board-390.png) | [Desktop](12-evidence-board-1440.png) |
+| Observation challenge | [Mobile](13-lesson-challenge-390.png) | [Desktop](13-lesson-challenge-1440.png) |
+| Incorrect lesson feedback sheet | [Mobile](14-lesson-feedback-incorrect-390.png) | [Desktop](14-lesson-feedback-incorrect-1440.png) |
+| Correct lesson feedback sheet | [Mobile](15-lesson-feedback-correct-390.png) | [Desktop](15-lesson-feedback-correct-1440.png) |
+| Final investigation reward | [Mobile](16-final-reward-390.png) | [Desktop](16-final-reward-1440.png) |
+| Completed chapter trail | [Mobile](17-academy-complete-390.png) | [Desktop](17-academy-complete-1440.png) |
