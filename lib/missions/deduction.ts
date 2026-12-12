@@ -34,9 +34,10 @@ function hasAttribute(card: LensEvidenceCard, attr: VerifiedAttribute) {
 
 function observationClauses(text: string) {
   return text.normalize("NFKC").toLowerCase().replace(/’/g, "'")
-    .match(/[^.!?;\n]+[.!?;]?/g)?.filter((clause) => !clause.endsWith("?"))
+    .split(/(?<=[!?;\n])|(?<=(?<!\d)[.:])|(?<=[.:])(?!\d)/)
+    .filter((clause) => !clause.endsWith("?"))
     .flatMap((clause) => clause.split(/\b(?:but|however)\b/))
-    .map((clause) => clause.replace(/[^\p{L}\p{N}'/:-]+/gu, " ")) ?? [];
+    .map((clause) => clause.replace(/[^\p{L}\p{N}'/.:-]+/gu, " "));
 }
 
 function hasAffirmedTerm(clause: string, term: RegExp) {

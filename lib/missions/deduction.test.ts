@@ -97,6 +97,11 @@ describe("mission verification", () => {
     })?.outcome).toBe("full");
   });
 
+  it.each(["0:21.44", "21.44"])("keeps %s inside its observation clause", (cue) => {
+    expect(submit("scale models", relevant, `The bridge at ${cue} is held in sections.`)?.outcome).toBe("full");
+    expect(submit("scale models", relevant, `The model bridge at ${cue}? No.`)?.outcome).toBe("partial-no-evidence");
+  });
+
   it.each([
     "There were no kit parts.",
     "The model didn't use kit parts.",
