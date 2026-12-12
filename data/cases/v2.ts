@@ -1,4 +1,5 @@
 import records from "./index.json";
+import { reviewedSeeds } from "./seed-v2";
 import type { Case } from "../../lib/contracts";
 import type { CaseTheme, CaseV2, Difficulty, EvidenceItem, Interest } from "../../lib/contracts/index";
 
@@ -142,3 +143,5 @@ export const v2Cases: readonly CaseV2[] = (records as Case[]).flatMap((entry) =>
   const upgraded = review && migrateCase(entry, review);
   return upgraded ? [upgraded] : [];
 });
+
+export const caseSeeds: readonly CaseV2[] = [...v2Cases, ...reviewedSeeds];
