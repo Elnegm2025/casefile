@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { caseSeeds } from "../../data/cases/v2";
 import type { CaseV2, Progress } from "../contracts/index";
-import type { Oriane } from "../oriane/client";
+import type { Oriane, SearchBody } from "../oriane/client";
 import { caseFingerprint, validateProposal, type Proposal, type Source } from "./evidence";
 import { generateCase } from "./generate";
 import { recommendFromCache } from "./recommend";
@@ -62,6 +62,22 @@ describe("context and evidence generation", () => {
     expect(result?.evidence.map(({ orianeId }) => orianeId)).toEqual(["cnt_puzzle1", "cnt_puzzle2", "cnt_spare"]);
     expect(mock.mock.calls.map(([, count, projection]) => [count, projection])).toEqual([[4, "basic"], [4, "full"]]);
     expect(mock.mock.calls.reduce((credits, [, count, projection]) => credits + count * (projection === "basic" ? 2 : 48), 0)).toBe(200);
+  });
+
+  it("asks Oriane to exclude used clips before limiting the discovery page", async () => {
+    const existing = [caseSeeds[0], caseSeeds[1]];
+    const used = existing.flatMap(({ evidence }) => evidence.map(({ orianeId }) => orianeId));
+    const fresh = makeSources();
+    const ranked = [...used.map((id) => ({ ...fresh[0], id })), ...fresh];
+    const mock = vi.fn(async ({ filters }: SearchBody, limit: number, projection: string) => ({
+      data: { results: projection === "basic"
+        ? ranked.filter(({ id }) => !filters?.id?.excludes?.includes(id)).slice(0, limit)
+        : fresh },
+    }));
+    const result = await generateCase({ search: mock as unknown as Oriane["search"] },
+      { interests: ["technology"], difficulty: "curious" }, existing);
+    expect(mock.mock.calls[0][0].filters?.id?.excludes).toEqual([...new Set(used)]);
+    expect(result?.evidence.map(({ orianeId }) => orianeId)).toEqual(fresh.map(({ id }) => id));
   });
 
   it.each(["This is not 3D printing.", "We didn't use 3D printing."])("rejects explicit denial in full speech: %s", async (text) => {

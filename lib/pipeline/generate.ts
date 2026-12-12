@@ -114,6 +114,7 @@ export async function generateCase(client: Search, input: GenerationInput, exist
   const used = new Set(existing.flatMap((entry) => entry.evidence.map(({ orianeId }) => orianeId)));
   const match = { includesExactly: { values: [topic.answer, ...topic.aliases], operator: "or" as const }, operator: "and" as const };
   const filters: SearchBody["filters"] = {
+    ...(used.size && { id: { excludes: [...used], operator: "and" } }),
     platform: { includes: ["youtube", "tiktok"], operator: "and" },
     format: { includes: ["video"], operator: "and" },
     caption: match,
