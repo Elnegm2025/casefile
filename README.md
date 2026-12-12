@@ -2,6 +2,8 @@
 
 **Real videos. Hidden clues. Infinite mysteries.** CASEFILE is a daily detective game built around real social video evidence. Solve a case and share a spoiler-free result. No account required.
 
+[Play CASEFILE](https://casefile-liart.vercel.app) · [GitHub repository](https://github.com/Elnegm2025/casefile)
+
 ## Run locally
 
 Node.js 22+ and npm. Gameplay needs no API key or database.
@@ -34,6 +36,8 @@ npm run build
 ```
 
 The production build prerenders all five playable cases. The eleven automated tests cover clue and chronology validation, sealed upload dates, scoring, hint limits, results persistence, and UTC streaks.
+
+**Live production smoke test (Chromium):** All three mode links opened their briefings and evidence screens. Internet Archaeology showed the sealed-date notice. The archive listed five cases. With the YouTube embed deliberately blocked, **Return to still** restored the Oriane frame and the original-source link remained available. No uncaught browser errors were reported.
 
 **Screenshots:** [Case desk](docs/screenshots/01-case-desk.png) · [Evidence](docs/screenshots/02-evidence.png) · [Case report](docs/screenshots/03-report.png) · [Mobile evidence](docs/screenshots/04-mobile-evidence.png) · [Downloadable card](docs/screenshots/05-shared-card.png) · [Sealed chronology choices](docs/screenshots/06-chronology.png) · [Archive](docs/screenshots/07-archive.png) · [Chronology reveal](docs/screenshots/08-chronology-reveal.png)
 

@@ -2,6 +2,8 @@
 
 **Pitch:** Real videos. Hidden clues. Infinite mysteries. CASEFILE turns social video discovery into a daily detective game.
 
+[Open the live demo](https://casefile-liart.vercel.app) · [GitHub repository](https://github.com/Elnegm2025/casefile)
+
 1. Open the daily case and introduce its premise without naming the landmark.
 2. Begin the investigation. Open an evidence preview, switch between all three clips, and show the creator, date, actual views, and original link. The frame and field note remain useful even when the platform player fails.
 3. Reveal one hint and call out its 200-point cost. Lock in a location to see the marked deduction and the three supporting explanations.
